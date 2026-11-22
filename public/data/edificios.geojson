@@ -1,0 +1,272 @@
+{
+  "type": "FeatureCollection",
+  "dato_de_prueba": true,
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -63.1921,
+              -17.77511
+            ],
+            [
+              -63.1915,
+              -17.77511
+            ],
+            [
+              -63.1915,
+              -17.77489
+            ],
+            [
+              -63.1921,
+              -17.77489
+            ],
+            [
+              -63.1921,
+              -17.77511
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "nombre": "Módulo 236",
+        "facultad": "Ciencias de la Computación y Telecomunicaciones",
+        "pisos": 4,
+        "superficie_m2": 6100,
+        "categoria": "acreditacion",
+        "dato_de_prueba": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -63.1883,
+              -17.77511
+            ],
+            [
+              -63.1877,
+              -17.77511
+            ],
+            [
+              -63.1877,
+              -17.77489
+            ],
+            [
+              -63.1883,
+              -17.77489
+            ],
+            [
+              -63.1883,
+              -17.77511
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "nombre": "Módulo 225",
+        "facultad": "Ciencias Exactas y Tecnología",
+        "pisos": 3,
+        "superficie_m2": 4600,
+        "categoria": "acreditacion",
+        "dato_de_prueba": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -63.1925,
+              -17.77871
+            ],
+            [
+              -63.1919,
+              -17.77871
+            ],
+            [
+              -63.1919,
+              -17.77849
+            ],
+            [
+              -63.1925,
+              -17.77849
+            ],
+            [
+              -63.1925,
+              -17.77871
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "nombre": "Módulo 213",
+        "facultad": "Humanidades",
+        "pisos": 3,
+        "superficie_m2": 4600,
+        "categoria": "acreditacion",
+        "dato_de_prueba": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -63.1881,
+              -17.77871
+            ],
+            [
+              -63.1875,
+              -17.77871
+            ],
+            [
+              -63.1875,
+              -17.77849
+            ],
+            [
+              -63.1881,
+              -17.77849
+            ],
+            [
+              -63.1881,
+              -17.77871
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "nombre": "Módulo 214",
+        "facultad": "Ciencias Jurídicas, Políticas y Sociales",
+        "pisos": 4,
+        "superficie_m2": 6100,
+        "categoria": "acreditacion",
+        "dato_de_prueba": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -63.1903,
+              -17.78011
+            ],
+            [
+              -63.1897,
+              -17.78011
+            ],
+            [
+              -63.1897,
+              -17.77989
+            ],
+            [
+              -63.1903,
+              -17.77989
+            ],
+            [
+              -63.1903,
+              -17.78011
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "nombre": "Módulo 216",
+        "facultad": "Ciencias Económicas, Administrativas y Financieras",
+        "pisos": 5,
+        "superficie_m2": 7600,
+        "categoria": "acreditacion",
+        "dato_de_prueba": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -63.19178,
+              -17.77714
+            ],
+            [
+              -63.19142,
+              -17.77714
+            ],
+            [
+              -63.19142,
+              -17.77686
+            ],
+            [
+              -63.19178,
+              -17.77686
+            ],
+            [
+              -63.19178,
+              -17.77714
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "nombre": "Biblioteca Central",
+        "facultad": "Administración Central",
+        "pisos": 2,
+        "superficie_m2": 2400,
+        "categoria": "contexto",
+        "dato_de_prueba": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -63.18858,
+              -17.77714
+            ],
+            [
+              -63.18822,
+              -17.77714
+            ],
+            [
+              -63.18822,
+              -17.77686
+            ],
+            [
+              -63.18858,
+              -17.77686
+            ],
+            [
+              -63.18858,
+              -17.77714
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "nombre": "Rectorado",
+        "facultad": "Administración Central",
+        "pisos": 3,
+        "superficie_m2": 3600,
+        "categoria": "contexto",
+        "dato_de_prueba": true
+      }
+    }
+  ]
+}

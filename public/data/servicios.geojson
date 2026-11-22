@@ -1,0 +1,81 @@
+{
+  "type": "FeatureCollection",
+  "dato_de_prueba": true,
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.19,
+          -17.7735
+        ]
+      },
+      "properties": {
+        "nombre": "Entrada Norte",
+        "tipo": "entrada",
+        "dato_de_prueba": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1945,
+          -17.7778
+        ]
+      },
+      "properties": {
+        "nombre": "Entrada Oeste",
+        "tipo": "entrada",
+        "dato_de_prueba": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1855,
+          -17.7778
+        ]
+      },
+      "properties": {
+        "nombre": "Entrada Este",
+        "tipo": "entrada",
+        "dato_de_prueba": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1914,
+          -17.7758
+        ]
+      },
+      "properties": {
+        "nombre": "Extintor Módulo 236",
+        "tipo": "extintor",
+        "dato_de_prueba": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1932,
+          -17.7774
+        ]
+      },
+      "properties": {
+        "nombre": "Centro Médico Universitario",
+        "tipo": "centro_medico",
+        "dato_de_prueba": true
+      }
+    }
+  ]
+}

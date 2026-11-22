@@ -1,0 +1,146 @@
+{
+  "type": "FeatureCollection",
+  "dato_de_prueba": true,
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -63.1907,
+              -17.7774
+            ],
+            [
+              -63.1893,
+              -17.7774
+            ],
+            [
+              -63.1893,
+              -17.7766
+            ],
+            [
+              -63.1907,
+              -17.7766
+            ],
+            [
+              -63.1907,
+              -17.7774
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "nombre": "Plaza central",
+        "tipo": "area_verde",
+        "dato_de_prueba": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -63.1942,
+              -17.7747
+            ],
+            [
+              -63.1928,
+              -17.7747
+            ],
+            [
+              -63.1928,
+              -17.7737
+            ],
+            [
+              -63.1942,
+              -17.7737
+            ],
+            [
+              -63.1942,
+              -17.7747
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "nombre": "Cancha polifuncional",
+        "tipo": "cancha",
+        "dato_de_prueba": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -63.1872,
+              -17.7747
+            ],
+            [
+              -63.1858,
+              -17.7747
+            ],
+            [
+              -63.1858,
+              -17.7737
+            ],
+            [
+              -63.1872,
+              -17.7737
+            ],
+            [
+              -63.1872,
+              -17.7747
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "nombre": "Cancha de fútbol",
+        "tipo": "cancha",
+        "dato_de_prueba": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -63.1934,
+              -17.781
+            ],
+            [
+              -63.1916,
+              -17.781
+            ],
+            [
+              -63.1916,
+              -17.7796
+            ],
+            [
+              -63.1934,
+              -17.7796
+            ],
+            [
+              -63.1934,
+              -17.781
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "nombre": "Jardín sur",
+        "tipo": "area_verde",
+        "dato_de_prueba": true
+      }
+    }
+  ]
+}

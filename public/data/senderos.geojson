@@ -1,0 +1,405 @@
+{
+  "type": "FeatureCollection",
+  "dato_de_prueba": true,
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -63.19,
+            -17.7735
+          ],
+          [
+            -63.19,
+            -17.7762
+          ]
+        ]
+      },
+      "properties": {
+        "nombre": "Eje central",
+        "tipo": "principal",
+        "dato_de_prueba": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -63.19,
+            -17.7762
+          ],
+          [
+            -63.19,
+            -17.7778
+          ]
+        ]
+      },
+      "properties": {
+        "nombre": "Eje central",
+        "tipo": "principal",
+        "dato_de_prueba": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -63.19,
+            -17.7778
+          ],
+          [
+            -63.19,
+            -17.77985
+          ]
+        ]
+      },
+      "properties": {
+        "nombre": "Eje central",
+        "tipo": "principal",
+        "dato_de_prueba": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -63.1935,
+            -17.7762
+          ],
+          [
+            -63.1918,
+            -17.7762
+          ]
+        ]
+      },
+      "properties": {
+        "nombre": "Paseo norte",
+        "tipo": "principal",
+        "dato_de_prueba": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -63.1918,
+            -17.7762
+          ],
+          [
+            -63.19,
+            -17.7762
+          ]
+        ]
+      },
+      "properties": {
+        "nombre": "Paseo norte",
+        "tipo": "principal",
+        "dato_de_prueba": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -63.19,
+            -17.7762
+          ],
+          [
+            -63.188,
+            -17.7762
+          ]
+        ]
+      },
+      "properties": {
+        "nombre": "Paseo norte",
+        "tipo": "principal",
+        "dato_de_prueba": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -63.188,
+            -17.7762
+          ],
+          [
+            -63.1865,
+            -17.7762
+          ]
+        ]
+      },
+      "properties": {
+        "nombre": "Paseo norte",
+        "tipo": "principal",
+        "dato_de_prueba": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -63.1945,
+            -17.7778
+          ],
+          [
+            -63.1935,
+            -17.7778
+          ]
+        ]
+      },
+      "properties": {
+        "nombre": "Paseo sur",
+        "tipo": "principal",
+        "dato_de_prueba": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -63.1935,
+            -17.7778
+          ],
+          [
+            -63.1922,
+            -17.7778
+          ]
+        ]
+      },
+      "properties": {
+        "nombre": "Paseo sur",
+        "tipo": "principal",
+        "dato_de_prueba": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -63.1922,
+            -17.7778
+          ],
+          [
+            -63.19,
+            -17.7778
+          ]
+        ]
+      },
+      "properties": {
+        "nombre": "Paseo sur",
+        "tipo": "principal",
+        "dato_de_prueba": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -63.19,
+            -17.7778
+          ],
+          [
+            -63.1878,
+            -17.7778
+          ]
+        ]
+      },
+      "properties": {
+        "nombre": "Paseo sur",
+        "tipo": "principal",
+        "dato_de_prueba": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -63.1878,
+            -17.7778
+          ],
+          [
+            -63.1865,
+            -17.7778
+          ]
+        ]
+      },
+      "properties": {
+        "nombre": "Paseo sur",
+        "tipo": "principal",
+        "dato_de_prueba": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -63.1865,
+            -17.7778
+          ],
+          [
+            -63.1855,
+            -17.7778
+          ]
+        ]
+      },
+      "properties": {
+        "nombre": "Paseo sur",
+        "tipo": "principal",
+        "dato_de_prueba": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -63.1935,
+            -17.7762
+          ],
+          [
+            -63.1935,
+            -17.7778
+          ]
+        ]
+      },
+      "properties": {
+        "nombre": "Sendero perimetral oeste",
+        "tipo": "interno",
+        "dato_de_prueba": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -63.1865,
+            -17.7762
+          ],
+          [
+            -63.1865,
+            -17.7778
+          ]
+        ]
+      },
+      "properties": {
+        "nombre": "Sendero perimetral este",
+        "tipo": "interno",
+        "dato_de_prueba": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -63.1918,
+            -17.7762
+          ],
+          [
+            -63.1918,
+            -17.7752
+          ]
+        ]
+      },
+      "properties": {
+        "nombre": "Acceso Módulo 236",
+        "tipo": "acceso",
+        "dato_de_prueba": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -63.188,
+            -17.7762
+          ],
+          [
+            -63.188,
+            -17.7752
+          ]
+        ]
+      },
+      "properties": {
+        "nombre": "Acceso Módulo 225",
+        "tipo": "acceso",
+        "dato_de_prueba": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -63.1922,
+            -17.7778
+          ],
+          [
+            -63.1922,
+            -17.7784
+          ]
+        ]
+      },
+      "properties": {
+        "nombre": "Acceso Módulo 213",
+        "tipo": "acceso",
+        "dato_de_prueba": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -63.1878,
+            -17.7778
+          ],
+          [
+            -63.1878,
+            -17.7784
+          ]
+        ]
+      },
+      "properties": {
+        "nombre": "Acceso Módulo 214",
+        "tipo": "acceso",
+        "dato_de_prueba": true
+      }
+    }
+  ]
+}

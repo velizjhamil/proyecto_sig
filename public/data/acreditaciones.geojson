@@ -1,0 +1,111 @@
+{
+  "type": "FeatureCollection",
+  "dato_de_prueba": true,
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1918,
+          -17.775
+        ]
+      },
+      "properties": {
+        "nombre": "Oficina de Acreditación FICCT",
+        "sigla": "FICCT",
+        "facultad": "Ciencias de la Computación y Telecomunicaciones",
+        "edificio": "Módulo 236",
+        "piso": 2,
+        "horario": "Lun–Vie 08:00–12:00 / 14:30–18:30",
+        "telefono": "3-3550101",
+        "categoria": "oficina_acreditacion",
+        "dato_de_prueba": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.188,
+          -17.775
+        ]
+      },
+      "properties": {
+        "nombre": "Oficina de Acreditación FCET",
+        "sigla": "FCET",
+        "facultad": "Ciencias Exactas y Tecnología",
+        "edificio": "Módulo 225",
+        "piso": 1,
+        "horario": "Lun–Vie 08:00–12:00 / 14:30–18:30",
+        "telefono": "3-3550102",
+        "categoria": "oficina_acreditacion",
+        "dato_de_prueba": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1922,
+          -17.7786
+        ]
+      },
+      "properties": {
+        "nombre": "Oficina de Acreditación FH",
+        "sigla": "FH",
+        "facultad": "Humanidades",
+        "edificio": "Módulo 213",
+        "piso": 1,
+        "horario": "Lun–Vie 08:00–12:00 / 14:30–18:30",
+        "telefono": "3-3550103",
+        "categoria": "oficina_acreditacion",
+        "dato_de_prueba": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1878,
+          -17.7786
+        ]
+      },
+      "properties": {
+        "nombre": "Oficina de Acreditación FCJ",
+        "sigla": "FCJ",
+        "facultad": "Ciencias Jurídicas, Políticas y Sociales",
+        "edificio": "Módulo 214",
+        "piso": 2,
+        "horario": "Lun–Vie 08:00–12:00 / 14:30–18:30",
+        "telefono": "3-3550104",
+        "categoria": "oficina_acreditacion",
+        "dato_de_prueba": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.19,
+          -17.78
+        ]
+      },
+      "properties": {
+        "nombre": "Oficina de Acreditación FCEAF",
+        "sigla": "FCEAF",
+        "facultad": "Ciencias Económicas, Administrativas y Financieras",
+        "edificio": "Módulo 216",
+        "piso": 1,
+        "horario": "Lun–Vie 08:00–12:00 / 14:30–18:30",
+        "telefono": "3-3550105",
+        "categoria": "oficina_acreditacion",
+        "dato_de_prueba": true
+      }
+    }
+  ]
+}
