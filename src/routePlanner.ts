@@ -1,32 +1,38 @@
 import * as maplibregl from 'maplibre-gl'
 import { bbox, distance, point } from '@turf/turf'
-import { CAMPUS_CENTER, MAX_METERS_FROM_CAMPUS, NEARBY_SERVICE_METERS, NEARBY_SERVICE_TYPES } from './config'
+import {
+  CAMPUS_CENTER,
+  CAMPUS_FALLBACK_ORIGIN,
+  MAX_METERS_FROM_CAMPUS,
+  NEARBY_SERVICE_METERS,
+  NEARBY_SERVICE_TYPES,
+} from './config'
 import { setRouteData } from './map/layers'
 import { computeRoute, servicesNearRoute } from './routing/dijkstra'
 import { isMobile } from './ui/shell'
 import type { Sidebar } from './ui/sidebar'
-import type { EntranceFeature, LngLat, OfficeFeature, Origin, OriginKind, Route, RoutingGraph, ServiceFeature } from './types'
+import type { CampusPlace, LngLat, Origin, OriginKind, Route, RoutingGraph, ServiceFeature } from './types'
 
 interface PlannerHooks {
   closePopup: () => void
-  selectOffice: (sigla: string | null) => void
+  selectPlace: (place: CampusPlace | null) => void
 }
 
-/** Walking-route state machine: origin (GPS, map pick or entrance), destination office and the drawn route. */
+/** Walking-route state machine: origin (GPS, map pick or campus fallback), destination place and the drawn route. */
 export function createRoutePlanner(map: maplibregl.Map, sidebar: Sidebar, hooks: PlannerHooks) {
   let graph: RoutingGraph | null = null
   let services: ServiceFeature[] = []
   let origin: Origin | null = null
-  let destination: OfficeFeature | null = null
+  let destination: CampusPlace | null = null
   let picking = false
   let originMarker: maplibregl.Marker | null = null
 
-  const testFromEntrance = { label: 'Usar entrada del campus para probar', onClick: useCampusEntrance }
-
-  function useCampusEntrance() {
-    if (!sidebar.selectFirstEntrance()) {
-      sidebar.showNotice('Las entradas del campus aún no están cargadas. Intenta de nuevo en unos segundos.', 'warning')
-    }
+  const useFallbackOrigin = {
+    label: 'Probar desde el campus (Vicerrectorado)',
+    onClick: () => {
+      setPicking(false)
+      setOrigin(CAMPUS_FALLBACK_ORIGIN.coordinates, CAMPUS_FALLBACK_ORIGIN.label, 'campus')
+    },
   }
 
   /** Draws (or moves) the pulsing marker; GPS fixes are blue, simulated origins are cyan. */
@@ -50,33 +56,32 @@ export function createRoutePlanner(map: maplibregl.Map, sidebar: Sidebar, hooks:
         // Keep the real position visible even though the campus path network cannot route from it.
         placeOriginMarker(coordinates, label, kind)
         map.flyTo({ center: coordinates, zoom: 15, pitch: 0, bearing: 0, duration: 1400, essential: true })
-        sidebar.showNotice(`Te encontramos a ${km} km del campus: fuera del alcance de los senderos.`, 'warning', testFromEntrance)
+        sidebar.showNotice(`Te encontramos a ${km} km del campus: fuera del alcance de los senderos.`, 'warning', useFallbackOrigin)
       } else {
-        sidebar.showNotice(`Ese punto está a ${km} km del campus. Elige un punto dentro del campus o una de sus entradas.`, 'warning')
+        sidebar.showNotice(`Ese punto está a ${km} km del campus. Elige un punto dentro del campus.`, 'warning')
       }
       return
     }
     origin = { coordinates, label, kind }
-    if (kind !== 'entrada') sidebar.clearEntrance()
     placeOriginMarker(coordinates, label, kind)
     sidebar.setRouteStatus(origin, destination)
     if (destination) {
       calculateRoute()
     } else {
       sidebar.showNotice(kind === 'gps'
-        ? 'Ubicación encontrada. Ahora abre una oficina y pulsa “Cómo llegar”.'
-        : 'Inicio listo. Ahora abre una oficina y pulsa “Cómo llegar”.')
-      map.flyTo({ center: coordinates, zoom: Math.max(map.getZoom(), 17.5), duration: 1200, essential: true })
+        ? 'Ubicación lista. Ahora elige un destino en la lista o en el mapa.'
+        : 'Inicio listo. Ahora elige un destino en la lista o en el mapa.')
+      map.flyTo({ center: coordinates, zoom: Math.max(map.getZoom(), 17.2), duration: 1200, essential: true })
     }
   }
 
   function locateUser() {
     if (!('geolocation' in navigator)) {
-      sidebar.showNotice('Tu navegador no permite obtener la ubicación. Elige una entrada del campus o un punto en el mapa.', 'warning', testFromEntrance)
+      sidebar.showNotice('Tu navegador no permite obtener la ubicación. Elige un punto en el mapa.', 'warning', useFallbackOrigin)
       return
     }
     if (!window.isSecureContext) {
-      sidebar.showNotice('La ubicación solo funciona con HTTPS o en localhost. Abre la app desde una dirección segura o elige una entrada del campus.', 'warning', testFromEntrance)
+      sidebar.showNotice('La ubicación solo funciona con HTTPS o en localhost.', 'warning', useFallbackOrigin)
       return
     }
     setPicking(false)
@@ -91,11 +96,11 @@ export function createRoutePlanner(map: maplibregl.Map, sidebar: Sidebar, hooks:
       error => {
         sidebar.setLocating(false)
         const reasons: Record<number, string> = {
-          [error.PERMISSION_DENIED]: 'Permiso de ubicación denegado. Actívalo en la configuración del navegador (icono junto a la dirección).',
-          [error.POSITION_UNAVAILABLE]: 'Ubicación no disponible: el dispositivo no pudo determinar dónde estás (revisa el Wi-Fi o los servicios de ubicación del sistema).',
+          [error.PERMISSION_DENIED]: 'Permiso de ubicación denegado. Actívalo en la configuración del navegador.',
+          [error.POSITION_UNAVAILABLE]: 'Ubicación no disponible: el dispositivo no pudo determinar dónde estás.',
           [error.TIMEOUT]: 'Tiempo agotado: la búsqueda de ubicación tardó más de 10 segundos.',
         }
-        sidebar.showNotice(reasons[error.code] ?? `No se pudo obtener tu ubicación (${error.message}).`, 'warning', testFromEntrance)
+        sidebar.showNotice(reasons[error.code] ?? `No se pudo obtener tu ubicación (${error.message}).`, 'warning', useFallbackOrigin)
       },
       // Network/Wi-Fi positioning answers fast on laptops and desktops without GPS.
       { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 },
@@ -122,8 +127,9 @@ export function createRoutePlanner(map: maplibregl.Map, sidebar: Sidebar, hooks:
    */
   function fitRoute(route: Route) {
     const [minX, minY, maxX, maxY] = bbox(route.full)
+    const leftPadding = !isMobile() && sidebar.isOpen() ? 396 : 70
     const camera = map.cameraForBounds([[minX, minY], [maxX, maxY]], {
-      padding: isMobile() ? { top: 60, bottom: 90, left: 30, right: 70 } : { top: 70, bottom: 90, left: 70, right: 80 },
+      padding: isMobile() ? { top: 60, bottom: 90, left: 30, right: 70 } : { top: 70, bottom: 90, left: leftPadding, right: 80 },
       bearing: map.getBearing(),
     })
     if (!camera?.zoom) return
@@ -137,7 +143,7 @@ export function createRoutePlanner(map: maplibregl.Map, sidebar: Sidebar, hooks:
       sidebar.showNotice('La red de senderos aún no está cargada. Intenta de nuevo en unos segundos.', 'warning')
       return
     }
-    const route = computeRoute(graph, origin.coordinates, destination.geometry.coordinates as LngLat)
+    const route = computeRoute(graph, origin.coordinates, destination.coordinates)
     if (!route) {
       sidebar.showNotice('No se encontró un camino por los senderos entre esos puntos.', 'warning')
       return
@@ -145,7 +151,7 @@ export function createRoutePlanner(map: maplibregl.Map, sidebar: Sidebar, hooks:
     const nearby = servicesNearRoute(route, services, NEARBY_SERVICE_TYPES, NEARBY_SERVICE_METERS)
     setRouteData(map, route)
     hooks.closePopup()
-    hooks.selectOffice(String(destination.properties.sigla ?? ''))
+    hooks.selectPlace(destination)
     sidebar.showRouteSummary(route, nearby, origin, destination)
     sidebar.showNotice(null)
     // On phones the summary lives in the stacked panel above the map.
@@ -153,13 +159,17 @@ export function createRoutePlanner(map: maplibregl.Map, sidebar: Sidebar, hooks:
     fitRoute(route)
   }
 
-  function routeTo(office: OfficeFeature) {
-    destination = office
+  function routeTo(place: CampusPlace) {
+    destination = place
     sidebar.setRouteStatus(origin, destination)
     if (!origin) {
       hooks.closePopup()
-      hooks.selectOffice(String(office.properties.sigla ?? ''))
-      sidebar.showNotice('¿Desde dónde sales? Usa “Mi ubicación”, elige un punto en el mapa o una entrada del campus.')
+      hooks.selectPlace(place)
+      sidebar.showNotice(
+        `Elige desde dónde sales para llegar a ${place.title}:`,
+        'info',
+        { label: 'Usar mi ubicación ahora', onClick: locateUser },
+      )
       sidebar.setOpen(true)
       return
     }
@@ -170,7 +180,7 @@ export function createRoutePlanner(map: maplibregl.Map, sidebar: Sidebar, hooks:
     destination = null
     setRouteData(map, null)
     sidebar.hideRouteSummary()
-    hooks.selectOffice(null)
+    hooks.selectPlace(null)
     sidebar.setRouteStatus(origin, destination)
     sidebar.showNotice(null)
   }
@@ -178,8 +188,6 @@ export function createRoutePlanner(map: maplibregl.Map, sidebar: Sidebar, hooks:
   function setNetwork(nextGraph: RoutingGraph, nextServices: ServiceFeature[]) {
     graph = nextGraph
     services = nextServices
-    sidebar.setEntrances(services.filter((feature): feature is EntranceFeature =>
-      feature.geometry?.type === 'Point' && feature.properties?.tipo === 'entrada'))
   }
 
   map.on('click', event => {
@@ -195,10 +203,6 @@ export function createRoutePlanner(map: maplibregl.Map, sidebar: Sidebar, hooks:
     clearRoute,
     locateUser,
     togglePicking: () => setPicking(!picking),
-    setEntranceOrigin(coordinates: LngLat, label: string) {
-      setPicking(false)
-      setOrigin(coordinates, label, 'entrada')
-    },
     isPicking: () => picking,
   }
 }
