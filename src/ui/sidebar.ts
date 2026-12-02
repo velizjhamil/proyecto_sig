@@ -1,22 +1,22 @@
 import { NEARBY_SERVICE_METERS, SERVICE_LABELS } from '../config'
 import { walkingMinutes } from '../routing/dijkstra'
 import type {
-  EntranceFeature, LngLat, NearbyService, NoticeAction, NoticeTone, OfficeFeature, Origin, Route, ServiceProperties,
+  CampusPlace, NearbyService, NoticeAction, NoticeTone, Origin, PlaceKind, Route, ServiceProperties,
 } from '../types'
 import { ICONS } from './icons'
 
 export interface SidebarHandlers {
-  onSelectOffice: (office: OfficeFeature) => void
+  onSelectPlace: (place: CampusPlace) => void
+  onRoutePlace: (place: CampusPlace) => void
   onLocate: () => void
   onTogglePick: () => void
-  onEntrance: (coordinates: LngLat, label: string) => void
   onClearRoute: () => void
-  /** The panel changed width: the map must resize. */
-  onPanelResize: () => void
 }
 
+type PlaceFilter = 'all' | PlaceKind
+
 const $ = <T extends HTMLElement = HTMLElement>(selector: string) => document.querySelector<T>(selector)!
-const normalize = (value: unknown) => String(value ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+const normalize = (value: unknown) => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 
 function element<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text?: string) {
   const node = document.createElement(tag)
@@ -25,7 +25,13 @@ function element<K extends keyof HTMLElementTagNameMap>(tag: K, className: strin
   return node
 }
 
-/** Side panel: search, office list, walking-route controls and route summary. */
+function serviceGroup(tipo: string): string {
+  if (['clinic', 'doctors', 'pharmacy', 'dentist'].includes(tipo)) return 'health'
+  if (['library', 'theatre', 'studio', 'childcare'].includes(tipo)) return 'academic'
+  return 'general'
+}
+
+/** Side panel: search, category tabs, place list, walking-route controls and route summary. */
 export function createSidebar(handlers: SidebarHandlers) {
   const panel = $('#panel')
   const toggle = $<HTMLButtonElement>('#panel-toggle')
@@ -33,14 +39,16 @@ export function createSidebar(handlers: SidebarHandlers) {
   const list = $<HTMLUListElement>('#office-list')
   const countBadge = $('#office-count')
   const pickButton = $<HTMLButtonElement>('#pick-origin')
-  const entranceSelect = $<HTMLSelectElement>('#entrance-select')
+  const routeStatus = $('#route-status')
   const originStatus = $('#origin-status')
   const destinationStatus = $('#destination-status')
   const notice = $<HTMLParagraphElement>('#route-notice')
   const routeCard = $('#route-card')
+  const filterTabs = document.querySelectorAll<HTMLButtonElement>('.filter-tab')
 
-  let offices: OfficeFeature[] = []
-  let activeSigla: string | null = null
+  let places: CampusPlace[] = []
+  let activeId: string | null = null
+  let activeFilter: PlaceFilter = 'all'
 
   /* Panel visibility */
   const isOpen = () => !panel.classList.contains('is-hidden')
@@ -51,48 +59,80 @@ export function createSidebar(handlers: SidebarHandlers) {
     toggle.classList.toggle('is-collapsed', !open)
     toggle.setAttribute('aria-expanded', String(open))
     toggle.textContent = open ? '< Ocultar panel' : 'Mostrar panel >'
-    handlers.onPanelResize()
   }
   toggle.addEventListener('click', () => setOpen(!isOpen()))
-  panel.addEventListener('transitionend', event => { if (event.target === panel) handlers.onPanelResize() })
 
-  /* Search + office list */
+  /* Filter tabs */
+  filterTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      activeFilter = (tab.dataset.filter as PlaceFilter) ?? 'all'
+      filterTabs.forEach(btn => {
+        const selected = btn === tab
+        btn.classList.toggle('is-active', selected)
+        btn.setAttribute('aria-selected', String(selected))
+      })
+      renderList()
+    })
+  })
+
+  /* Search + place list */
   function renderList() {
     const query = normalize(input.value.trim())
-    const matches = offices.filter(({ properties }) =>
-      [properties.nombre, properties.facultad, properties.sigla].some(value => normalize(value).includes(query)))
-    countBadge.textContent = `${matches.length} ${matches.length === 1 ? 'oficina' : 'oficinas'}`
+    const matches = places.filter(place => {
+      if (activeFilter !== 'all' && place.kind !== activeFilter) return false
+      if (!query) return true
+      return [place.title, place.subtitle, place.badge].some(value => normalize(value).includes(query))
+    })
+    countBadge.textContent = `${matches.length} ${matches.length === 1 ? 'lugar' : 'lugares'}`
     if (!matches.length) {
       list.replaceChildren(element('li', 'empty', 'Sin resultados'))
       return
     }
-    list.replaceChildren(...matches.map(office => {
-      const sigla = String(office.properties.sigla ?? '')
+    list.replaceChildren(...matches.map(place => {
+      const row = document.createElement('li')
+      row.className = 'place-row'
+
       const button = element('button', 'office-item')
       button.type = 'button'
-      button.dataset.sigla = sigla
-      button.classList.toggle('is-active', sigla === activeSigla)
-      button.setAttribute('aria-label', String(office.properties.nombre ?? sigla))
+      button.dataset.placeId = place.id
+      button.classList.toggle('is-active', place.id === activeId)
+      button.setAttribute('aria-label', place.title)
+
       const text = element('span', 'office-text')
       text.append(
-        element('strong', '', String(office.properties.facultad ?? office.properties.nombre ?? '')),
-        element('small', '', `Piso ${office.properties.piso ?? '—'} · ${office.properties.edificio ?? ''}`),
+        element('strong', '', place.title),
+        element('small', '', place.subtitle),
       )
-      const arrow = element('span', 'office-arrow')
-      arrow.innerHTML = ICONS.chevron
-      button.append(element('span', 'office-sigla', sigla), text, arrow)
-      button.addEventListener('click', () => handlers.onSelectOffice(office))
-      const item = document.createElement('li')
-      item.append(button)
-      return item
+      const badge = element('span', `office-sigla is-${place.kind}`, place.badge)
+      button.append(badge, text)
+      button.addEventListener('click', () => handlers.onSelectPlace(place))
+
+      const routeButton = element('button', 'quick-route-btn')
+      routeButton.type = 'button'
+      routeButton.title = `Cómo llegar a ${place.title}`
+      routeButton.setAttribute('aria-label', `Cómo llegar a ${place.title}`)
+      routeButton.innerHTML = ICONS.directions
+      routeButton.addEventListener('click', event => {
+        event.stopPropagation()
+        handlers.onRoutePlace(place)
+      })
+
+      row.append(button, routeButton)
+      return row
     }))
   }
   input.addEventListener('input', renderList)
+  input.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && input.value) {
+      input.value = ''
+      renderList()
+    }
+  })
 
-  function setActive(sigla: string | null) {
-    activeSigla = sigla
+  function setActive(placeId: string | null) {
+    activeId = placeId
     list.querySelectorAll<HTMLButtonElement>('.office-item').forEach(button => {
-      const active = button.dataset.sigla === sigla
+      const active = button.dataset.placeId === placeId
       button.classList.toggle('is-active', active)
       button.setAttribute('aria-current', String(active))
     })
@@ -101,29 +141,6 @@ export function createSidebar(handlers: SidebarHandlers) {
   /* Route controls */
   $('#use-gps').addEventListener('click', handlers.onLocate)
   pickButton.addEventListener('click', handlers.onTogglePick)
-  entranceSelect.addEventListener('change', () => {
-    if (!entranceSelect.value) return
-    const [lng, lat] = entranceSelect.value.split(',').map(Number)
-    handlers.onEntrance([lng, lat], entranceSelect.selectedOptions[0].textContent ?? 'Entrada del campus')
-  })
-
-  function setEntrances(entrances: EntranceFeature[]) {
-    entranceSelect.append(...entrances.map(entrance => {
-      const option = document.createElement('option')
-      option.value = (entrance.geometry.coordinates as LngLat).join(',')
-      option.textContent = String(entrance.properties.nombre ?? 'Entrada')
-      return option
-    }))
-  }
-
-  /** Starts from the first campus entrance; returns false while entrances are not loaded yet. */
-  function selectFirstEntrance() {
-    const entrance = entranceSelect.options[1]
-    if (!entrance) return false
-    entranceSelect.value = entrance.value
-    entranceSelect.dispatchEvent(new Event('change'))
-    return true
-  }
 
   /** Both "Mi ubicación" buttons (panel and map) share the loading state. */
   function setLocating(active: boolean) {
@@ -151,19 +168,19 @@ export function createSidebar(handlers: SidebarHandlers) {
     if (message && tone === 'warning') setOpen(true)
   }
 
-  function setRouteStatus(origin: Origin | null, destination: OfficeFeature | null) {
+  function setRouteStatus(origin: Origin | null, destination: CampusPlace | null) {
     originStatus.textContent = origin?.label ?? 'Sin definir'
     destinationStatus.textContent = destination
-      ? `${destination.properties.sigla} · ${destination.properties.edificio}`
-      : 'Usa “Cómo llegar” en una oficina'
+      ? destination.title
+      : 'Elige un lugar o pulsa ruta'
   }
 
   /* Route summary card */
-  function showRouteSummary(route: Route, nearby: NearbyService<ServiceProperties>[], origin: Origin, destination: OfficeFeature) {
+  function showRouteSummary(route: Route, nearby: NearbyService<ServiceProperties>[], origin: Origin, destination: CampusPlace) {
     const header = element('header', 'route-card-header')
     const titles = element('div', 'route-card-titles')
-    titles.append(element('p', 'eyebrow', 'Ruta peatonal'), element('h2', 'route-card-title', String(destination.properties.nombre ?? 'Destino')))
-    header.append(element('span', 'popup-sigla', String(destination.properties.sigla ?? '')), titles)
+    titles.append(element('p', 'eyebrow', 'Ruta activa'), element('h2', 'route-card-title', destination.title))
+    header.append(element('span', `popup-sigla is-${destination.kind}`, destination.badge), titles)
 
     const stats = element('div', 'route-stats')
     const stat = (value: string, label: string) => {
@@ -181,12 +198,13 @@ export function createSidebar(handlers: SidebarHandlers) {
       servicesList.append(element('li', 'route-service is-empty', `Ninguno a menos de ${NEARBY_SERVICE_METERS} m del recorrido.`))
     }
     for (const { feature, distanceMeters } of nearby) {
-      const tipo = String(feature.properties.tipo)
+      const tipo = String(feature.properties?.tipo ?? '')
+      const typeLabel = SERVICE_LABELS[tipo] ?? tipo.replaceAll('_', ' ')
       const item = element('li', 'route-service')
       item.append(
-        element('i', `service-dot is-${tipo}`),
-        element('span', '', String(feature.properties.nombre ?? SERVICE_LABELS[tipo] ?? tipo)),
-        element('small', '', `${SERVICE_LABELS[tipo] ?? tipo} · a ${Math.round(distanceMeters)} m`),
+        element('i', `service-dot is-${serviceGroup(tipo)}`),
+        element('span', '', String(feature.properties?.nombre ?? typeLabel)),
+        element('small', '', `${typeLabel} · a ${Math.round(distanceMeters)} m`),
       )
       servicesList.append(item)
     }
@@ -201,21 +219,20 @@ export function createSidebar(handlers: SidebarHandlers) {
       servicesList, clear,
     )
     routeCard.hidden = false
+    routeStatus.hidden = true
   }
 
   function hideRouteSummary() {
     routeCard.hidden = true
     routeCard.replaceChildren()
+    routeStatus.hidden = false
   }
 
   return {
     isOpen,
     setOpen,
-    setOffices(next: OfficeFeature[]) { offices = next; renderList() },
+    setPlaces(next: CampusPlace[]) { places = next; renderList() },
     setActive,
-    setEntrances,
-    selectFirstEntrance,
-    clearEntrance() { entranceSelect.value = '' },
     setLocating,
     setPicking,
     showNotice,

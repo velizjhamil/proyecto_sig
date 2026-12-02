@@ -5,8 +5,58 @@ import type { GraphNode, LngLat, NearbyService, Route, RoutingGraph } from '../t
 /** Average walking speed: 4.5 km/h. */
 export const WALKING_METERS_PER_MINUTE = 75
 
+/** Cost multipliers so Dijkstra prefers pedestrian paths over vehicular avenues while keeping crossings usable. */
+const HIGHWAY_PENALTIES: Record<string, number> = {
+  footway: 1,
+  path: 1,
+  steps: 1.05,
+  pedestrian: 1,
+  cycleway: 1.15,
+  service: 1.5,
+  residential: 1.6,
+  tertiary: 2.2,
+  tertiary_link: 2.2,
+  secondary: 3,
+  secondary_link: 3,
+  primary: 4.5,
+  primary_link: 4.5,
+}
+
 const keyOf = ([lng, lat]: Position) => `${lng.toFixed(7)},${lat.toFixed(7)}`
 const samePosition = (a: Position, b: Position) => keyOf(a) === keyOf(b)
+
+/** Keeps only the largest connected component so nearestNode never snaps to an isolated stub. */
+function largestConnectedComponent(nodes: Map<string, GraphNode>, edges: Map<string, Map<string, number>>): RoutingGraph {
+  const visited = new Set<string>()
+  let bestComponent: string[] = []
+
+  for (const startId of nodes.keys()) {
+    if (visited.has(startId)) continue
+    const component: string[] = []
+    const queue = [startId]
+    visited.add(startId)
+    while (queue.length) {
+      const id = queue.pop()!
+      component.push(id)
+      for (const neighbor of edges.get(id)?.keys() ?? []) {
+        if (!visited.has(neighbor)) {
+          visited.add(neighbor)
+          queue.push(neighbor)
+        }
+      }
+    }
+    if (component.length > bestComponent.length) bestComponent = component
+  }
+
+  const keep = new Set(bestComponent)
+  const filteredNodes = new Map<string, GraphNode>()
+  const filteredEdges = new Map<string, Map<string, number>>()
+  for (const id of keep) {
+    filteredNodes.set(id, nodes.get(id)!)
+    filteredEdges.set(id, edges.get(id)!)
+  }
+  return { nodes: filteredNodes, edges: filteredEdges }
+}
 
 export function buildGraph(paths: FeatureCollection<Geometry>): RoutingGraph {
   const nodes = new Map<string, GraphNode>()
@@ -23,6 +73,8 @@ export function buildGraph(paths: FeatureCollection<Geometry>): RoutingGraph {
 
   for (const feature of paths.features) {
     const geometry = feature.geometry
+    const highway = String(feature.properties?.highway ?? '')
+    const penalty = HIGHWAY_PENALTIES[highway] ?? 1.5
     const lines = geometry?.type === 'LineString' ? [geometry.coordinates]
       : geometry?.type === 'MultiLineString' ? geometry.coordinates
         : []
@@ -31,7 +83,7 @@ export function buildGraph(paths: FeatureCollection<Geometry>): RoutingGraph {
         const from = addNode(line[index - 1])
         const to = addNode(line[index])
         if (from === to) continue
-        const weight = distance(point(line[index - 1]), point(line[index]), { units: 'meters' })
+        const weight = distance(point(line[index - 1]), point(line[index]), { units: 'meters' }) * penalty
         const current = edges.get(from)!.get(to)
         if (current === undefined || weight < current) {
           edges.get(from)!.set(to, weight)
@@ -40,7 +92,7 @@ export function buildGraph(paths: FeatureCollection<Geometry>): RoutingGraph {
       }
     }
   }
-  return { nodes, edges }
+  return largestConnectedComponent(nodes, edges)
 }
 
 export function nearestNode(graph: RoutingGraph, coordinates: LngLat) {

@@ -1,405 +1,573 @@
 {
-  "type": "FeatureCollection",
-  "dato_de_prueba": true,
-  "features": [
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -63.19,
-            -17.7735
-          ],
-          [
-            -63.19,
-            -17.7762
-          ]
-        ]
-      },
-      "properties": {
-        "nombre": "Eje central",
-        "tipo": "principal",
-        "dato_de_prueba": true
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -63.19,
-            -17.7762
-          ],
-          [
-            -63.19,
-            -17.7778
-          ]
-        ]
-      },
-      "properties": {
-        "nombre": "Eje central",
-        "tipo": "principal",
-        "dato_de_prueba": true
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -63.19,
-            -17.7778
-          ],
-          [
-            -63.19,
-            -17.77985
-          ]
-        ]
-      },
-      "properties": {
-        "nombre": "Eje central",
-        "tipo": "principal",
-        "dato_de_prueba": true
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -63.1935,
-            -17.7762
-          ],
-          [
-            -63.1918,
-            -17.7762
-          ]
-        ]
-      },
-      "properties": {
-        "nombre": "Paseo norte",
-        "tipo": "principal",
-        "dato_de_prueba": true
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -63.1918,
-            -17.7762
-          ],
-          [
-            -63.19,
-            -17.7762
-          ]
-        ]
-      },
-      "properties": {
-        "nombre": "Paseo norte",
-        "tipo": "principal",
-        "dato_de_prueba": true
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -63.19,
-            -17.7762
-          ],
-          [
-            -63.188,
-            -17.7762
-          ]
-        ]
-      },
-      "properties": {
-        "nombre": "Paseo norte",
-        "tipo": "principal",
-        "dato_de_prueba": true
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -63.188,
-            -17.7762
-          ],
-          [
-            -63.1865,
-            -17.7762
-          ]
-        ]
-      },
-      "properties": {
-        "nombre": "Paseo norte",
-        "tipo": "principal",
-        "dato_de_prueba": true
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -63.1945,
-            -17.7778
-          ],
-          [
-            -63.1935,
-            -17.7778
-          ]
-        ]
-      },
-      "properties": {
-        "nombre": "Paseo sur",
-        "tipo": "principal",
-        "dato_de_prueba": true
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -63.1935,
-            -17.7778
-          ],
-          [
-            -63.1922,
-            -17.7778
-          ]
-        ]
-      },
-      "properties": {
-        "nombre": "Paseo sur",
-        "tipo": "principal",
-        "dato_de_prueba": true
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -63.1922,
-            -17.7778
-          ],
-          [
-            -63.19,
-            -17.7778
-          ]
-        ]
-      },
-      "properties": {
-        "nombre": "Paseo sur",
-        "tipo": "principal",
-        "dato_de_prueba": true
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -63.19,
-            -17.7778
-          ],
-          [
-            -63.1878,
-            -17.7778
-          ]
-        ]
-      },
-      "properties": {
-        "nombre": "Paseo sur",
-        "tipo": "principal",
-        "dato_de_prueba": true
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -63.1878,
-            -17.7778
-          ],
-          [
-            -63.1865,
-            -17.7778
-          ]
-        ]
-      },
-      "properties": {
-        "nombre": "Paseo sur",
-        "tipo": "principal",
-        "dato_de_prueba": true
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -63.1865,
-            -17.7778
-          ],
-          [
-            -63.1855,
-            -17.7778
-          ]
-        ]
-      },
-      "properties": {
-        "nombre": "Paseo sur",
-        "tipo": "principal",
-        "dato_de_prueba": true
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -63.1935,
-            -17.7762
-          ],
-          [
-            -63.1935,
-            -17.7778
-          ]
-        ]
-      },
-      "properties": {
-        "nombre": "Sendero perimetral oeste",
-        "tipo": "interno",
-        "dato_de_prueba": true
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -63.1865,
-            -17.7762
-          ],
-          [
-            -63.1865,
-            -17.7778
-          ]
-        ]
-      },
-      "properties": {
-        "nombre": "Sendero perimetral este",
-        "tipo": "interno",
-        "dato_de_prueba": true
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -63.1918,
-            -17.7762
-          ],
-          [
-            -63.1918,
-            -17.7752
-          ]
-        ]
-      },
-      "properties": {
-        "nombre": "Acceso Módulo 236",
-        "tipo": "acceso",
-        "dato_de_prueba": true
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -63.188,
-            -17.7762
-          ],
-          [
-            -63.188,
-            -17.7752
-          ]
-        ]
-      },
-      "properties": {
-        "nombre": "Acceso Módulo 225",
-        "tipo": "acceso",
-        "dato_de_prueba": true
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -63.1922,
-            -17.7778
-          ],
-          [
-            -63.1922,
-            -17.7784
-          ]
-        ]
-      },
-      "properties": {
-        "nombre": "Acceso Módulo 213",
-        "tipo": "acceso",
-        "dato_de_prueba": true
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -63.1878,
-            -17.7778
-          ],
-          [
-            -63.1878,
-            -17.7784
-          ]
-        ]
-      },
-      "properties": {
-        "nombre": "Acceso Módulo 214",
-        "tipo": "acceso",
-        "dato_de_prueba": true
-      }
-    }
-  ]
+"type": "FeatureCollection",
+"name": "senderos",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{"type":"Feature","properties":{"fid":1,"highway":"secondary","footway":null,"surface":"asphalt","oneway":"yes","name":"Avenida Busch","longitud_m":174.69},"geometry":{"type":"LineString","coordinates":[[-63.1910143,-17.7737416],[-63.1907273,-17.7737756],[-63.1906923,-17.7737802],[-63.1893807,-17.7739502]]}},
+{"type":"Feature","properties":{"fid":2,"highway":"secondary","footway":null,"surface":"asphalt","oneway":"yes","name":"Avenida Busch","longitud_m":671.79},"geometry":{"type":"LineString","coordinates":[[-63.1981057,-17.772863],[-63.1971558,-17.7729776],[-63.1971129,-17.7729831],[-63.1970154,-17.7729955],[-63.1969594,-17.7730026],[-63.1958051,-17.773145],[-63.1951744,-17.7732234],[-63.1949381,-17.7732549],[-63.1944849,-17.7733091],[-63.1930637,-17.7734873],[-63.1929309,-17.773504],[-63.1926041,-17.7735499],[-63.1924721,-17.7735706],[-63.1922092,-17.7736117],[-63.1920246,-17.7736371],[-63.1919226,-17.7736521],[-63.1918243,-17.7736685]]}},
+{"type":"Feature","properties":{"fid":3,"highway":"secondary","footway":null,"surface":"paving_stones","oneway":"yes","name":"Calle 21 de Mayo","longitud_m":106.85},"geometry":{"type":"LineString","coordinates":[[-63.184588,-17.7754946],[-63.1845936,-17.7754196],[-63.184705,-17.7745354]]}},
+{"type":"Feature","properties":{"fid":4,"highway":"tertiary","footway":null,"surface":"asphalt","oneway":"yes","name":"Avenida Hernando Sanabria","longitud_m":272.45},"geometry":{"type":"LineString","coordinates":[[-63.1909806,-17.7798463],[-63.1914361,-17.7797624],[-63.1915033,-17.7797501],[-63.1915284,-17.7797447],[-63.1921498,-17.7796312],[-63.1931104,-17.7794323],[-63.1933541,-17.7793693],[-63.1933998,-17.7793388],[-63.1934593,-17.7792754]]}},
+{"type":"Feature","properties":{"fid":5,"highway":"secondary","footway":null,"surface":"concrete","oneway":"yes","name":"Avenida Noel Kempff","longitud_m":264.77},"geometry":{"type":"LineString","coordinates":[[-63.2030179,-17.7747125],[-63.2030096,-17.7746747],[-63.2029363,-17.7742662],[-63.2028605,-17.7738519],[-63.2028454,-17.7737696],[-63.202707,-17.7728801],[-63.2026752,-17.7727364],[-63.2026361,-17.7726431],[-63.2025993,-17.7725798],[-63.2024686,-17.772403]]}},
+{"type":"Feature","properties":{"fid":6,"highway":"residential","footway":null,"surface":null,"oneway":"yes","name":"Calle Isidro Ajata","longitud_m":141.01},"geometry":{"type":"LineString","coordinates":[[-63.2003086,-17.7740919],[-63.1989945,-17.7742904]]}},
+{"type":"Feature","properties":{"fid":7,"highway":"residential","footway":null,"surface":null,"oneway":"yes","name":"Calle 23 de Septiembre","longitud_m":123.88},"geometry":{"type":"LineString","coordinates":[[-63.1990063,-17.7737044],[-63.2001717,-17.7736205]]}},
+{"type":"Feature","properties":{"fid":8,"highway":"residential","footway":null,"surface":"asphalt","oneway":null,"name":"Calle 3 de Mayo","longitud_m":317.39},"geometry":{"type":"LineString","coordinates":[[-63.2011974,-17.7767739],[-63.2000656,-17.7773901],[-63.1991048,-17.7779762],[-63.198848,-17.7783828],[-63.1988265,-17.7784339]]}},
+{"type":"Feature","properties":{"fid":9,"highway":"residential","footway":null,"surface":null,"oneway":"yes","name":"Calle 31 de Diciembre","longitud_m":136.35},"geometry":{"type":"LineString","coordinates":[[-63.1995422,-17.7759009],[-63.2007622,-17.7755102]]}},
+{"type":"Feature","properties":{"fid":10,"highway":"residential","footway":null,"surface":"concrete","oneway":null,"name":"Calle 4","longitud_m":204.53},"geometry":{"type":"LineString","coordinates":[[-63.2017323,-17.7762372],[-63.2020388,-17.7758535],[-63.2023584,-17.7754533],[-63.202423,-17.7753676],[-63.2026821,-17.7750604],[-63.2027659,-17.7749346],[-63.2028377,-17.7748177],[-63.2028612,-17.774745]]}},
+{"type":"Feature","properties":{"fid":11,"highway":"residential","footway":null,"surface":"asphalt","oneway":"yes","name":"Calle 3","longitud_m":98.6},"geometry":{"type":"LineString","coordinates":[[-63.2023584,-17.7754533],[-63.2027431,-17.7757219],[-63.2027967,-17.7757423],[-63.2028539,-17.7757476],[-63.2031914,-17.7757169]]}},
+{"type":"Feature","properties":{"fid":12,"highway":"residential","footway":null,"surface":"asphalt","oneway":"yes","name":"Calle 2","longitud_m":303.47},"geometry":{"type":"LineString","coordinates":[[-63.2033598,-17.7767422],[-63.2032192,-17.7766877],[-63.2020388,-17.7758535],[-63.2013197,-17.7753065],[-63.2012726,-17.7752404],[-63.2012424,-17.7751702],[-63.2012046,-17.7750177]]}},
+{"type":"Feature","properties":{"fid":13,"highway":"residential","footway":null,"surface":"concrete","oneway":null,"name":"Calle Raúl Bascopé","longitud_m":360.93},"geometry":{"type":"LineString","coordinates":[[-63.1990256,-17.7727426],[-63.1990242,-17.7728153],[-63.1990063,-17.7737044],[-63.1989945,-17.7742904],[-63.1989874,-17.7746388],[-63.1989762,-17.7751976],[-63.1989611,-17.7759442],[-63.198987,-17.775999]]}},
+{"type":"Feature","properties":{"fid":14,"highway":"residential","footway":null,"surface":null,"oneway":null,"name":"Calle 8 de Febrero","longitud_m":84.47},"geometry":{"type":"LineString","coordinates":[[-63.1991048,-17.7779762],[-63.1984441,-17.7775493]]}},
+{"type":"Feature","properties":{"fid":15,"highway":"residential","footway":null,"surface":"concrete","oneway":"yes","name":"Calle Pedro Rojas","longitud_m":448.91},"geometry":{"type":"LineString","coordinates":[[-63.2009718,-17.7761189],[-63.1997566,-17.776506],[-63.198882,-17.7768204],[-63.1988027,-17.7769112],[-63.1984441,-17.7775493],[-63.1979909,-17.7785519]]}},
+{"type":"Feature","properties":{"fid":16,"highway":"residential","footway":null,"surface":"concrete","oneway":"yes","name":"Calle 1","longitud_m":216.16},"geometry":{"type":"LineString","coordinates":[[-63.2017323,-17.7762372],[-63.2033446,-17.7774336]]}},
+{"type":"Feature","properties":{"fid":17,"highway":"residential","footway":null,"surface":"concrete","oneway":null,"name":"Calle Santos Ortiz","longitud_m":625.16},"geometry":{"type":"LineString","coordinates":[[-63.1998695,-17.7726348],[-63.1999166,-17.7727924],[-63.2001717,-17.7736205],[-63.2003086,-17.7740919],[-63.2004047,-17.7744198],[-63.2005662,-17.7749413],[-63.2006204,-17.7750987],[-63.2007622,-17.7755102],[-63.2009718,-17.7761189],[-63.2011974,-17.7767739],[-63.2012295,-17.7768669],[-63.2015842,-17.7778968],[-63.201631,-17.7780265]]}},
+{"type":"Feature","properties":{"fid":18,"highway":"residential","footway":null,"surface":null,"oneway":"yes","name":"Calle 18 de Noviembre","longitud_m":170.9},"geometry":{"type":"LineString","coordinates":[[-63.2005662,-17.7749413],[-63.1989762,-17.7751976]]}},
+{"type":"Feature","properties":{"fid":19,"highway":"residential","footway":null,"surface":null,"oneway":"yes","name":"Calle 8 de Diciembre","longitud_m":152.17},"geometry":{"type":"LineString","coordinates":[[-63.1989874,-17.7746388],[-63.2004047,-17.7744198]]}},
+{"type":"Feature","properties":{"fid":20,"highway":"residential","footway":null,"surface":"paving_stones","oneway":null,"name":"Calle México","longitud_m":211.11},"geometry":{"type":"LineString","coordinates":[[-63.1900232,-17.7758506],[-63.1900506,-17.7759035],[-63.1904406,-17.7766344],[-63.1904426,-17.7766884],[-63.1900781,-17.7774813],[-63.1900341,-17.7775805]]}},
+{"type":"Feature","properties":{"fid":21,"highway":"residential","footway":null,"surface":"asphalt","oneway":"no","name":"Calle Pasillo Oscar Barbery","longitud_m":169.89},"geometry":{"type":"LineString","coordinates":[[-63.1893302,-17.7786513],[-63.189332,-17.7792977],[-63.189315,-17.7795019],[-63.1892049,-17.7801781]]}},
+{"type":"Feature","properties":{"fid":22,"highway":"residential","footway":null,"surface":"paving_stones","oneway":null,"name":"Calle México","longitud_m":197.91},"geometry":{"type":"LineString","coordinates":[[-63.1899692,-17.7774836],[-63.1899644,-17.7775424],[-63.1899414,-17.7776156],[-63.1898971,-17.7777177],[-63.1898274,-17.7778212],[-63.1897402,-17.777885],[-63.1894171,-17.7780234],[-63.1884721,-17.7783867]]}},
+{"type":"Feature","properties":{"fid":23,"highway":"residential","footway":null,"surface":"paving_stones","oneway":null,"name":"Calle Perú","longitud_m":230.66},"geometry":{"type":"LineString","coordinates":[[-63.1862119,-17.7758538],[-63.1865496,-17.7756593],[-63.1868559,-17.7754692],[-63.1871258,-17.7753229],[-63.1874042,-17.7751812],[-63.1881011,-17.7748211]]}},
+{"type":"Feature","properties":{"fid":24,"highway":"residential","footway":null,"surface":null,"oneway":"yes","name":"Calle Puerto Rico","longitud_m":149.46},"geometry":{"type":"LineString","coordinates":[[-63.1865496,-17.7756593],[-63.1862902,-17.7743314]]}},
+{"type":"Feature","properties":{"fid":25,"highway":"residential","footway":null,"surface":"asphalt","oneway":"no","name":"Calle Descarpontries","longitud_m":153.19},"geometry":{"type":"LineString","coordinates":[[-63.1898156,-17.7786886],[-63.1897633,-17.7794266],[-63.1897498,-17.7795998],[-63.1897885,-17.7800696]]}},
+{"type":"Feature","properties":{"fid":26,"highway":"residential","footway":null,"surface":"paving_stones","oneway":"yes","name":"Calle Salvador","longitud_m":133.76},"geometry":{"type":"LineString","coordinates":[[-63.1906923,-17.7737802],[-63.1906486,-17.7738689],[-63.1906473,-17.7739263],[-63.1910667,-17.7749002]]}},
+{"type":"Feature","properties":{"fid":27,"highway":"residential","footway":null,"surface":null,"oneway":"yes","name":"Calle Fortín Corrales","longitud_m":170.25},"geometry":{"type":"LineString","coordinates":[[-63.1857391,-17.7743997],[-63.1856957,-17.7744857],[-63.1856796,-17.7745291],[-63.1856756,-17.7745738],[-63.1858894,-17.7759106]]}},
+{"type":"Feature","properties":{"fid":28,"highway":"residential","footway":null,"surface":"paving_stones","oneway":"yes","name":"Calle Costa Rica","longitud_m":120.1},"geometry":{"type":"LineString","coordinates":[[-63.186996,-17.7742445],[-63.1871258,-17.7753229]]}},
+{"type":"Feature","properties":{"fid":29,"highway":"residential","footway":null,"surface":null,"oneway":"yes","name":"Calle Guyana","longitud_m":109.5},"geometry":{"type":"LineString","coordinates":[[-63.1868559,-17.7754692],[-63.1875156,-17.7762308]]}},
+{"type":"Feature","properties":{"fid":30,"highway":"residential","footway":null,"surface":"paving_stones","oneway":null,"name":"Calle Guatemala","longitud_m":244.15},"geometry":{"type":"LineString","coordinates":[[-63.1918016,-17.7745003],[-63.1910667,-17.7749002],[-63.1906667,-17.7751382],[-63.1905222,-17.7752701],[-63.1903321,-17.7754454],[-63.1900696,-17.775798],[-63.1900232,-17.7758506]]}},
+{"type":"Feature","properties":{"fid":31,"highway":"residential","footway":null,"surface":null,"oneway":"yes","name":"Calle Panamá","longitud_m":103.25},"geometry":{"type":"LineString","coordinates":[[-63.1890712,-17.7774776],[-63.1882843,-17.7778133],[-63.1882424,-17.7778437],[-63.1882208,-17.7778975]]}},
+{"type":"Feature","properties":{"fid":32,"highway":"residential","footway":null,"surface":"paving_stones","oneway":"yes","name":"Calle Ecuador","longitud_m":380.91},"geometry":{"type":"LineString","coordinates":[[-63.1894171,-17.7780234],[-63.1890712,-17.7774776],[-63.1886373,-17.7767742],[-63.1885485,-17.7766287],[-63.1883468,-17.7763166],[-63.1879789,-17.7758305],[-63.1874042,-17.7751812]]}},
+{"type":"Feature","properties":{"fid":33,"highway":"residential","footway":null,"surface":"paving_stones","oneway":null,"name":"Calle Venezuela","longitud_m":96.4},"geometry":{"type":"LineString","coordinates":[[-63.1874798,-17.7741848],[-63.1881011,-17.7748211]]}},
+{"type":"Feature","properties":{"fid":34,"highway":"residential","footway":null,"surface":"paving_stones","oneway":"yes","name":"Calle Colombia","longitud_m":63.5},"geometry":{"type":"LineString","coordinates":[[-63.1875156,-17.7762308],[-63.1871813,-17.7765119],[-63.1871566,-17.7765508],[-63.1871471,-17.7765879],[-63.1871372,-17.7766513]]}},
+{"type":"Feature","properties":{"fid":35,"highway":"residential","footway":null,"surface":null,"oneway":"yes","name":"Calle 3","longitud_m":70.88},"geometry":{"type":"LineString","coordinates":[[-63.2020662,-17.774867],[-63.2021027,-17.7750798],[-63.2021325,-17.7751306],[-63.2021704,-17.7751758],[-63.202423,-17.7753676]]}},
+{"type":"Feature","properties":{"fid":36,"highway":"primary_link","footway":null,"surface":null,"oneway":"yes","name":null,"longitud_m":38.43},"geometry":{"type":"LineString","coordinates":[[-63.1927408,-17.776319],[-63.1925714,-17.7760119]]}},
+{"type":"Feature","properties":{"fid":37,"highway":"secondary_link","footway":null,"surface":"asphalt","oneway":"yes","name":"Rotonda Cañoto y Centenario","longitud_m":32.43},"geometry":{"type":"LineString","coordinates":[[-63.1886232,-17.7797627],[-63.1886405,-17.7797392],[-63.1886624,-17.7797194],[-63.188697,-17.7797004],[-63.1887356,-17.7796907],[-63.1887782,-17.7796911],[-63.1888088,-17.7796995],[-63.18888,-17.7797547]]}},
+{"type":"Feature","properties":{"fid":38,"highway":"secondary_link","footway":null,"surface":"asphalt","oneway":"yes","name":"Rotonda Cañoto y Centenario","longitud_m":30.43},"geometry":{"type":"LineString","coordinates":[[-63.188999,-17.7805796],[-63.1889844,-17.7806047],[-63.1889652,-17.7806268],[-63.1889381,-17.7806477],[-63.188907,-17.7806626],[-63.1888732,-17.7806709],[-63.1888384,-17.7806722],[-63.188801,-17.7806655],[-63.1887779,-17.7806567],[-63.1887564,-17.7806446]]}},
+{"type":"Feature","properties":{"fid":39,"highway":"residential","footway":null,"surface":null,"oneway":"yes","name":"Calle Haití","longitud_m":114.05},"geometry":{"type":"LineString","coordinates":[[-63.1875723,-17.777048],[-63.1876335,-17.777044],[-63.1876892,-17.7770347],[-63.1885485,-17.7766287]]}},
+{"type":"Feature","properties":{"fid":40,"highway":"primary_link","footway":null,"surface":"asphalt","oneway":"yes","name":null,"longitud_m":40.11},"geometry":{"type":"LineString","coordinates":[[-63.1922092,-17.7736117],[-63.192095,-17.7736759],[-63.1920411,-17.7737275],[-63.1920115,-17.7737673],[-63.1919969,-17.7738106],[-63.1919921,-17.7738788]]}},
+{"type":"Feature","properties":{"fid":41,"highway":"residential","footway":null,"surface":"concrete","oneway":null,"name":"Calle 18 de Noviembre","longitud_m":240.75},"geometry":{"type":"LineString","coordinates":[[-63.2028612,-17.774745],[-63.2020662,-17.774867],[-63.2012046,-17.7750177],[-63.2006204,-17.7750987]]}},
+{"type":"Feature","properties":{"fid":42,"highway":"service","footway":null,"surface":"concrete","oneway":"yes","name":"Avenida Doctor Rómulo Herrera Justiniano","longitud_m":360.05},"geometry":{"type":"LineString","coordinates":[[-63.1969167,-17.7758221],[-63.1969004,-17.7758216],[-63.1968358,-17.7757989],[-63.19621,-17.7758302],[-63.1952197,-17.7758806],[-63.1936456,-17.7759917],[-63.1935805,-17.7760099],[-63.1935487,-17.7760433]]}},
+{"type":"Feature","properties":{"fid":43,"highway":"service","footway":null,"surface":"concrete","oneway":"yes","name":"Avenida Doctor Antonio Landivar Serrate","longitud_m":186.07},"geometry":{"type":"LineString","coordinates":[[-63.1931254,-17.7745898],[-63.193379,-17.774549],[-63.1939925,-17.7745121],[-63.1948739,-17.7744532]]}},
+{"type":"Feature","properties":{"fid":44,"highway":"residential","footway":null,"surface":null,"oneway":null,"name":"Calle Virgilio Vera","longitud_m":173.85},"geometry":{"type":"LineString","coordinates":[[-63.1995422,-17.7759009],[-63.1997566,-17.776506],[-63.2000656,-17.7773901]]}},
+{"type":"Feature","properties":{"fid":45,"highway":"service","footway":null,"surface":"concrete","oneway":"yes","name":"Avenida Felipe Leonor Ribera Arteaga","longitud_m":250.04},"geometry":{"type":"LineString","coordinates":[[-63.1971949,-17.7753733],[-63.1972029,-17.7753708],[-63.1972133,-17.7753257],[-63.1971659,-17.7746569],[-63.1971218,-17.7742805],[-63.197033,-17.7731269]]}},
+{"type":"Feature","properties":{"fid":46,"highway":"service","footway":null,"surface":"concrete","oneway":"yes","name":null,"longitud_m":15.22},"geometry":{"type":"LineString","coordinates":[[-63.1971129,-17.7729831],[-63.1971216,-17.7730485],[-63.1971276,-17.7730942],[-63.1971292,-17.7731197]]}},
+{"type":"Feature","properties":{"fid":47,"highway":"tertiary","footway":null,"surface":"asphalt","oneway":"yes","name":"Avenida Centenario","longitud_m":107.45},"geometry":{"type":"LineString","coordinates":[[-63.1948636,-17.7791916],[-63.1939187,-17.779379],[-63.1938713,-17.7793903]]}},
+{"type":"Feature","properties":{"fid":48,"highway":"tertiary","footway":null,"surface":"paving_stones","oneway":null,"name":"Avenida Centenario","longitud_m":221.66},"geometry":{"type":"LineString","coordinates":[[-63.1971455,-17.7788143],[-63.1969929,-17.7788406],[-63.1967728,-17.7788785],[-63.1964707,-17.7789304],[-63.19616,-17.7789839],[-63.19612,-17.7789902],[-63.1950846,-17.7791541]]}},
+{"type":"Feature","properties":{"fid":49,"highway":"service","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":13.02},"geometry":{"type":"LineString","coordinates":[[-63.1971218,-17.7742805],[-63.1972443,-17.7742715]]}},
+{"type":"Feature","properties":{"fid":50,"highway":"footway","footway":null,"surface":"asphalt","oneway":null,"name":null,"longitud_m":24.07},"geometry":{"type":"LineString","coordinates":[[-63.1898971,-17.7777177],[-63.1900302,-17.777764],[-63.1900911,-17.7777752],[-63.1901146,-17.7777751]]}},
+{"type":"Feature","properties":{"fid":51,"highway":"residential","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":194.0},"geometry":{"type":"LineString","coordinates":[[-63.2005206,-17.774172],[-63.2012318,-17.7740513],[-63.2015349,-17.7739568],[-63.2023143,-17.7738378]]}},
+{"type":"Feature","properties":{"fid":52,"highway":"residential","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":200.09},"geometry":{"type":"LineString","coordinates":[[-63.200373,-17.7736944],[-63.2011414,-17.7735466],[-63.2014356,-17.7734511],[-63.2022233,-17.7733606]]}},
+{"type":"Feature","properties":{"fid":53,"highway":"residential","footway":null,"surface":"concrete","oneway":"yes","name":null,"longitud_m":21.74},"geometry":{"type":"LineString","coordinates":[[-63.2011947,-17.7727692],[-63.2011966,-17.7727796],[-63.2012191,-17.7729643]]}},
+{"type":"Feature","properties":{"fid":54,"highway":"residential","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":181.09},"geometry":{"type":"LineString","coordinates":[[-63.2002433,-17.7731199],[-63.2002131,-17.7731905],[-63.2003021,-17.773583],[-63.2003252,-17.7736252],[-63.2003596,-17.7736631],[-63.200373,-17.7736944],[-63.2003908,-17.7737721],[-63.2004585,-17.7740698],[-63.2004984,-17.7741273],[-63.2005206,-17.774172],[-63.2005985,-17.7745866],[-63.2006269,-17.7746333],[-63.2006709,-17.7746584]]}},
+{"type":"Feature","properties":{"fid":55,"highway":"service","footway":null,"surface":"concrete","oneway":"yes","name":null,"longitud_m":39.54},"geometry":{"type":"LineString","coordinates":[[-63.1982913,-17.7756142],[-63.1979195,-17.7756431]]}},
+{"type":"Feature","properties":{"fid":56,"highway":"service","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":29.26},"geometry":{"type":"LineString","coordinates":[[-63.1976487,-17.7756887],[-63.1977442,-17.7756965],[-63.1979242,-17.7757041]]}},
+{"type":"Feature","properties":{"fid":57,"highway":"service","footway":null,"surface":"concrete","oneway":"yes","name":null,"longitud_m":39.55},"geometry":{"type":"LineString","coordinates":[[-63.1983021,-17.775753],[-63.1979302,-17.7757818]]}},
+{"type":"Feature","properties":{"fid":58,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":22.74},"geometry":{"type":"LineString","coordinates":[[-63.1941338,-17.7762131],[-63.1941212,-17.7760079]]}},
+{"type":"Feature","properties":{"fid":59,"highway":"service","footway":null,"surface":"concrete","oneway":"yes","name":"Avenida Doctor Rómulo Herrera Justiniano","longitud_m":372.89},"geometry":{"type":"LineString","coordinates":[[-63.1935342,-17.7758796],[-63.1935889,-17.7758829],[-63.1941094,-17.775858],[-63.1952311,-17.7757808],[-63.1959835,-17.775722],[-63.1962045,-17.7757073],[-63.1968241,-17.775666],[-63.1969054,-17.7756257],[-63.196968,-17.7755184]]}},
+{"type":"Feature","properties":{"fid":60,"highway":"service","footway":null,"surface":"concrete","oneway":null,"name":"Avenida Julio Salmón Parada","longitud_m":220.54},"geometry":{"type":"LineString","coordinates":[[-63.1933968,-17.7757556],[-63.1933893,-17.7757337],[-63.1932615,-17.7752187],[-63.1931972,-17.7750135],[-63.1931464,-17.7748433],[-63.1930465,-17.7746067],[-63.1929798,-17.7744526],[-63.1929503,-17.774391],[-63.1926826,-17.7738933]]}},
+{"type":"Feature","properties":{"fid":61,"highway":"service","footway":null,"surface":"concrete","oneway":"yes","name":null,"longitud_m":162.73},"geometry":{"type":"LineString","coordinates":[[-63.1979242,-17.7757041],[-63.1979195,-17.7756431],[-63.1979099,-17.77552],[-63.1982817,-17.7754912],[-63.1982913,-17.7756142],[-63.1983021,-17.775753],[-63.198311,-17.7758682],[-63.1979392,-17.775897],[-63.1979302,-17.7757818],[-63.1979242,-17.7757041]]}},
+{"type":"Feature","properties":{"fid":62,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":11.83},"geometry":{"type":"LineString","coordinates":[[-63.1983791,-17.7729727],[-63.1983895,-17.7730792]]}},
+{"type":"Feature","properties":{"fid":63,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":34.45},"geometry":{"type":"LineString","coordinates":[[-63.1953571,-17.7762513],[-63.1956816,-17.7762336]]}},
+{"type":"Feature","properties":{"fid":64,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":526.53},"geometry":{"type":"LineString","coordinates":[[-63.1971829,-17.7731158],[-63.1973042,-17.7745055],[-63.1973633,-17.7751322],[-63.1973746,-17.7753049],[-63.1973949,-17.7753487],[-63.1974386,-17.7753753],[-63.197493,-17.775402],[-63.1975538,-17.7754318],[-63.1976103,-17.7754798],[-63.1976689,-17.7755491],[-63.1976913,-17.7756014],[-63.1977065,-17.775632],[-63.1977308,-17.7756516],[-63.1977531,-17.7756595],[-63.1977853,-17.7756603],[-63.1978257,-17.7756558],[-63.1978438,-17.7756419],[-63.1978545,-17.7756227],[-63.197846,-17.7754937],[-63.197863,-17.775466],[-63.1978886,-17.7754457],[-63.1983317,-17.775418],[-63.1983637,-17.7758961],[-63.1983519,-17.775917],[-63.1983298,-17.7759265],[-63.1982726,-17.7759299],[-63.1979488,-17.7759547],[-63.1978958,-17.7759703],[-63.1978659,-17.7759556],[-63.197845,-17.7759245],[-63.1978275,-17.7757348],[-63.1978162,-17.7757177],[-63.1977995,-17.7757145],[-63.1977789,-17.7757165],[-63.1977572,-17.7757233],[-63.1977399,-17.7757345]]}},
+{"type":"Feature","properties":{"fid":65,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":10.97},"geometry":{"type":"LineString","coordinates":[[-63.1983681,-17.7728741],[-63.19837,-17.7728932],[-63.1983791,-17.7729727]]}},
+{"type":"Feature","properties":{"fid":66,"highway":"service","footway":null,"surface":"concrete","oneway":"yes","name":null,"longitud_m":34.77},"geometry":{"type":"LineString","coordinates":[[-63.19384,-17.7771222],[-63.1939339,-17.7774233]]}},
+{"type":"Feature","properties":{"fid":67,"highway":"service","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":40.5},"geometry":{"type":"LineString","coordinates":[[-63.196249,-17.7775044],[-63.1964091,-17.7778368]]}},
+{"type":"Feature","properties":{"fid":68,"highway":"service","footway":null,"surface":"paving_stones","oneway":"yes","name":"Avenida Doctor Enrique Aponte Canseco","longitud_m":5.11},"geometry":{"type":"LineString","coordinates":[[-63.1933921,-17.7776645],[-63.1934268,-17.7776533],[-63.1934375,-17.7776491]]}},
+{"type":"Feature","properties":{"fid":69,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":1055.56},"geometry":{"type":"LineString","coordinates":[[-63.1990242,-17.7728153],[-63.1989955,-17.7728153],[-63.1989446,-17.7728075],[-63.1984059,-17.77287],[-63.1983681,-17.7728741],[-63.1982882,-17.7728873],[-63.1981017,-17.7729125],[-63.1979604,-17.7729291],[-63.1976664,-17.7729663],[-63.1975723,-17.7729764],[-63.1974166,-17.7729937],[-63.197362,-17.7730025],[-63.1972719,-17.7730285],[-63.1972415,-17.7730499],[-63.1972154,-17.7730902],[-63.19718,-17.7730893],[-63.1971276,-17.7730942],[-63.1970316,-17.7731042],[-63.1970033,-17.7731063],[-63.1969492,-17.7730709],[-63.1968871,-17.7730688],[-63.1958118,-17.7732011],[-63.1957714,-17.7732055],[-63.1951839,-17.7732896],[-63.1944889,-17.7733746],[-63.194341,-17.773392],[-63.1941569,-17.7734148],[-63.1926702,-17.7736106],[-63.1926125,-17.7736169],[-63.1925094,-17.7736362],[-63.1924642,-17.773648],[-63.1922613,-17.7736878],[-63.1921576,-17.7737268],[-63.1920882,-17.7737677],[-63.1920681,-17.7737963],[-63.1920492,-17.773821],[-63.1920492,-17.7738495],[-63.1920616,-17.7738838],[-63.1922238,-17.7741654],[-63.1923811,-17.7744386],[-63.1925398,-17.7747749],[-63.1926748,-17.7751286],[-63.1927318,-17.7753147],[-63.1930349,-17.7762829],[-63.1930429,-17.7763119],[-63.1930533,-17.7763404]]}},
+{"type":"Feature","properties":{"fid":70,"highway":"service","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":42.92},"geometry":{"type":"LineString","coordinates":[[-63.1975488,-17.7731666],[-63.1975484,-17.7731865],[-63.1975419,-17.773205],[-63.1975301,-17.7732205],[-63.1975143,-17.7732317],[-63.1974959,-17.7732376],[-63.1974765,-17.7732377],[-63.197458,-17.7732318],[-63.1974421,-17.7732206],[-63.1974303,-17.7732049],[-63.1974237,-17.7731862],[-63.1974234,-17.7731658],[-63.1974295,-17.7731466],[-63.1974412,-17.7731303],[-63.1974574,-17.7731186],[-63.1974763,-17.7731125],[-63.1974962,-17.7731125],[-63.1975151,-17.7731188],[-63.1975312,-17.7731307],[-63.1975429,-17.7731471],[-63.1975488,-17.7731666]]}},
+{"type":"Feature","properties":{"fid":71,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":86.32},"geometry":{"type":"LineString","coordinates":[[-63.1954284,-17.7776057],[-63.1953985,-17.7775555],[-63.1953751,-17.7774766],[-63.1953783,-17.7774489],[-63.1953921,-17.7774148],[-63.1954156,-17.7773551],[-63.195423,-17.7773156],[-63.1954225,-17.7772597],[-63.195422,-17.7772011],[-63.1954636,-17.777183],[-63.1954881,-17.7771545],[-63.1955212,-17.7769223],[-63.1955649,-17.7769294]]}},
+{"type":"Feature","properties":{"fid":72,"highway":"service","footway":null,"surface":"concrete","oneway":"yes","name":null,"longitud_m":247.73},"geometry":{"type":"LineString","coordinates":[[-63.1969015,-17.7757175],[-63.1969191,-17.7756132],[-63.196968,-17.7755184],[-63.197037,-17.7754468],[-63.1971237,-17.7753956],[-63.1971949,-17.7753733],[-63.1972693,-17.7753649],[-63.1973439,-17.7753708],[-63.1974576,-17.7754097],[-63.1975523,-17.775481],[-63.1976183,-17.7755773],[-63.1976487,-17.7756887],[-63.1976426,-17.7757932],[-63.1976049,-17.7758916],[-63.1975388,-17.7759753],[-63.19745,-17.776037],[-63.1973462,-17.7760716],[-63.1972364,-17.776076],[-63.1971299,-17.7760498],[-63.197036,-17.7759952],[-63.1969628,-17.7759171],[-63.1969167,-17.7758221],[-63.1969015,-17.7757175]]}},
+{"type":"Feature","properties":{"fid":73,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":591.56},"geometry":{"type":"LineString","coordinates":[[-63.1934266,-17.7776104],[-63.193563,-17.7775347],[-63.1936725,-17.7775306],[-63.1937225,-17.7775159],[-63.1938054,-17.7775159],[-63.1938295,-17.7775161],[-63.1941795,-17.7773973],[-63.1942508,-17.7773658],[-63.1945572,-17.777266],[-63.1946078,-17.777269],[-63.194634,-17.7772944],[-63.1946633,-17.7773327],[-63.1946981,-17.7773917],[-63.1947624,-17.7775289],[-63.1947891,-17.7775406],[-63.1948264,-17.7775406],[-63.1948584,-17.7775353],[-63.1950468,-17.7774795],[-63.195278,-17.7774137],[-63.1953026,-17.7773903],[-63.1953196,-17.7773615],[-63.1953231,-17.7773433],[-63.1953258,-17.7773219],[-63.1953606,-17.7770445],[-63.195388,-17.7768259],[-63.1952794,-17.7763614],[-63.1952128,-17.7760599],[-63.1951823,-17.7759787],[-63.1951318,-17.7759376],[-63.1949555,-17.7759499],[-63.194399,-17.775988],[-63.1941212,-17.7760079],[-63.1938304,-17.7760247],[-63.1936915,-17.776032],[-63.1936234,-17.7760562],[-63.1935874,-17.7760842],[-63.1935328,-17.7761184],[-63.1934795,-17.7761384],[-63.1934402,-17.7761406],[-63.1933851,-17.7761223],[-63.193314,-17.7760724]]}},
+{"type":"Feature","properties":{"fid":74,"highway":"service","footway":null,"surface":"concrete","oneway":"yes","name":null,"longitud_m":14.66},"geometry":{"type":"LineString","coordinates":[[-63.197033,-17.7731269],[-63.1970316,-17.7731042],[-63.1970251,-17.7730605],[-63.1970154,-17.7729955]]}},
+{"type":"Feature","properties":{"fid":75,"highway":"service","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":88.81},"geometry":{"type":"LineString","coordinates":[[-63.1983055,-17.772982],[-63.1983084,-17.7730228],[-63.1982999,-17.7730527],[-63.1982711,-17.7730687],[-63.1975488,-17.7731666]]}},
+{"type":"Feature","properties":{"fid":76,"highway":"service","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":8.62},"geometry":{"type":"LineString","coordinates":[[-63.1938156,-17.7775472],[-63.1938054,-17.7775159],[-63.1937931,-17.7774723]]}},
+{"type":"Feature","properties":{"fid":77,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":22.92},"geometry":{"type":"LineString","coordinates":[[-63.1983601,-17.7734029],[-63.1984798,-17.7733898],[-63.1984685,-17.7732987]]}},
+{"type":"Feature","properties":{"fid":78,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":21.36},"geometry":{"type":"LineString","coordinates":[[-63.1986752,-17.773382],[-63.198615,-17.7733794],[-63.1985686,-17.7733763],[-63.1985543,-17.7732866]]}},
+{"type":"Feature","properties":{"fid":79,"highway":"service","footway":null,"surface":"concrete","oneway":"yes","name":"Avenida Felipe Leonor Ribera Arteaga","longitud_m":250.32},"geometry":{"type":"LineString","coordinates":[[-63.1971292,-17.7731197],[-63.1971384,-17.7732015],[-63.1972443,-17.7742715],[-63.1972638,-17.7745109],[-63.1973293,-17.7753162],[-63.1973462,-17.775362],[-63.1973439,-17.7753708]]}},
+{"type":"Feature","properties":{"fid":80,"highway":"service","footway":null,"surface":"concrete","oneway":"yes","name":null,"longitud_m":127.67},"geometry":{"type":"LineString","coordinates":[[-63.1939789,-17.7771089],[-63.1940633,-17.7773783],[-63.1939339,-17.7774233],[-63.1937931,-17.7774723],[-63.1937025,-17.7771809],[-63.1937335,-17.7771323],[-63.19384,-17.7771222],[-63.1939789,-17.7771089]]}},
+{"type":"Feature","properties":{"fid":81,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":111.61},"geometry":{"type":"LineString","coordinates":[[-63.1985078,-17.7731308],[-63.1985016,-17.7730744],[-63.1983895,-17.7730792],[-63.1982768,-17.7730938],[-63.198241,-17.773127],[-63.1975948,-17.7732053],[-63.1975301,-17.7732205]]}},
+{"type":"Feature","properties":{"fid":82,"highway":"service","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":28.9},"geometry":{"type":"LineString","coordinates":[[-63.1953153,-17.7774569],[-63.1953723,-17.777619],[-63.1953973,-17.7776465],[-63.195453,-17.7776405]]}},
+{"type":"Feature","properties":{"fid":83,"highway":"service","footway":null,"surface":"concrete","oneway":"yes","name":null,"longitud_m":125.18},"geometry":{"type":"LineString","coordinates":[[-63.1933893,-17.7757337],[-63.1933582,-17.7757373],[-63.1932684,-17.775747],[-63.193235,-17.7757235],[-63.1930869,-17.7752658],[-63.1929985,-17.7752205],[-63.1929616,-17.7751744],[-63.1929463,-17.7750921],[-63.1929669,-17.7750687],[-63.193059,-17.7750416],[-63.1931418,-17.7750247],[-63.1931972,-17.7750135]]}},
+{"type":"Feature","properties":{"fid":84,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":106.73},"geometry":{"type":"LineString","coordinates":[[-63.1952886,-17.7757172],[-63.1953084,-17.7756722],[-63.1956097,-17.7756525],[-63.1957971,-17.7756384],[-63.1959014,-17.7756306],[-63.195941,-17.7756701],[-63.19592,-17.7754602],[-63.1958566,-17.7754073]]}},
+{"type":"Feature","properties":{"fid":85,"highway":"service","footway":null,"surface":"concrete","oneway":"yes","name":null,"longitud_m":261.35},"geometry":{"type":"LineString","coordinates":[[-63.1952311,-17.7757808],[-63.1952589,-17.7757205],[-63.1952634,-17.775449],[-63.195358,-17.7753618],[-63.19537,-17.7753323],[-63.1953353,-17.7748672],[-63.1954846,-17.7748564],[-63.1956311,-17.7748457],[-63.1956897,-17.7748414],[-63.1958226,-17.7748318],[-63.1958525,-17.7752999],[-63.1958608,-17.7753572],[-63.1959554,-17.7754399],[-63.1959783,-17.7756657],[-63.1959835,-17.775722]]}},
+{"type":"Feature","properties":{"fid":86,"highway":"service","footway":null,"surface":"concrete","oneway":"yes","name":null,"longitud_m":71.97},"geometry":{"type":"LineString","coordinates":[[-63.1950656,-17.7745032],[-63.1950634,-17.7745399],[-63.1950485,-17.7745742],[-63.1950222,-17.7746015],[-63.1949876,-17.7746179],[-63.1949494,-17.774621],[-63.1949126,-17.7746104],[-63.1948823,-17.7745876],[-63.194862,-17.7745562],[-63.1948553,-17.7745419],[-63.1948582,-17.7744854],[-63.1948739,-17.7744532],[-63.1948999,-17.7744278],[-63.1949333,-17.7744126],[-63.1949699,-17.7744096],[-63.1950053,-17.7744193],[-63.1950351,-17.7744401],[-63.1950558,-17.7744693],[-63.1950656,-17.7745032]]}},
+{"type":"Feature","properties":{"fid":87,"highway":"service","footway":null,"surface":"concrete","oneway":"yes","name":null,"longitud_m":84.46},"geometry":{"type":"LineString","coordinates":[[-63.1934898,-17.7760837],[-63.1934539,-17.7760904],[-63.1934174,-17.7760871],[-63.1933834,-17.776074],[-63.1933547,-17.7760523],[-63.1933336,-17.7760238],[-63.193322,-17.7759907],[-63.1933207,-17.7759558],[-63.1933298,-17.775922],[-63.1933487,-17.775892],[-63.1933757,-17.7758684],[-63.1934087,-17.7758531],[-63.1934449,-17.7758474],[-63.1934813,-17.7758516],[-63.1935095,-17.7758626],[-63.1935342,-17.7758796],[-63.1935624,-17.7759155],[-63.1935749,-17.7759588],[-63.1935701,-17.7760034],[-63.1935487,-17.7760433],[-63.1935223,-17.7760676],[-63.1934898,-17.7760837]]}},
+{"type":"Feature","properties":{"fid":88,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":33.8},"geometry":{"type":"LineString","coordinates":[[-63.1937877,-17.7756864],[-63.1940687,-17.7756694],[-63.1941058,-17.7756656]]}},
+{"type":"Feature","properties":{"fid":89,"highway":"service","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":6.51},"geometry":{"type":"LineString","coordinates":[[-63.1939925,-17.7745121],[-63.1939927,-17.7745709]]}},
+{"type":"Feature","properties":{"fid":90,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":25.16},"geometry":{"type":"LineString","coordinates":[[-63.1958205,-17.7759045],[-63.195833,-17.7760882],[-63.1957933,-17.776109]]}},
+{"type":"Feature","properties":{"fid":91,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":8.33},"geometry":{"type":"LineString","coordinates":[[-63.1956031,-17.7754994],[-63.195609,-17.7755745]]}},
+{"type":"Feature","properties":{"fid":92,"highway":"footway","footway":"crossing","surface":"concrete","oneway":null,"name":null,"longitud_m":6.73},"geometry":{"type":"LineString","coordinates":[[-63.1952886,-17.7757172],[-63.1952589,-17.7757205],[-63.1952253,-17.775722]]}},
+{"type":"Feature","properties":{"fid":93,"highway":"footway","footway":null,"surface":"cobblestone","oneway":null,"name":null,"longitud_m":15.32},"geometry":{"type":"LineString","coordinates":[[-63.1945008,-17.7734466],[-63.1944921,-17.7733933],[-63.1944889,-17.7733746],[-63.1944849,-17.7733091]]}},
+{"type":"Feature","properties":{"fid":94,"highway":"service","footway":null,"surface":"concrete","oneway":"yes","name":null,"longitud_m":21.89},"geometry":{"type":"LineString","coordinates":[[-63.1926826,-17.7738933],[-63.1926429,-17.7738282],[-63.1925719,-17.7737264]]}},
+{"type":"Feature","properties":{"fid":95,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":103.67},"geometry":{"type":"LineString","coordinates":[[-63.1970005,-17.775424],[-63.1969814,-17.7752263],[-63.1969387,-17.774657],[-63.1971129,-17.7746399]]}},
+{"type":"Feature","properties":{"fid":96,"highway":"service","footway":null,"surface":"concrete","oneway":"yes","name":"Avenida Doctor Antonio Landivar Serrate","longitud_m":182.58},"geometry":{"type":"LineString","coordinates":[[-63.1948553,-17.7745419],[-63.1948117,-17.7745244],[-63.1939927,-17.7745709],[-63.1933765,-17.7746104],[-63.1931396,-17.7746218]]}},
+{"type":"Feature","properties":{"fid":97,"highway":"service","footway":null,"surface":"concrete","oneway":"yes","name":null,"longitud_m":21.52},"geometry":{"type":"LineString","coordinates":[[-63.1926332,-17.7737055],[-63.1926669,-17.7737962],[-63.1926826,-17.7738933]]}},
+{"type":"Feature","properties":{"fid":98,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":7.26},"geometry":{"type":"LineString","coordinates":[[-63.195609,-17.7755745],[-63.195613,-17.77564]]}},
+{"type":"Feature","properties":{"fid":99,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":18.35},"geometry":{"type":"LineString","coordinates":[[-63.1965467,-17.7765445],[-63.1964635,-17.7766374],[-63.1964675,-17.7766807]]}},
+{"type":"Feature","properties":{"fid":100,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":29.11},"geometry":{"type":"LineString","coordinates":[[-63.1934083,-17.775654],[-63.1936819,-17.7756309]]}},
+{"type":"Feature","properties":{"fid":101,"highway":"service","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":16.78},"geometry":{"type":"LineString","coordinates":[[-63.1958051,-17.773145],[-63.1958118,-17.7732011],[-63.1958152,-17.7732268],[-63.1958224,-17.7732958]]}},
+{"type":"Feature","properties":{"fid":102,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":6.48},"geometry":{"type":"LineString","coordinates":[[-63.1955975,-17.7754411],[-63.1956031,-17.7754994]]}},
+{"type":"Feature","properties":{"fid":103,"highway":"footway","footway":null,"surface":"paving_stones","oneway":null,"name":null,"longitud_m":25.86},"geometry":{"type":"LineString","coordinates":[[-63.1949956,-17.7739564],[-63.1949483,-17.7737271]]}},
+{"type":"Feature","properties":{"fid":104,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":9.71},"geometry":{"type":"LineString","coordinates":[[-63.1950043,-17.7743698],[-63.1950959,-17.7743726]]}},
+{"type":"Feature","properties":{"fid":105,"highway":"footway","footway":null,"surface":"paving_stones","oneway":null,"name":null,"longitud_m":16.25},"geometry":{"type":"LineString","coordinates":[[-63.1954848,-17.7738803],[-63.1954544,-17.7737363]]}},
+{"type":"Feature","properties":{"fid":106,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":1.43},"geometry":{"type":"LineString","coordinates":[[-63.195613,-17.77564],[-63.1956097,-17.7756525]]}},
+{"type":"Feature","properties":{"fid":107,"highway":"footway","footway":null,"surface":"paving_stones","oneway":null,"name":null,"longitud_m":60.55},"geometry":{"type":"LineString","coordinates":[[-63.1958395,-17.773845],[-63.1958228,-17.7736994],[-63.1957851,-17.7733002]]}},
+{"type":"Feature","properties":{"fid":108,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":214.61},"geometry":{"type":"LineString","coordinates":[[-63.1931837,-17.7747236],[-63.1933494,-17.774717],[-63.1937038,-17.7747044],[-63.1940052,-17.7746937],[-63.1944646,-17.7746628],[-63.1947979,-17.7746394],[-63.1948366,-17.7746157],[-63.1948634,-17.7746382],[-63.1948981,-17.774653],[-63.1949493,-17.7746666],[-63.1949986,-17.774669],[-63.1950272,-17.7746569],[-63.1950763,-17.7746267],[-63.1951124,-17.7745801],[-63.1951208,-17.7745469]]}},
+{"type":"Feature","properties":{"fid":109,"highway":"service","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":19.83},"geometry":{"type":"LineString","coordinates":[[-63.1940567,-17.7770304],[-63.1940475,-17.7770032],[-63.1942045,-17.7769942]]}},
+{"type":"Feature","properties":{"fid":110,"highway":"service","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":16.08},"geometry":{"type":"LineString","coordinates":[[-63.1951744,-17.7732234],[-63.1951839,-17.7732896],[-63.1951862,-17.7733034],[-63.1951912,-17.7733412],[-63.1951947,-17.7733674]]}},
+{"type":"Feature","properties":{"fid":111,"highway":"service","footway":null,"surface":"concrete","oneway":"yes","name":null,"longitud_m":12.7},"geometry":{"type":"LineString","coordinates":[[-63.1933757,-17.7758684],[-63.1933832,-17.7758108],[-63.1933968,-17.7757556]]}},
+{"type":"Feature","properties":{"fid":112,"highway":"service","footway":null,"surface":"concrete","oneway":"yes","name":null,"longitud_m":13.92},"geometry":{"type":"LineString","coordinates":[[-63.1933968,-17.7757556],[-63.1934365,-17.7758062],[-63.1934813,-17.7758516]]}},
+{"type":"Feature","properties":{"fid":113,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":55.98},"geometry":{"type":"LineString","coordinates":[[-63.1953306,-17.7754531],[-63.1955965,-17.7754289],[-63.1958566,-17.7754073]]}},
+{"type":"Feature","properties":{"fid":114,"highway":"service","footway":null,"surface":"concrete","oneway":"yes","name":null,"longitud_m":66.23},"geometry":{"type":"LineString","coordinates":[[-63.1956897,-17.7748414],[-63.1957149,-17.7753074],[-63.1958525,-17.7752999]]}},
+{"type":"Feature","properties":{"fid":115,"highway":"service","footway":null,"surface":"concrete","oneway":"yes","name":null,"longitud_m":65.57},"geometry":{"type":"LineString","coordinates":[[-63.1954846,-17.7748564],[-63.1954977,-17.7753264],[-63.19537,-17.7753323]]}},
+{"type":"Feature","properties":{"fid":116,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":21.63},"geometry":{"type":"LineString","coordinates":[[-63.1967437,-17.7760148],[-63.1968017,-17.7759958],[-63.1969361,-17.7759497]]}},
+{"type":"Feature","properties":{"fid":117,"highway":"service","footway":null,"surface":null,"oneway":"yes","name":null,"longitud_m":17.51},"geometry":{"type":"LineString","coordinates":[[-63.1926041,-17.7735499],[-63.1926125,-17.7736169],[-63.1926332,-17.7737055]]}},
+{"type":"Feature","properties":{"fid":118,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":27.81},"geometry":{"type":"LineString","coordinates":[[-63.1962807,-17.7758735],[-63.1963023,-17.77604],[-63.1963082,-17.7761234]]}},
+{"type":"Feature","properties":{"fid":119,"highway":"service","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":36.63},"geometry":{"type":"LineString","coordinates":[[-63.1942612,-17.7773957],[-63.1942508,-17.7773658],[-63.194155,-17.7770806]]}},
+{"type":"Feature","properties":{"fid":120,"highway":"service","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":35.27},"geometry":{"type":"LineString","coordinates":[[-63.1958224,-17.7732958],[-63.1958337,-17.7734069],[-63.1960483,-17.7733814]]}},
+{"type":"Feature","properties":{"fid":121,"highway":"service","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":59.49},"geometry":{"type":"LineString","coordinates":[[-63.1951947,-17.7733674],[-63.1951977,-17.7733944],[-63.1951866,-17.7734129],[-63.1951605,-17.773423],[-63.194681,-17.7734739]]}},
+{"type":"Feature","properties":{"fid":122,"highway":"service","footway":null,"surface":"concrete","oneway":null,"name":"Avenida Doctor Enrique Aponte Canseco","longitud_m":387.69},"geometry":{"type":"LineString","coordinates":[[-63.1936806,-17.7775947],[-63.1938156,-17.7775472],[-63.1942612,-17.7773957],[-63.1945502,-17.7773005],[-63.1945913,-17.7773056],[-63.1946262,-17.7773279],[-63.1946562,-17.7773663],[-63.1947234,-17.7775252],[-63.1947448,-17.7775571],[-63.1947799,-17.7775795],[-63.1948183,-17.7775881],[-63.1948578,-17.7775849],[-63.1953153,-17.7774569],[-63.1953414,-17.7774196],[-63.1953595,-17.7773727],[-63.1953723,-17.7773279],[-63.1954163,-17.7767765],[-63.1954012,-17.7767104],[-63.1952469,-17.7760166],[-63.1952275,-17.7759472],[-63.1952259,-17.7759335],[-63.1952197,-17.7758806],[-63.1952311,-17.7757808]]}},
+{"type":"Feature","properties":{"fid":123,"highway":"service","footway":null,"surface":null,"oneway":"yes","name":null,"longitud_m":20.24},"geometry":{"type":"LineString","coordinates":[[-63.1925719,-17.7737264],[-63.1925094,-17.7736362],[-63.1924721,-17.7735706]]}},
+{"type":"Feature","properties":{"fid":124,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":29.72},"geometry":{"type":"LineString","coordinates":[[-63.1967758,-17.7758353],[-63.1967515,-17.7759814],[-63.1967437,-17.7760148],[-63.1967426,-17.7761013]]}},
+{"type":"Feature","properties":{"fid":125,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":43.68},"geometry":{"type":"LineString","coordinates":[[-63.1949499,-17.77716],[-63.1951557,-17.7772487],[-63.1953258,-17.7773219]]}},
+{"type":"Feature","properties":{"fid":126,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":13.45},"geometry":{"type":"LineString","coordinates":[[-63.1946633,-17.7773327],[-63.1947291,-17.7772287]]}},
+{"type":"Feature","properties":{"fid":127,"highway":"service","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":59.22},"geometry":{"type":"LineString","coordinates":[[-63.1959976,-17.7775064],[-63.1959993,-17.7774115],[-63.1963495,-17.7774036],[-63.1963536,-17.7775083]]}},
+{"type":"Feature","properties":{"fid":128,"highway":"service","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":145.75},"geometry":{"type":"LineString","coordinates":[[-63.1937225,-17.7775159],[-63.1935702,-17.7770992],[-63.1935795,-17.7770748],[-63.1935946,-17.7770597],[-63.1937503,-17.7770498],[-63.1940567,-17.7770304],[-63.1941795,-17.7773973]]}},
+{"type":"Feature","properties":{"fid":129,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":70.96},"geometry":{"type":"LineString","coordinates":[[-63.1945549,-17.7738278],[-63.1945305,-17.7740154],[-63.1945259,-17.7741711],[-63.1945025,-17.7742085],[-63.1944679,-17.7742855],[-63.194347,-17.7744087]]}},
+{"type":"Feature","properties":{"fid":130,"highway":"footway","footway":null,"surface":"paving_stones","oneway":null,"name":null,"longitud_m":50.27},"geometry":{"type":"LineString","coordinates":[[-63.1957475,-17.7738536],[-63.1957634,-17.7740324],[-63.1957055,-17.774033],[-63.1957102,-17.774117],[-63.1956738,-17.7741175],[-63.1956328,-17.7741201],[-63.1955693,-17.7741261]]}},
+{"type":"Feature","properties":{"fid":131,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":36.81},"geometry":{"type":"LineString","coordinates":[[-63.1949499,-17.77716],[-63.1949995,-17.7773277],[-63.1950468,-17.7774795]]}},
+{"type":"Feature","properties":{"fid":132,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":42.51},"geometry":{"type":"LineString","coordinates":[[-63.1956738,-17.7741175],[-63.1957098,-17.77447],[-63.1956879,-17.7744915]]}},
+{"type":"Feature","properties":{"fid":133,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":50.48},"geometry":{"type":"LineString","coordinates":[[-63.1963023,-17.77604],[-63.1964619,-17.7760151],[-63.1964869,-17.7760305],[-63.1965225,-17.7760316],[-63.1965578,-17.7760283],[-63.1965868,-17.7759908],[-63.1967515,-17.7759814]]}},
+{"type":"Feature","properties":{"fid":134,"highway":"service","footway":null,"surface":"concrete","oneway":"yes","name":null,"longitud_m":106.91},"geometry":{"type":"LineString","coordinates":[[-63.196968,-17.7755184],[-63.1970354,-17.7754043],[-63.1970997,-17.7752447],[-63.1971049,-17.7752054],[-63.1970522,-17.7747458],[-63.197058,-17.7747041],[-63.19708,-17.7746785],[-63.197115,-17.7746606],[-63.1971659,-17.7746569]]}},
+{"type":"Feature","properties":{"fid":135,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":5.73},"geometry":{"type":"LineString","coordinates":[[-63.1930349,-17.7762829],[-63.1930728,-17.776246]]}},
+{"type":"Feature","properties":{"fid":136,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":6.93},"geometry":{"type":"LineString","coordinates":[[-63.1951604,-17.7745319],[-63.1952089,-17.7745739]]}},
+{"type":"Feature","properties":{"fid":137,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":1.23},"geometry":{"type":"LineString","coordinates":[[-63.1934154,-17.7776134],[-63.1934266,-17.7776104]]}},
+{"type":"Feature","properties":{"fid":138,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":14.67},"geometry":{"type":"LineString","coordinates":[[-63.1925585,-17.7737451],[-63.1924642,-17.773648]]}},
+{"type":"Feature","properties":{"fid":139,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":10.58},"geometry":{"type":"LineString","coordinates":[[-63.1957851,-17.7733002],[-63.1957747,-17.7732318],[-63.1957714,-17.7732055]]}},
+{"type":"Feature","properties":{"fid":140,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":28.13},"geometry":{"type":"LineString","coordinates":[[-63.1969814,-17.7752263],[-63.1967168,-17.7752462]]}},
+{"type":"Feature","properties":{"fid":141,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":9.05},"geometry":{"type":"LineString","coordinates":[[-63.1926702,-17.7736106],[-63.1926728,-17.7736924]]}},
+{"type":"Feature","properties":{"fid":142,"highway":"footway","footway":"crossing","surface":"concrete","oneway":null,"name":null,"longitud_m":7.83},"geometry":{"type":"LineString","coordinates":[[-63.195941,-17.7756701],[-63.1959783,-17.7756657],[-63.1960139,-17.7756588]]}},
+{"type":"Feature","properties":{"fid":143,"highway":"service","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":13.93},"geometry":{"type":"LineString","coordinates":[[-63.193161,-17.7746664],[-63.1931396,-17.7746218],[-63.1931327,-17.7746063],[-63.1931254,-17.7745898],[-63.1931139,-17.7745492]]}},
+{"type":"Feature","properties":{"fid":144,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":14.47},"geometry":{"type":"LineString","coordinates":[[-63.1977175,-17.775775],[-63.1977399,-17.7757345],[-63.1977442,-17.7756965],[-63.1977308,-17.7756516]]}},
+{"type":"Feature","properties":{"fid":145,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":10.88},"geometry":{"type":"LineString","coordinates":[[-63.1956879,-17.7744915],[-63.1956853,-17.7745527],[-63.1956725,-17.7745877]]}},
+{"type":"Feature","properties":{"fid":146,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":98.55},"geometry":{"type":"LineString","coordinates":[[-63.1956725,-17.7745877],[-63.1956877,-17.7746192],[-63.1956809,-17.7746527],[-63.1956258,-17.7747637],[-63.1956311,-17.7748457],[-63.1956322,-17.7749441],[-63.1955671,-17.7750291],[-63.1955919,-17.7753696],[-63.1955965,-17.7754289],[-63.1955975,-17.7754411]]}},
+{"type":"Feature","properties":{"fid":147,"highway":"footway","footway":null,"surface":"paving_stones","oneway":null,"name":null,"longitud_m":61.06},"geometry":{"type":"LineString","coordinates":[[-63.1957634,-17.7740324],[-63.1958198,-17.7740511],[-63.1961964,-17.7740246],[-63.1963349,-17.7740329]]}},
+{"type":"Feature","properties":{"fid":148,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":165.77},"geometry":{"type":"LineString","coordinates":[[-63.1934795,-17.7761384],[-63.1935003,-17.7761558],[-63.1935409,-17.776178],[-63.1935675,-17.7761949],[-63.1934338,-17.7765438],[-63.1935006,-17.7771581],[-63.1936725,-17.7775306]]}},
+{"type":"Feature","properties":{"fid":149,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":4.74},"geometry":{"type":"LineString","coordinates":[[-63.1941058,-17.7756656],[-63.1941327,-17.7756314]]}},
+{"type":"Feature","properties":{"fid":150,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":11.58},"geometry":{"type":"LineString","coordinates":[[-63.1950225,-17.7741911],[-63.1950356,-17.7741457],[-63.195005,-17.7740962]]}},
+{"type":"Feature","properties":{"fid":151,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":98.96},"geometry":{"type":"LineString","coordinates":[[-63.195005,-17.7740962],[-63.1947689,-17.7739777],[-63.1945549,-17.7738278],[-63.1945352,-17.7737405],[-63.1945208,-17.773646],[-63.1945008,-17.7734466]]}},
+{"type":"Feature","properties":{"fid":152,"highway":"primary","footway":null,"surface":"asphalt","oneway":"yes","name":"Rotonda 26 de Febrero y Centerario","longitud_m":7.77},"geometry":{"type":"LineString","coordinates":[[-63.1937237,-17.7794413],[-63.1936526,-17.7794583]]}},
+{"type":"Feature","properties":{"fid":153,"highway":"primary","footway":null,"surface":"asphalt","oneway":"yes","name":"Avenida 26 de Febrero","longitud_m":611.85},"geometry":{"type":"LineString","coordinates":[[-63.1934799,-17.7792479],[-63.1934529,-17.7790963],[-63.1931607,-17.7780636],[-63.1928231,-17.7768699],[-63.1926363,-17.7762198],[-63.1925714,-17.7760119],[-63.1924512,-17.7756905],[-63.1922714,-17.7751213],[-63.1921677,-17.7748697],[-63.1920722,-17.7746728],[-63.1919687,-17.7744811],[-63.1918959,-17.7743464],[-63.1917642,-17.774119],[-63.1917138,-17.7740012]]}},
+{"type":"Feature","properties":{"fid":154,"highway":"tertiary","footway":null,"surface":"asphalt","oneway":"yes","name":"Avenida Hernando Sanabria","longitud_m":165.55},"geometry":{"type":"LineString","coordinates":[[-63.1904418,-17.7800291],[-63.1902139,-17.7800722],[-63.190036,-17.7801052],[-63.189225,-17.7802539],[-63.1890708,-17.7802941],[-63.189043,-17.7803151],[-63.1890185,-17.7803484],[-63.1889832,-17.7804224]]}},
+{"type":"Feature","properties":{"fid":155,"highway":"tertiary","footway":null,"surface":"asphalt","oneway":"yes","name":"Avenida Centenario","longitud_m":123.16},"geometry":{"type":"LineString","coordinates":[[-63.1938279,-17.7791862],[-63.1938822,-17.7791918],[-63.1940468,-17.7792147],[-63.19416,-17.7792132],[-63.1946969,-17.7791212],[-63.1948716,-17.7790913],[-63.194923,-17.7790885],[-63.1949759,-17.7790956]]}},
+{"type":"Feature","properties":{"fid":156,"highway":"service","footway":null,"surface":"paved","oneway":null,"name":null,"longitud_m":13.02},"geometry":{"type":"LineString","coordinates":[[-63.1920603,-17.7794598],[-63.1920679,-17.7793423]]}},
+{"type":"Feature","properties":{"fid":157,"highway":"service","footway":null,"surface":"paved","oneway":null,"name":null,"longitud_m":12.15},"geometry":{"type":"LineString","coordinates":[[-63.1922019,-17.7793512],[-63.1921962,-17.7794609]]}},
+{"type":"Feature","properties":{"fid":158,"highway":"service","footway":null,"surface":"paved","oneway":null,"name":null,"longitud_m":18.44},"geometry":{"type":"LineString","coordinates":[[-63.1918018,-17.7793246],[-63.1917874,-17.7794907]]}},
+{"type":"Feature","properties":{"fid":159,"highway":"service","footway":null,"surface":"paved","oneway":null,"name":null,"longitud_m":16.29},"geometry":{"type":"LineString","coordinates":[[-63.1919421,-17.7793339],[-63.191931,-17.7794808]]}},
+{"type":"Feature","properties":{"fid":160,"highway":"service","footway":null,"surface":"paved","oneway":null,"name":null,"longitud_m":21.1},"geometry":{"type":"LineString","coordinates":[[-63.1916581,-17.779315],[-63.1916426,-17.7795051]]}},
+{"type":"Feature","properties":{"fid":161,"highway":"tertiary","footway":null,"surface":"asphalt","oneway":"yes","name":"Avenida Hernando Sanabria","longitud_m":11.23},"geometry":{"type":"LineString","coordinates":[[-63.1934878,-17.779464],[-63.1934347,-17.7794673],[-63.1933825,-17.7794743]]}},
+{"type":"Feature","properties":{"fid":162,"highway":"service","footway":null,"surface":"asphalt","oneway":null,"name":null,"longitud_m":176.41},"geometry":{"type":"LineString","coordinates":[[-63.1925265,-17.7762342],[-63.1924339,-17.7762317],[-63.1922366,-17.7762085],[-63.1917484,-17.7761038],[-63.1914669,-17.7760112],[-63.1914519,-17.7760062],[-63.1913139,-17.7759594],[-63.1911838,-17.7761956],[-63.1911284,-17.7763124]]}},
+{"type":"Feature","properties":{"fid":163,"highway":"service","footway":null,"surface":"paved","oneway":null,"name":null,"longitud_m":97.91},"geometry":{"type":"LineString","coordinates":[[-63.1914633,-17.77928],[-63.1915002,-17.779286],[-63.1915559,-17.779294],[-63.1916581,-17.779315],[-63.1918018,-17.7793246],[-63.1919421,-17.7793339],[-63.1920679,-17.7793423],[-63.1922019,-17.7793512],[-63.192278,-17.7793559],[-63.1922702,-17.7794553]]}},
+{"type":"Feature","properties":{"fid":164,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":90.31},"geometry":{"type":"LineString","coordinates":[[-63.1959025,-17.7747384],[-63.1963533,-17.774709],[-63.1963454,-17.7745727],[-63.1963065,-17.7745762],[-63.196291,-17.7744457],[-63.1962392,-17.7744561],[-63.1962107,-17.7744588]]}},
+{"type":"Feature","properties":{"fid":165,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":48.71},"geometry":{"type":"LineString","coordinates":[[-63.1964218,-17.7741136],[-63.1964244,-17.7741407],[-63.1963812,-17.7741873],[-63.1963818,-17.7743058],[-63.1962817,-17.7743097],[-63.196291,-17.7744457]]}},
+{"type":"Feature","properties":{"fid":166,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":28.57},"geometry":{"type":"LineString","coordinates":[[-63.1964771,-17.7737946],[-63.1964693,-17.7736144],[-63.1965447,-17.7735854]]}},
+{"type":"Feature","properties":{"fid":167,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":24.38},"geometry":{"type":"LineString","coordinates":[[-63.1973633,-17.7751322],[-63.1975916,-17.7751056]]}},
+{"type":"Feature","properties":{"fid":168,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":42.91},"geometry":{"type":"LineString","coordinates":[[-63.1983637,-17.7758961],[-63.1986634,-17.7758846],[-63.1987467,-17.7758797],[-63.1987459,-17.7759002]]}},
+{"type":"Feature","properties":{"fid":169,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":39.57},"geometry":{"type":"LineString","coordinates":[[-63.1986634,-17.7758846],[-63.1986889,-17.7762287],[-63.1986757,-17.7762301]]}},
+{"type":"Feature","properties":{"fid":170,"highway":"service","footway":null,"surface":"earth","oneway":null,"name":null,"longitud_m":88.55},"geometry":{"type":"LineString","coordinates":[[-63.1973582,-17.7776958],[-63.1973577,-17.7776536],[-63.1972651,-17.7775548],[-63.1972097,-17.7775579],[-63.1971035,-17.7776224],[-63.197034,-17.7776656],[-63.1970046,-17.7777153],[-63.1970157,-17.7777728],[-63.1970525,-17.7780272]]}},
+{"type":"Feature","properties":{"fid":171,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":11.7},"geometry":{"type":"LineString","coordinates":[[-63.1952794,-17.7763614],[-63.1951701,-17.7763763]]}},
+{"type":"Feature","properties":{"fid":172,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":93.44},"geometry":{"type":"LineString","coordinates":[[-63.1938304,-17.7760247],[-63.1938457,-17.7762612],[-63.1937814,-17.7762945],[-63.1937833,-17.776491],[-63.193606,-17.7764986],[-63.1934338,-17.7765438]]}},
+{"type":"Feature","properties":{"fid":173,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":30.61},"geometry":{"type":"LineString","coordinates":[[-63.1935997,-17.7751854],[-63.1935777,-17.7750277],[-63.1935728,-17.7749895],[-63.1935538,-17.774992],[-63.1935451,-17.7749319]]}},
+{"type":"Feature","properties":{"fid":174,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":445.3},"geometry":{"type":"LineString","coordinates":[[-63.1950763,-17.7746267],[-63.1951371,-17.7747288],[-63.1952043,-17.7747693],[-63.1952102,-17.7748212],[-63.1952423,-17.775132],[-63.1952562,-17.7753981],[-63.1952244,-17.7754661],[-63.1952294,-17.7756976],[-63.1952253,-17.775722],[-63.1951975,-17.7757318],[-63.1945692,-17.7757832],[-63.1943428,-17.7757993],[-63.1941185,-17.775816],[-63.1940841,-17.7758194],[-63.1936753,-17.7758509],[-63.1936183,-17.7758495],[-63.1935628,-17.7758352],[-63.1934941,-17.7758048],[-63.193467,-17.7757878],[-63.1934424,-17.7757588],[-63.193428,-17.7757172],[-63.1934083,-17.775654],[-63.1932987,-17.7752176],[-63.1932181,-17.7749584],[-63.1931837,-17.7747236],[-63.193161,-17.7746664]]}},
+{"type":"Feature","properties":{"fid":175,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":27.82},"geometry":{"type":"LineString","coordinates":[[-63.191138,-17.7772439],[-63.1911502,-17.7770846],[-63.1910546,-17.7770796]]}},
+{"type":"Feature","properties":{"fid":176,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":174.53},"geometry":{"type":"LineString","coordinates":[[-63.1909188,-17.7766791],[-63.1909228,-17.7766715],[-63.1910019,-17.7767157],[-63.1910634,-17.7767469],[-63.1909209,-17.7770253],[-63.1907174,-17.7774483],[-63.1906176,-17.7776383],[-63.1905174,-17.7777194],[-63.1904194,-17.7777704],[-63.190361,-17.7777822],[-63.1902189,-17.7777747]]}},
+{"type":"Feature","properties":{"fid":177,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":21.97},"geometry":{"type":"LineString","coordinates":[[-63.1906551,-17.7774183],[-63.1906476,-17.7774151],[-63.1904693,-17.7773302]]}},
+{"type":"Feature","properties":{"fid":178,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":39.68},"geometry":{"type":"LineString","coordinates":[[-63.1902189,-17.7777747],[-63.1902897,-17.777628],[-63.1903169,-17.777641],[-63.1903906,-17.7774887]]}},
+{"type":"Feature","properties":{"fid":179,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":17.51},"geometry":{"type":"LineString","coordinates":[[-63.1913084,-17.7791428],[-63.1914723,-17.7791625]]}},
+{"type":"Feature","properties":{"fid":180,"highway":"footway","footway":null,"surface":"concrete","oneway":"no","name":null,"longitud_m":195.48},"geometry":{"type":"LineString","coordinates":[[-63.1914081,-17.7785444],[-63.1913556,-17.7785298],[-63.1912201,-17.7784953],[-63.1910647,-17.7784867],[-63.1908864,-17.7784714],[-63.1908153,-17.7784472],[-63.1907617,-17.7783935],[-63.1907158,-17.7783335],[-63.1906702,-17.7782417],[-63.1906759,-17.7781648],[-63.1906441,-17.7781344],[-63.190614,-17.7781361],[-63.1905897,-17.7779633],[-63.1907662,-17.7779154],[-63.1908899,-17.7778834],[-63.1909287,-17.7778255],[-63.1909782,-17.7777909],[-63.1910648,-17.7777411],[-63.1911168,-17.7777219],[-63.1911392,-17.7776913]]}},
+{"type":"Feature","properties":{"fid":181,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":118.07},"geometry":{"type":"LineString","coordinates":[[-63.1905897,-17.7779633],[-63.1905835,-17.7779143],[-63.1905954,-17.777832],[-63.1906104,-17.7777565],[-63.1908212,-17.7778062],[-63.1909287,-17.7778255],[-63.1910466,-17.7778694],[-63.1911309,-17.7778831],[-63.19122,-17.7779042],[-63.1912878,-17.7779116],[-63.1914037,-17.7779218],[-63.191398,-17.7779746],[-63.1913926,-17.7779982]]}},
+{"type":"Feature","properties":{"fid":182,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":96.6},"geometry":{"type":"LineString","coordinates":[[-63.1916068,-17.7773745],[-63.1915677,-17.7773731],[-63.1912381,-17.7773218],[-63.1909697,-17.7772835],[-63.1909317,-17.7772817],[-63.1908908,-17.7772918],[-63.1908564,-17.7773205],[-63.1907873,-17.7774383]]}},
+{"type":"Feature","properties":{"fid":183,"highway":"footway","footway":null,"surface":"concrete","oneway":"no","name":null,"longitud_m":126.3},"geometry":{"type":"LineString","coordinates":[[-63.1916068,-17.7773745],[-63.1917733,-17.7774173],[-63.1918333,-17.7774279],[-63.1919785,-17.7774369],[-63.1919848,-17.7774552],[-63.192002,-17.7774818],[-63.1920119,-17.7775015],[-63.1920278,-17.7775368],[-63.1920508,-17.7776182],[-63.192076,-17.7776915],[-63.1923658,-17.7777478],[-63.1924532,-17.7778207],[-63.1924516,-17.7778581],[-63.1924472,-17.7779324]]}},
+{"type":"Feature","properties":{"fid":184,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":232.26},"geometry":{"type":"LineString","coordinates":[[-63.1925444,-17.7785386],[-63.1925154,-17.7786756],[-63.192485,-17.7788328],[-63.1924426,-17.7790187],[-63.1923883,-17.7792067],[-63.1923982,-17.7792975],[-63.1918934,-17.7792584],[-63.1918864,-17.7792853],[-63.1915607,-17.7792516],[-63.1915559,-17.779294],[-63.1915201,-17.7796329],[-63.191516,-17.7796719],[-63.1915284,-17.7797447]]}},
+{"type":"Feature","properties":{"fid":185,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":13.31},"geometry":{"type":"LineString","coordinates":[[-63.1923982,-17.7792975],[-63.1924143,-17.7793725],[-63.192459,-17.7793637]]}},
+{"type":"Feature","properties":{"fid":186,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":47.22},"geometry":{"type":"LineString","coordinates":[[-63.1921473,-17.778916],[-63.1921012,-17.7788999],[-63.1920951,-17.7788357],[-63.1920952,-17.7788245],[-63.1921126,-17.7788109],[-63.1921635,-17.778793],[-63.192197,-17.778807],[-63.1922191,-17.7788098],[-63.1922289,-17.7788227],[-63.1922326,-17.7788914],[-63.1922025,-17.778914],[-63.1921473,-17.778916]]}},
+{"type":"Feature","properties":{"fid":187,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":84.53},"geometry":{"type":"LineString","coordinates":[[-63.1914081,-17.7785444],[-63.1914625,-17.7785975],[-63.1914952,-17.7786277],[-63.1915261,-17.7786685],[-63.1915714,-17.7787461],[-63.1915819,-17.778814],[-63.1915802,-17.7789197],[-63.1915607,-17.7792516]]}},
+{"type":"Feature","properties":{"fid":188,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":52.76},"geometry":{"type":"LineString","coordinates":[[-63.191655,-17.7783449],[-63.1916471,-17.7784516],[-63.1916258,-17.7786321],[-63.1915987,-17.7787852],[-63.1915819,-17.778814]]}},
+{"type":"Feature","properties":{"fid":189,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":47.95},"geometry":{"type":"LineString","coordinates":[[-63.1917937,-17.7785331],[-63.1918963,-17.7785562],[-63.192236,-17.7786239]]}},
+{"type":"Feature","properties":{"fid":190,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":52.23},"geometry":{"type":"LineString","coordinates":[[-63.1922483,-17.7789866],[-63.1919537,-17.7791872],[-63.1919521,-17.7792054],[-63.1919013,-17.7792003],[-63.1918934,-17.7792584]]}},
+{"type":"Feature","properties":{"fid":191,"highway":"footway","footway":null,"surface":null,"oneway":"no","name":null,"longitud_m":99.81},"geometry":{"type":"LineString","coordinates":[[-63.1927327,-17.7769272],[-63.1925515,-17.776984],[-63.1924776,-17.7770255],[-63.1924129,-17.7770791],[-63.1923042,-17.7771943],[-63.1920815,-17.7773951],[-63.1919785,-17.7774369]]}},
+{"type":"Feature","properties":{"fid":192,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":110.6},"geometry":{"type":"LineString","coordinates":[[-63.1923217,-17.7754956],[-63.1925468,-17.7762353],[-63.1926041,-17.7764468],[-63.1926073,-17.776457]]}},
+{"type":"Feature","properties":{"fid":193,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":8.38},"geometry":{"type":"LineString","coordinates":[[-63.1912381,-17.7773218],[-63.1912379,-17.7773975]]}},
+{"type":"Feature","properties":{"fid":194,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":40.29},"geometry":{"type":"LineString","coordinates":[[-63.1909317,-17.7772817],[-63.1909099,-17.7773717],[-63.1908964,-17.7776432]]}},
+{"type":"Feature","properties":{"fid":195,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":150.14},"geometry":{"type":"LineString","coordinates":[[-63.1906388,-17.7784546],[-63.190682,-17.778598],[-63.1907894,-17.7790739],[-63.1909675,-17.7791968],[-63.1911089,-17.779295],[-63.1913732,-17.7792626],[-63.1914633,-17.77928]]}},
+{"type":"Feature","properties":{"fid":196,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":83.56},"geometry":{"type":"LineString","coordinates":[[-63.1971499,-17.7768486],[-63.196879,-17.7768598],[-63.1965796,-17.7768722],[-63.1964969,-17.7768719],[-63.1964762,-17.7768306],[-63.1964713,-17.7767474]]}},
+{"type":"Feature","properties":{"fid":197,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":14.61},"geometry":{"type":"LineString","coordinates":[[-63.1968017,-17.7759958],[-63.1968036,-17.7761278]]}},
+{"type":"Feature","properties":{"fid":198,"highway":"service","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":162.54},"geometry":{"type":"LineString","coordinates":[[-63.1960996,-17.7788851],[-63.1964572,-17.7788207],[-63.196755,-17.7787671],[-63.1971286,-17.7786998],[-63.1970759,-17.7782365]]}},
+{"type":"Feature","properties":{"fid":199,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":311.81},"geometry":{"type":"LineString","coordinates":[[-63.1901276,-17.7778519],[-63.1901543,-17.7778486],[-63.1902353,-17.7778465],[-63.1903735,-17.7778559],[-63.1904742,-17.7779238],[-63.1905679,-17.7782208],[-63.1906364,-17.7783575],[-63.1906388,-17.7784546],[-63.1907394,-17.7785618],[-63.1908115,-17.7785768],[-63.1910025,-17.7786045],[-63.1912192,-17.7786223],[-63.1913204,-17.7786343],[-63.1913673,-17.7786626],[-63.1914263,-17.7787097],[-63.1914669,-17.778754],[-63.1914853,-17.7788029],[-63.1914917,-17.7788624],[-63.1914723,-17.7791625],[-63.1914633,-17.77928],[-63.1914473,-17.7795148],[-63.1914399,-17.7796232],[-63.1914382,-17.7796485],[-63.1914356,-17.7796871],[-63.1914361,-17.7797624]]}},
+{"type":"Feature","properties":{"fid":200,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":24.31},"geometry":{"type":"LineString","coordinates":[[-63.1915778,-17.7758225],[-63.1914519,-17.7760062]]}},
+{"type":"Feature","properties":{"fid":201,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":106.5},"geometry":{"type":"LineString","coordinates":[[-63.1919486,-17.7780215],[-63.1916898,-17.7779991],[-63.191398,-17.7779746],[-63.1912926,-17.7779654],[-63.1912907,-17.7779896],[-63.1912671,-17.7782961]]}},
+{"type":"Feature","properties":{"fid":202,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":40.88},"geometry":{"type":"LineString","coordinates":[[-63.1926787,-17.7793341],[-63.1926419,-17.7791687],[-63.192799,-17.7791404],[-63.1928087,-17.7790941]]}},
+{"type":"Feature","properties":{"fid":203,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":131.53},"geometry":{"type":"LineString","coordinates":[[-63.1924426,-17.7790187],[-63.1927236,-17.7790808],[-63.1928087,-17.7790941],[-63.1928677,-17.7788573],[-63.1929982,-17.7788302],[-63.1930954,-17.778786],[-63.1930437,-17.7786265],[-63.1932072,-17.7785216]]}},
+{"type":"Feature","properties":{"fid":204,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":31.36},"geometry":{"type":"LineString","coordinates":[[-63.1933122,-17.7788256],[-63.1932993,-17.7788301],[-63.1931393,-17.7788849],[-63.1930954,-17.778786]]}},
+{"type":"Feature","properties":{"fid":205,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":45.13},"geometry":{"type":"LineString","coordinates":[[-63.1928677,-17.7788573],[-63.1928287,-17.7788288],[-63.1928167,-17.7787945],[-63.1928767,-17.7784749]]}},
+{"type":"Feature","properties":{"fid":206,"highway":"footway","footway":null,"surface":"paving_stones","oneway":null,"name":null,"longitud_m":50.71},"geometry":{"type":"LineString","coordinates":[[-63.1928767,-17.7784749],[-63.1928772,-17.7784463],[-63.1927835,-17.7782913],[-63.1927461,-17.7782295],[-63.1926841,-17.7781656],[-63.1926046,-17.7781141]]}},
+{"type":"Feature","properties":{"fid":207,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":28.6},"geometry":{"type":"LineString","coordinates":[[-63.1925907,-17.778153],[-63.1926144,-17.7782211],[-63.1925993,-17.7783332],[-63.192571,-17.7784017]]}},
+{"type":"Feature","properties":{"fid":208,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":11.44},"geometry":{"type":"LineString","coordinates":[[-63.1911388,-17.7776753],[-63.1910478,-17.7776529],[-63.1910339,-17.7776518]]}},
+{"type":"Feature","properties":{"fid":209,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":124.96},"geometry":{"type":"LineString","coordinates":[[-63.1932987,-17.7752176],[-63.1935997,-17.7751854],[-63.193693,-17.7752421],[-63.1937373,-17.7752417],[-63.1937864,-17.775279],[-63.1940427,-17.7752638],[-63.1940454,-17.7753306],[-63.1940687,-17.7756479]]}},
+{"type":"Feature","properties":{"fid":210,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":31.06},"geometry":{"type":"LineString","coordinates":[[-63.1940427,-17.7752638],[-63.1940619,-17.7752501],[-63.1941015,-17.775221],[-63.1941335,-17.7751992],[-63.1943133,-17.7751936]]}},
+{"type":"Feature","properties":{"fid":211,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":177.85},"geometry":{"type":"LineString","coordinates":[[-63.1944679,-17.7742855],[-63.1943645,-17.77424],[-63.1943051,-17.7742201],[-63.1942046,-17.7743513],[-63.1938261,-17.7743718],[-63.1937268,-17.7743656],[-63.1935617,-17.7743781],[-63.1935121,-17.7743934],[-63.1932793,-17.7743976],[-63.1932694,-17.7742812],[-63.1930005,-17.7743569]]}},
+{"type":"Feature","properties":{"fid":212,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":60.04},"geometry":{"type":"LineString","coordinates":[[-63.1950307,-17.774237],[-63.1951089,-17.7741902],[-63.1955378,-17.7741553],[-63.1955693,-17.7741261]]}},
+{"type":"Feature","properties":{"fid":213,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":12.83},"geometry":{"type":"LineString","coordinates":[[-63.1963349,-17.7740329],[-63.1963913,-17.7740842],[-63.1964218,-17.7741136]]}},
+{"type":"Feature","properties":{"fid":214,"highway":"footway","footway":null,"surface":"paving_stones","oneway":null,"name":null,"longitud_m":114.48},"geometry":{"type":"LineString","coordinates":[[-63.1958395,-17.773845],[-63.1957475,-17.7738536],[-63.1954848,-17.7738803],[-63.1949956,-17.7739564],[-63.1948877,-17.7739656],[-63.1947689,-17.7739777]]}},
+{"type":"Feature","properties":{"fid":215,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":92.33},"geometry":{"type":"LineString","coordinates":[[-63.1968196,-17.7736028],[-63.1967896,-17.7736864],[-63.196803,-17.773983],[-63.196805,-17.774019],[-63.1967614,-17.7740589],[-63.1963913,-17.7740842]]}},
+{"type":"Feature","properties":{"fid":216,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":69.18},"geometry":{"type":"LineString","coordinates":[[-63.1962392,-17.7744561],[-63.1962099,-17.7745757],[-63.1959018,-17.7745929],[-63.1956877,-17.7746192]]}},
+{"type":"Feature","properties":{"fid":217,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":8.34},"geometry":{"type":"LineString","coordinates":[[-63.1970033,-17.7731063],[-63.1970053,-17.7731358],[-63.1970078,-17.7731816]]}},
+{"type":"Feature","properties":{"fid":218,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":350.04},"geometry":{"type":"LineString","coordinates":[[-63.1959025,-17.7747384],[-63.1959142,-17.7748399],[-63.1959319,-17.7750167],[-63.1959416,-17.7751426],[-63.1959484,-17.775243],[-63.1959843,-17.7754135],[-63.1960139,-17.7756588],[-63.1960259,-17.775671],[-63.1960457,-17.775683],[-63.1960791,-17.7756883],[-63.1962025,-17.7756798],[-63.1965791,-17.7756525],[-63.196737,-17.7755262],[-63.1967168,-17.7752462],[-63.1967084,-17.7749595],[-63.1967006,-17.7749152],[-63.1966758,-17.7748824],[-63.1966432,-17.7748742],[-63.1966052,-17.7748846],[-63.1963922,-17.7748997],[-63.1962418,-17.7749059],[-63.1962139,-17.7748969],[-63.1961904,-17.7748835],[-63.1961792,-17.7748678],[-63.1961766,-17.7748218],[-63.1961562,-17.774803],[-63.1961236,-17.7747937],[-63.1960754,-17.7747849],[-63.1959766,-17.7747993],[-63.1959025,-17.7747384]]}},
+{"type":"Feature","properties":{"fid":219,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":44.37},"geometry":{"type":"LineString","coordinates":[[-63.1952089,-17.7745739],[-63.195627,-17.7745537]]}},
+{"type":"Feature","properties":{"fid":220,"highway":"path","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":49.68},"geometry":{"type":"LineString","coordinates":[[-63.1970525,-17.7780272],[-63.1971601,-17.7779478],[-63.1972233,-17.777846],[-63.1972775,-17.7777649],[-63.1973121,-17.7777284],[-63.1973582,-17.7776958]]}},
+{"type":"Feature","properties":{"fid":221,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":63.72},"geometry":{"type":"LineString","coordinates":[[-63.1915677,-17.7773731],[-63.1913086,-17.7777034],[-63.1911392,-17.7776913]]}},
+{"type":"Feature","properties":{"fid":222,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":96.87},"geometry":{"type":"LineString","coordinates":[[-63.1943428,-17.7757993],[-63.194339,-17.775691],[-63.1943133,-17.7751936],[-63.1944188,-17.7751789],[-63.1945023,-17.775171],[-63.1945928,-17.7751689]]}},
+{"type":"Feature","properties":{"fid":223,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":114.71},"geometry":{"type":"LineString","coordinates":[[-63.1946078,-17.777269],[-63.1947291,-17.7772287],[-63.1946727,-17.7770409],[-63.1950425,-17.7769223],[-63.195388,-17.7768259]]}},
+{"type":"Feature","properties":{"fid":224,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":4.65},"geometry":{"type":"LineString","coordinates":[[-63.1954284,-17.7776057],[-63.195453,-17.7776405]]}},
+{"type":"Feature","properties":{"fid":225,"highway":"service","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":114.62},"geometry":{"type":"LineString","coordinates":[[-63.195453,-17.7776405],[-63.1957406,-17.7775545],[-63.1959976,-17.7775064],[-63.196249,-17.7775044],[-63.1963536,-17.7775083],[-63.1963723,-17.777508],[-63.1965157,-17.777511]]}},
+{"type":"Feature","properties":{"fid":226,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":79.14},"geometry":{"type":"LineString","coordinates":[[-63.195453,-17.7776405],[-63.1955185,-17.777676],[-63.1956134,-17.7776635],[-63.1956616,-17.7776771],[-63.1957084,-17.7777269],[-63.1957658,-17.7778027],[-63.1959072,-17.7781174]]}},
+{"type":"Feature","properties":{"fid":227,"highway":"path","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":114.97},"geometry":{"type":"LineString","coordinates":[[-63.1965796,-17.7768722],[-63.1965848,-17.7770603],[-63.1966178,-17.7772306],[-63.1967698,-17.7774771],[-63.1969038,-17.7777134],[-63.1970157,-17.7777728]]}},
+{"type":"Feature","properties":{"fid":228,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":10.64},"geometry":{"type":"LineString","coordinates":[[-63.1903735,-17.7778559],[-63.1903879,-17.7778268],[-63.1904194,-17.7777704]]}},
+{"type":"Feature","properties":{"fid":229,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":4.89},"geometry":{"type":"LineString","coordinates":[[-63.1906176,-17.7776383],[-63.1906367,-17.7776478],[-63.1906612,-17.7776498]]}},
+{"type":"Feature","properties":{"fid":230,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":11.65},"geometry":{"type":"LineString","coordinates":[[-63.1905835,-17.7779143],[-63.1905614,-17.7779168],[-63.1905134,-17.7779184],[-63.1904742,-17.7779238]]}},
+{"type":"Feature","properties":{"fid":231,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":11.82},"geometry":{"type":"LineString","coordinates":[[-63.1909697,-17.7772835],[-63.1910184,-17.7772595],[-63.1910688,-17.7772346]]}},
+{"type":"Feature","properties":{"fid":232,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":9.16},"geometry":{"type":"LineString","coordinates":[[-63.1916068,-17.7773745],[-63.1916336,-17.7773479],[-63.1916668,-17.7773149]]}},
+{"type":"Feature","properties":{"fid":233,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":70.92},"geometry":{"type":"LineString","coordinates":[[-63.1925871,-17.777698],[-63.1925074,-17.7774148],[-63.1924129,-17.7770791]]}},
+{"type":"Feature","properties":{"fid":234,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":106.01},"geometry":{"type":"LineString","coordinates":[[-63.1931139,-17.7745492],[-63.1930661,-17.7744651],[-63.1930489,-17.7744233],[-63.193034,-17.7744002],[-63.1930214,-17.7743774],[-63.1930123,-17.7743716],[-63.1930005,-17.7743569],[-63.1927488,-17.7738778],[-63.1926728,-17.7736924]]}},
+{"type":"Feature","properties":{"fid":235,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":67.7},"geometry":{"type":"LineString","coordinates":[[-63.1951604,-17.7745319],[-63.1953665,-17.7743522],[-63.1956328,-17.7741201]]}},
+{"type":"Feature","properties":{"fid":236,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":66.01},"geometry":{"type":"LineString","coordinates":[[-63.1951089,-17.7741902],[-63.1953665,-17.7743522],[-63.1956301,-17.7745167]]}},
+{"type":"Feature","properties":{"fid":237,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":231.25},"geometry":{"type":"LineString","coordinates":[[-63.1951208,-17.7745469],[-63.1951243,-17.7744955],[-63.1951073,-17.7744438],[-63.1950648,-17.774401],[-63.1950043,-17.7743698],[-63.194944,-17.7743695],[-63.194897,-17.7743724],[-63.194347,-17.7744087],[-63.1933181,-17.7744518],[-63.1930661,-17.7744651]]}},
+{"type":"Feature","properties":{"fid":238,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":45.09},"geometry":{"type":"LineString","coordinates":[[-63.1951208,-17.7745469],[-63.1951604,-17.7745319],[-63.1950959,-17.7743726],[-63.1950831,-17.7743477],[-63.1950307,-17.774237],[-63.1950225,-17.7741911]]}},
+{"type":"Feature","properties":{"fid":239,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":3.53},"geometry":{"type":"LineString","coordinates":[[-63.194339,-17.775691],[-63.1943673,-17.7756742]]}},
+{"type":"Feature","properties":{"fid":240,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":88.6},"geometry":{"type":"LineString","coordinates":[[-63.1945692,-17.7757832],[-63.1945534,-17.7755423],[-63.1946203,-17.775511],[-63.1947802,-17.7753246],[-63.1949457,-17.7751354]]}},
+{"type":"Feature","properties":{"fid":241,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":1474.68},"geometry":{"type":"LineString","coordinates":[[-63.1926255,-17.7764608],[-63.1927452,-17.7768832],[-63.1927566,-17.7769197],[-63.1930941,-17.7780821],[-63.1932204,-17.7785131],[-63.1933122,-17.7788256],[-63.193387,-17.7790798],[-63.1933936,-17.7791132],[-63.1933958,-17.7791876],[-63.1933845,-17.77924],[-63.1933658,-17.7792723],[-63.193341,-17.7793005],[-63.191516,-17.7796719],[-63.1914828,-17.7796776],[-63.1914356,-17.7796871],[-63.1904512,-17.779865],[-63.1901028,-17.7778549],[-63.1900981,-17.7778226],[-63.1900911,-17.7777752],[-63.1900654,-17.7776137],[-63.1905043,-17.7766852],[-63.1905167,-17.7766174],[-63.1900849,-17.7758545],[-63.1903344,-17.7755107],[-63.1906987,-17.775165],[-63.1912349,-17.7748689],[-63.191357,-17.7748015],[-63.1918797,-17.7745059],[-63.1919346,-17.7745393],[-63.1920233,-17.7746919],[-63.1921698,-17.7749965],[-63.1923217,-17.7754956]]}},
+{"type":"Feature","properties":{"fid":242,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":263.5},"geometry":{"type":"LineString","coordinates":[[-63.1926255,-17.7764608],[-63.1926044,-17.776495],[-63.1925712,-17.776542],[-63.192557,-17.7766802],[-63.1925552,-17.7766834],[-63.1925119,-17.7767595],[-63.192465,-17.776842],[-63.1922969,-17.777002],[-63.1921189,-17.7771394],[-63.1920169,-17.7771228],[-63.191793,-17.7770896],[-63.1917635,-17.7772327],[-63.1917342,-17.7773239],[-63.1916668,-17.7773149],[-63.191138,-17.7772439],[-63.1910688,-17.7772346],[-63.1910334,-17.7772144],[-63.1910546,-17.7770796],[-63.190945,-17.7770345],[-63.1909209,-17.7770253]]}},
+{"type":"Feature","properties":{"fid":243,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":186.06},"geometry":{"type":"LineString","coordinates":[[-63.1930533,-17.7763404],[-63.1934154,-17.7776134],[-63.1934268,-17.7776533],[-63.1934405,-17.777698],[-63.1935155,-17.7779241],[-63.1935281,-17.7779592]]}},
+{"type":"Feature","properties":{"fid":244,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":"Puente Antiguo UAGRM","longitud_m":45.51},"geometry":{"type":"LineString","coordinates":[[-63.1930614,-17.77635],[-63.1926464,-17.7764555]]}},
+{"type":"Feature","properties":{"fid":245,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":11.45},"geometry":{"type":"LineString","coordinates":[[-63.195423,-17.7773156],[-63.1954822,-17.77738],[-63.195497,-17.7773906]]}},
+{"type":"Feature","properties":{"fid":246,"highway":"residential","footway":null,"surface":null,"oneway":"yes","name":"Calle Perú","longitud_m":21.69},"geometry":{"type":"LineString","coordinates":[[-63.1862119,-17.7758538],[-63.1861677,-17.7759034],[-63.1861497,-17.7759437],[-63.1861463,-17.7759761],[-63.1861601,-17.7760289]]}},
+{"type":"Feature","properties":{"fid":247,"highway":"tertiary","footway":null,"surface":"paving_stones","oneway":"yes","name":"Avenida Centenario","longitud_m":226.01},"geometry":{"type":"LineString","coordinates":[[-63.2031678,-17.7777607],[-63.2030946,-17.7777662],[-63.2023162,-17.7779001],[-63.201631,-17.7780265],[-63.2010693,-17.7781206]]}},
+{"type":"Feature","properties":{"fid":248,"highway":"tertiary","footway":null,"surface":"concrete","oneway":"yes","name":"Avenida Centenario","longitud_m":433.93},"geometry":{"type":"LineString","coordinates":[[-63.1992737,-17.778303],[-63.1999569,-17.7781829],[-63.2015842,-17.7778968],[-63.2030982,-17.7776461],[-63.2032209,-17.7776056],[-63.2032892,-17.7775683]]}},
+{"type":"Feature","properties":{"fid":249,"highway":"cycleway","footway":null,"surface":"concrete","oneway":"no","name":"Ciclovía Primer Anillo","longitud_m":20.65},"geometry":{"type":"LineString","coordinates":[[-63.1834744,-17.7752537],[-63.1833801,-17.775225],[-63.1832886,-17.7751976]]}},
+{"type":"Feature","properties":{"fid":250,"highway":"service","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":9.14},"geometry":{"type":"LineString","coordinates":[[-63.1930465,-17.7746067],[-63.1931327,-17.7746063]]}},
+{"type":"Feature","properties":{"fid":251,"highway":"service","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":205.32},"geometry":{"type":"LineString","coordinates":[[-63.1927209,-17.7768874],[-63.1926521,-17.7769087],[-63.1925394,-17.7769419],[-63.1924147,-17.7770224],[-63.1923262,-17.7771092],[-63.192231,-17.7771922],[-63.1921331,-17.7772995],[-63.1920714,-17.7773659],[-63.1920344,-17.7773784],[-63.192011,-17.7773863],[-63.1919225,-17.777385],[-63.1918707,-17.7773802],[-63.1917407,-17.7773655],[-63.1916336,-17.7773479],[-63.1910184,-17.7772595],[-63.1909857,-17.7772532]]}},
+{"type":"Feature","properties":{"fid":252,"highway":"service","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":264.32},"geometry":{"type":"LineString","coordinates":[[-63.1901222,-17.7778202],[-63.190236,-17.7778188],[-63.1903879,-17.7778268],[-63.1904358,-17.7777972],[-63.1904921,-17.7777652],[-63.1905887,-17.7777371],[-63.1906114,-17.7776938],[-63.1906367,-17.7776478],[-63.1908142,-17.777312],[-63.1909207,-17.7770811],[-63.190945,-17.7770345],[-63.1914669,-17.7760112]]}},
+{"type":"Feature","properties":{"fid":253,"highway":"service","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":277.14},"geometry":{"type":"LineString","coordinates":[[-63.1914776,-17.7796401],[-63.1915002,-17.779286],[-63.1915355,-17.7788137],[-63.1915301,-17.7787333],[-63.191502,-17.7786822],[-63.191447,-17.778626],[-63.1913705,-17.7785813],[-63.1912673,-17.7785455],[-63.1911747,-17.7785289],[-63.1908743,-17.7785098],[-63.1907724,-17.7784753],[-63.1906933,-17.7784038],[-63.1906584,-17.7783514],[-63.1906021,-17.7781483],[-63.1905686,-17.7779632],[-63.1905134,-17.7779184],[-63.1904868,-17.7779019],[-63.1904617,-17.7778697],[-63.1904304,-17.7778431],[-63.1903879,-17.7778268]]}},
+{"type":"Feature","properties":{"fid":254,"highway":"service","footway":null,"surface":null,"oneway":"yes","name":null,"longitud_m":19.39},"geometry":{"type":"LineString","coordinates":[[-63.1909857,-17.7772532],[-63.190924,-17.7772672],[-63.1908583,-17.7772902],[-63.1908142,-17.777312]]}},
+{"type":"Feature","properties":{"fid":255,"highway":"service","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":28.96},"geometry":{"type":"LineString","coordinates":[[-63.1913139,-17.7759594],[-63.1912454,-17.7759151],[-63.1911546,-17.7758496],[-63.1910889,-17.7758113]]}},
+{"type":"Feature","properties":{"fid":256,"highway":"service","footway":null,"surface":null,"oneway":"yes","name":null,"longitud_m":20.38},"geometry":{"type":"LineString","coordinates":[[-63.1909207,-17.7770811],[-63.1909347,-17.7771472],[-63.1909562,-17.7771893],[-63.1909857,-17.7772532]]}},
+{"type":"Feature","properties":{"fid":257,"highway":"service","footway":null,"surface":null,"oneway":"yes","name":null,"longitud_m":25.35},"geometry":{"type":"LineString","coordinates":[[-63.1905887,-17.7777371],[-63.1905646,-17.7778444],[-63.1905619,-17.7778929],[-63.1905614,-17.7779168],[-63.1905686,-17.7779632]]}},
+{"type":"Feature","properties":{"fid":258,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":15.53},"geometry":{"type":"LineString","coordinates":[[-63.191139,-17.7764692],[-63.1912022,-17.7763426]]}},
+{"type":"Feature","properties":{"fid":259,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":25.4},"geometry":{"type":"LineString","coordinates":[[-63.1910854,-17.7766001],[-63.1909976,-17.7765618],[-63.1909768,-17.7765492],[-63.19096,-17.7765152],[-63.19095,-17.7764398]]}},
+{"type":"Feature","properties":{"fid":260,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":50.85},"geometry":{"type":"LineString","coordinates":[[-63.1910019,-17.7767157],[-63.1910365,-17.776655],[-63.1910633,-17.7766122],[-63.1910854,-17.7766001],[-63.191139,-17.7764692],[-63.190971,-17.7763992]]}},
+{"type":"Feature","properties":{"fid":261,"highway":"residential","footway":null,"surface":"asphalt","oneway":null,"name":"Calle Palermo","longitud_m":8.96},"geometry":{"type":"LineString","coordinates":[[-63.1909872,-17.779927],[-63.1909845,-17.7798916],[-63.1909806,-17.7798463]]}},
+{"type":"Feature","properties":{"fid":262,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":43.0},"geometry":{"type":"LineString","coordinates":[[-63.1955212,-17.7769223],[-63.1955324,-17.7767696],[-63.1954638,-17.776678],[-63.1954046,-17.776569]]}},
+{"type":"Feature","properties":{"fid":263,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":38.26},"geometry":{"type":"LineString","coordinates":[[-63.1913997,-17.7750661],[-63.1913912,-17.7750861],[-63.1913754,-17.7751015],[-63.1913546,-17.77511],[-63.1913319,-17.7751102],[-63.1913109,-17.7751022],[-63.1912948,-17.7750871],[-63.1912859,-17.7750673],[-63.1912857,-17.7750457],[-63.1912941,-17.7750257],[-63.19131,-17.7750103],[-63.1913308,-17.7750019],[-63.1913534,-17.7750016],[-63.1913744,-17.7750097],[-63.1913906,-17.7750248],[-63.1913994,-17.7750446],[-63.1913997,-17.7750661]]}},
+{"type":"Feature","properties":{"fid":264,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":17.55},"geometry":{"type":"LineString","coordinates":[[-63.1912349,-17.7748689],[-63.19131,-17.7750103]]}},
+{"type":"Feature","properties":{"fid":265,"highway":"residential","footway":null,"surface":"asphalt","oneway":null,"name":null,"longitud_m":62.96},"geometry":{"type":"LineString","coordinates":[[-63.1906667,-17.7751382],[-63.1906987,-17.775165],[-63.1910707,-17.775555]]}},
+{"type":"Feature","properties":{"fid":266,"highway":"secondary","footway":null,"surface":"asphalt","oneway":"yes","name":"Avenida Cañoto","longitud_m":10.66},"geometry":{"type":"LineString","coordinates":[[-63.1832919,-17.7750841],[-63.1833878,-17.7751131]]}},
+{"type":"Feature","properties":{"fid":267,"highway":"primary","footway":null,"surface":"asphalt","oneway":"yes","name":"Avenida 26 de Febrero","longitud_m":17.29},"geometry":{"type":"LineString","coordinates":[[-63.1918958,-17.7737527],[-63.1919921,-17.7738788]]}},
+{"type":"Feature","properties":{"fid":268,"highway":"primary","footway":null,"surface":"asphalt","oneway":"yes","name":"Avenida 26 de Febrero","longitud_m":601.04},"geometry":{"type":"LineString","coordinates":[[-63.1919054,-17.7740442],[-63.1920927,-17.7743668],[-63.1923266,-17.7748464],[-63.1924335,-17.775123],[-63.1936056,-17.7790511],[-63.193654,-17.7791977]]}},
+{"type":"Feature","properties":{"fid":269,"highway":"tertiary_link","footway":null,"surface":"asphalt","oneway":"yes","name":null,"longitud_m":10.89},"geometry":{"type":"LineString","coordinates":[[-63.1931104,-17.7794323],[-63.193123,-17.7794555],[-63.1931308,-17.7794784],[-63.1931346,-17.7795022],[-63.1931345,-17.7795263]]}},
+{"type":"Feature","properties":{"fid":270,"highway":"service","footway":null,"surface":"asphalt","oneway":null,"name":null,"longitud_m":8.67},"geometry":{"type":"LineString","coordinates":[[-63.1915245,-17.7798258],[-63.1915124,-17.7797824],[-63.1915033,-17.7797501]]}},
+{"type":"Feature","properties":{"fid":271,"highway":"tertiary_link","footway":null,"surface":"asphalt","oneway":"yes","name":null,"longitud_m":9.81},"geometry":{"type":"LineString","coordinates":[[-63.1902011,-17.779989],[-63.1902114,-17.7800029],[-63.1902183,-17.7800188],[-63.1902211,-17.7800459],[-63.1902139,-17.7800722]]}},
+{"type":"Feature","properties":{"fid":272,"highway":"service","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":17.44},"geometry":{"type":"LineString","coordinates":[[-63.2028454,-17.7737696],[-63.2026837,-17.7737987]]}},
+{"type":"Feature","properties":{"fid":273,"highway":"residential","footway":null,"surface":"concrete","oneway":"yes","name":null,"longitud_m":21.87},"geometry":{"type":"LineString","coordinates":[[-63.2010777,-17.7729807],[-63.201054,-17.7727954],[-63.2010522,-17.7727845]]}},
+{"type":"Feature","properties":{"fid":274,"highway":"residential","footway":null,"surface":"asphalt","oneway":null,"name":"Calle Reyes Cardona","longitud_m":9.02},"geometry":{"type":"LineString","coordinates":[[-63.1921667,-17.7797111],[-63.1921539,-17.7796505],[-63.1921498,-17.7796312]]}},
+{"type":"Feature","properties":{"fid":275,"highway":"secondary","footway":null,"surface":"paving_stones","oneway":"yes","name":"Avenida Busch","longitud_m":604.54},"geometry":{"type":"LineString","coordinates":[[-63.1890606,-17.7739897],[-63.188021,-17.7741183],[-63.1878617,-17.7741377],[-63.1875044,-17.7741818],[-63.1874798,-17.7741848],[-63.186996,-17.7742445],[-63.1866526,-17.774287],[-63.1864684,-17.7743076],[-63.1862902,-17.7743314],[-63.1861335,-17.7743513],[-63.1857391,-17.7743997],[-63.1847692,-17.774527],[-63.184705,-17.7745354],[-63.184589,-17.7745507],[-63.1835392,-17.7746682],[-63.183496,-17.7746786],[-63.1834067,-17.7747002]]}},
+{"type":"Feature","properties":{"fid":276,"highway":"residential","footway":null,"surface":"paving_stones","oneway":"yes","name":"Calle Nicaragua","longitud_m":73.35},"geometry":{"type":"LineString","coordinates":[[-63.1893807,-17.7739502],[-63.1893364,-17.7740349],[-63.1893251,-17.7740635],[-63.1893256,-17.7740879],[-63.1893323,-17.7741078],[-63.1896224,-17.7745142]]}},
+{"type":"Feature","properties":{"fid":277,"highway":"residential","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":192.71},"geometry":{"type":"LineString","coordinates":[[-63.2021386,-17.7728983],[-63.2021658,-17.7729333],[-63.2021836,-17.7729691],[-63.202224,-17.7732157],[-63.202223,-17.7732614],[-63.2022264,-17.773298],[-63.2022233,-17.7733606],[-63.2023143,-17.7738378],[-63.2023459,-17.7739055],[-63.2023606,-17.7739491],[-63.202373,-17.7739992],[-63.2024339,-17.7743755],[-63.2024679,-17.7745996]]}},
+{"type":"Feature","properties":{"fid":278,"highway":"secondary","footway":null,"surface":"paving_stones","oneway":"yes","name":"Calle Libertad","longitud_m":55.77},"geometry":{"type":"LineString","coordinates":[[-63.1834192,-17.7745543],[-63.1834067,-17.7747002],[-63.1833884,-17.7750575]]}},
+{"type":"Feature","properties":{"fid":279,"highway":"residential","footway":null,"surface":"paving_stones","oneway":null,"name":"Calle Venezuela","longitud_m":274.73},"geometry":{"type":"LineString","coordinates":[[-63.1900341,-17.7775805],[-63.1900253,-17.777681],[-63.1900302,-17.777764],[-63.1900398,-17.7778249],[-63.1904162,-17.7798723],[-63.1904298,-17.7799465],[-63.1904356,-17.7799835],[-63.1904418,-17.7800291]]}},
+{"type":"Feature","properties":{"fid":280,"highway":"residential","footway":null,"surface":"paving_stones","oneway":"yes","name":null,"longitud_m":13.24},"geometry":{"type":"LineString","coordinates":[[-63.1899692,-17.7774836],[-63.1899847,-17.7774969],[-63.1900036,-17.7775053],[-63.1900243,-17.7775078],[-63.1900448,-17.7775044],[-63.1900633,-17.7774953],[-63.1900781,-17.7774813]]}},
+{"type":"Feature","properties":{"fid":281,"highway":"residential","footway":null,"surface":"paving_stones","oneway":"yes","name":null,"longitud_m":9.24},"geometry":{"type":"LineString","coordinates":[[-63.1900341,-17.7775805],[-63.1900277,-17.777568],[-63.1900184,-17.7775574],[-63.1900067,-17.7775491],[-63.1899933,-17.7775437],[-63.1899789,-17.7775414],[-63.1899644,-17.7775424]]}},
+{"type":"Feature","properties":{"fid":282,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":312.52},"geometry":{"type":"LineString","coordinates":[[-63.1970078,-17.7731816],[-63.1970285,-17.7734526],[-63.1970652,-17.7739686],[-63.1971129,-17.7746399],[-63.197115,-17.7746606],[-63.1971707,-17.7752328],[-63.19715,-17.7753068],[-63.1971297,-17.775334],[-63.1970991,-17.775362],[-63.1970354,-17.7754043],[-63.1970005,-17.775424],[-63.1969407,-17.7755164],[-63.1969032,-17.7755695],[-63.1968468,-17.7756095],[-63.1967817,-17.7756394],[-63.1967005,-17.7756479],[-63.1965791,-17.7756525]]}},
+{"type":"Feature","properties":{"fid":283,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":26.4},"geometry":{"type":"LineString","coordinates":[[-63.1933181,-17.7744518],[-63.1932439,-17.7745407],[-63.1931139,-17.7745492]]}},
+{"type":"Feature","properties":{"fid":284,"highway":"secondary","footway":null,"surface":"asphalt","oneway":"yes","name":"Rotonda Cañoto y Centenario","longitud_m":96.79},"geometry":{"type":"LineString","coordinates":[[-63.1887522,-17.7806271],[-63.1887113,-17.780459],[-63.188678,-17.7802893],[-63.1886522,-17.7801185],[-63.188634,-17.7799468],[-63.1886234,-17.7797745],[-63.1886232,-17.7797627]]}},
+{"type":"Feature","properties":{"fid":285,"highway":"secondary","footway":null,"surface":"asphalt","oneway":"yes","name":"Avenida Cañoto","longitud_m":10.27},"geometry":{"type":"LineString","coordinates":[[-63.1833878,-17.7751131],[-63.183481,-17.7751385]]}},
+{"type":"Feature","properties":{"fid":286,"highway":"residential","footway":null,"surface":"paving_stones","oneway":"yes","name":"Calle Perú","longitud_m":141.96},"geometry":{"type":"LineString","coordinates":[[-63.1881011,-17.7748211],[-63.1885628,-17.7745404],[-63.1888801,-17.7743145],[-63.1889567,-17.7742459],[-63.1890089,-17.7741687],[-63.189045,-17.7740981],[-63.1890606,-17.7739897]]}},
+{"type":"Feature","properties":{"fid":287,"highway":"residential","footway":null,"surface":"paving_stones","oneway":null,"name":"Calle Venezuela","longitud_m":281.54},"geometry":{"type":"LineString","coordinates":[[-63.1885623,-17.775338],[-63.1890584,-17.7758948],[-63.1893275,-17.7763697],[-63.1899692,-17.7774836]]}},
+{"type":"Feature","properties":{"fid":288,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":70.89},"geometry":{"type":"LineString","coordinates":[[-63.1954046,-17.776569],[-63.1953571,-17.7762513],[-63.1953124,-17.7760022],[-63.1953313,-17.7759376]]}},
+{"type":"Feature","properties":{"fid":289,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":275.81},"geometry":{"type":"LineString","coordinates":[[-63.193314,-17.7760724],[-63.1932962,-17.7760344],[-63.1932912,-17.7759917],[-63.1932979,-17.775948],[-63.1933113,-17.7759107],[-63.1933251,-17.77588],[-63.1933437,-17.7758446],[-63.1933499,-17.7758137],[-63.1933594,-17.7757806],[-63.1933582,-17.7757373],[-63.1931418,-17.7750247],[-63.1931072,-17.7748969],[-63.193071,-17.774791],[-63.192984,-17.7745645],[-63.1929086,-17.7744239],[-63.1926684,-17.7739341],[-63.1926178,-17.7738433],[-63.1925585,-17.7737451]]}},
+{"type":"Feature","properties":{"fid":290,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":31.98},"geometry":{"type":"LineString","coordinates":[[-63.193314,-17.7760724],[-63.1930728,-17.776246]]}},
+{"type":"Feature","properties":{"fid":291,"highway":"steps","footway":null,"surface":"asphalt","oneway":null,"name":null,"longitud_m":13.23},"geometry":{"type":"LineString","coordinates":[[-63.1930614,-17.77635],[-63.1930976,-17.7763392],[-63.1930868,-17.7763008],[-63.1930429,-17.7763119]]}},
+{"type":"Feature","properties":{"fid":292,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":10.7},"geometry":{"type":"LineString","coordinates":[[-63.1949555,-17.7759499],[-63.1949716,-17.7760454]]}},
+{"type":"Feature","properties":{"fid":293,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":47.31},"geometry":{"type":"LineString","coordinates":[[-63.194399,-17.775988],[-63.194419,-17.776282],[-63.1945577,-17.7762757]]}},
+{"type":"Feature","properties":{"fid":294,"highway":"footway","footway":"crossing","surface":null,"oneway":null,"name":null,"longitud_m":21.17},"geometry":{"type":"LineString","coordinates":[[-63.1953313,-17.7759376],[-63.1952259,-17.7759335],[-63.1951318,-17.7759376]]}},
+{"type":"Feature","properties":{"fid":295,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":87.07},"geometry":{"type":"LineString","coordinates":[[-63.1958566,-17.7754073],[-63.195794,-17.7753552],[-63.1955919,-17.7753696],[-63.1953898,-17.775384],[-63.1953306,-17.7754531],[-63.1953032,-17.7754876],[-63.1952953,-17.7755166],[-63.1953023,-17.7756483],[-63.1953084,-17.7756722]]}},
+{"type":"Feature","properties":{"fid":296,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":69.98},"geometry":{"type":"LineString","coordinates":[[-63.1947291,-17.7772287],[-63.1949499,-17.77716],[-63.1953606,-17.7770445]]}},
+{"type":"Feature","properties":{"fid":297,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":227.69},"geometry":{"type":"LineString","coordinates":[[-63.1973464,-17.7761408],[-63.1972539,-17.7761478],[-63.1972008,-17.7761413],[-63.1971256,-17.7761222],[-63.1970861,-17.776098],[-63.1970216,-17.7760427],[-63.1969693,-17.7759916],[-63.1969361,-17.7759497],[-63.1968825,-17.775874],[-63.1968349,-17.7758435],[-63.1967758,-17.7758353],[-63.1967191,-17.7758392],[-63.1962807,-17.7758735],[-63.1962139,-17.775877],[-63.1958205,-17.7759045],[-63.1953313,-17.7759376]]}},
+{"type":"Feature","properties":{"fid":298,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":241.15},"geometry":{"type":"LineString","coordinates":[[-63.1973489,-17.7762412],[-63.1975963,-17.776227],[-63.1976332,-17.7762672],[-63.1976414,-17.7763744],[-63.1976739,-17.7767982],[-63.1976423,-17.7768421],[-63.197229,-17.7768694],[-63.1971912,-17.7768709],[-63.1971499,-17.7768486],[-63.1971328,-17.7768157],[-63.1971048,-17.7762715],[-63.1971238,-17.7762517],[-63.1973489,-17.7762412]]}},
+{"type":"Feature","properties":{"fid":299,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":22.88},"geometry":{"type":"LineString","coordinates":[[-63.1978659,-17.7759556],[-63.1976502,-17.7759477]]}},
+{"type":"Feature","properties":{"fid":300,"highway":"footway","footway":null,"surface":"paved","oneway":null,"name":"Puente Nuevo UAGRM","longitud_m":49.73},"geometry":{"type":"LineString","coordinates":[[-63.1935309,-17.77797],[-63.1930785,-17.7780892]]}},
+{"type":"Feature","properties":{"fid":301,"highway":"secondary","footway":null,"surface":"asphalt","oneway":"yes","name":"Avenida Busch","longitud_m":461.15},"geometry":{"type":"LineString","coordinates":[[-63.2024182,-17.7723461],[-63.2022801,-17.7723345],[-63.2021922,-17.7723323],[-63.2021014,-17.7723414],[-63.2019547,-17.7723605],[-63.2013388,-17.7724424],[-63.2011823,-17.7724653],[-63.2009481,-17.7724925],[-63.1998695,-17.7726348],[-63.1990256,-17.7727426],[-63.1983983,-17.7728243],[-63.1982848,-17.7728391],[-63.1981057,-17.772863]]}},
+{"type":"Feature","properties":{"fid":302,"highway":"residential","footway":null,"surface":"paving_stones","oneway":"yes","name":"Calle Colombia","longitud_m":144.68},"geometry":{"type":"LineString","coordinates":[[-63.1896224,-17.7745142],[-63.1885623,-17.775338]]}},
+{"type":"Feature","properties":{"fid":303,"highway":"residential","footway":null,"surface":"paving_stones","oneway":null,"name":"Calle Venezuela","longitud_m":75.23},"geometry":{"type":"LineString","coordinates":[[-63.1881011,-17.7748211],[-63.1885623,-17.775338]]}},
+{"type":"Feature","properties":{"fid":304,"highway":"steps","footway":null,"surface":"asphalt","oneway":null,"name":null,"longitud_m":4.2},"geometry":{"type":"LineString","coordinates":[[-63.1930785,-17.7780892],[-63.1930756,-17.7780812],[-63.1930706,-17.7780824],[-63.193073,-17.7780892],[-63.1930769,-17.7780882],[-63.1930748,-17.7780824],[-63.1930722,-17.7780832],[-63.1930735,-17.7780878]]}},
+{"type":"Feature","properties":{"fid":305,"highway":"steps","footway":null,"surface":"asphalt","oneway":null,"name":null,"longitud_m":20.71},"geometry":{"type":"LineString","coordinates":[[-63.1935309,-17.77797],[-63.193541,-17.777998],[-63.1935593,-17.7779932],[-63.1935497,-17.7779657],[-63.1935343,-17.7779701],[-63.1935424,-17.7779953],[-63.1935545,-17.7779916],[-63.1935472,-17.7779703],[-63.1935383,-17.7779731],[-63.1935441,-17.7779914],[-63.1935501,-17.7779898]]}},
+{"type":"Feature","properties":{"fid":306,"highway":"steps","footway":null,"surface":"asphalt","oneway":null,"name":null,"longitud_m":2.79},"geometry":{"type":"LineString","coordinates":[[-63.1926255,-17.7764608],[-63.1926241,-17.7764524],[-63.1926073,-17.776457]]}},
+{"type":"Feature","properties":{"fid":307,"highway":"footway","footway":null,"surface":"paving_stones","oneway":null,"name":null,"longitud_m":37.83},"geometry":{"type":"LineString","coordinates":[[-63.1930738,-17.7780971],[-63.1930266,-17.7781129],[-63.192987,-17.7781361],[-63.1929402,-17.7781661],[-63.1928772,-17.7782125],[-63.1928396,-17.7782464],[-63.1927835,-17.7782913]]}},
+{"type":"Feature","properties":{"fid":308,"highway":"primary","footway":null,"surface":"asphalt","oneway":"yes","name":"Avenida 26 de Febrero","longitud_m":22.45},"geometry":{"type":"LineString","coordinates":[[-63.1915869,-17.7738592],[-63.1915668,-17.7738385],[-63.1914271,-17.7737263]]}},
+{"type":"Feature","properties":{"fid":309,"highway":"secondary","footway":null,"surface":"asphalt","oneway":"yes","name":"Avenida Busch","longitud_m":15.68},"geometry":{"type":"LineString","coordinates":[[-63.1911621,-17.7737364],[-63.1910143,-17.7737416]]}},
+{"type":"Feature","properties":{"fid":310,"highway":"secondary","footway":null,"surface":"asphalt","oneway":"yes","name":"Avenida Busch","longitud_m":28.79},"geometry":{"type":"LineString","coordinates":[[-63.1916978,-17.7737049],[-63.1914271,-17.7737263]]}},
+{"type":"Feature","properties":{"fid":311,"highway":"primary","footway":null,"surface":"asphalt","oneway":"yes","name":"Avenida 26 de Febrero","longitud_m":43.54},"geometry":{"type":"LineString","coordinates":[[-63.1916978,-17.7737049],[-63.191736,-17.7737785],[-63.1919054,-17.7740442]]}},
+{"type":"Feature","properties":{"fid":312,"highway":"secondary","footway":null,"surface":"asphalt","oneway":"yes","name":"Avenida Busch","longitud_m":14.0},"geometry":{"type":"LineString","coordinates":[[-63.1918243,-17.7736685],[-63.1916978,-17.7737049]]}},
+{"type":"Feature","properties":{"fid":313,"highway":"primary","footway":null,"surface":"asphalt","oneway":"yes","name":"Avenida 26 de Febrero","longitud_m":12.01},"geometry":{"type":"LineString","coordinates":[[-63.1918243,-17.7736685],[-63.1918958,-17.7737527]]}},
+{"type":"Feature","properties":{"fid":314,"highway":"primary","footway":null,"surface":"asphalt","oneway":"yes","name":"Avenida 26 de Febrero","longitud_m":619.23},"geometry":{"type":"LineString","coordinates":[[-63.1919921,-17.7738788],[-63.1921426,-17.774093],[-63.1923212,-17.7744068],[-63.192515,-17.7748031],[-63.192684,-17.7752581],[-63.1933921,-17.7776645],[-63.1934048,-17.7777096],[-63.1934799,-17.777973],[-63.1937738,-17.7790038],[-63.1938095,-17.7791727]]}},
+{"type":"Feature","properties":{"fid":315,"highway":"primary","footway":null,"surface":"asphalt","oneway":"yes","name":"Avenida 26 de Febrero","longitud_m":20.69},"geometry":{"type":"LineString","coordinates":[[-63.1917138,-17.7740012],[-63.1916338,-17.7739081],[-63.1915869,-17.7738592]]}},
+{"type":"Feature","properties":{"fid":316,"highway":"secondary","footway":null,"surface":"asphalt","oneway":"yes","name":"Avenida Busch","longitud_m":28.11},"geometry":{"type":"LineString","coordinates":[[-63.1914271,-17.7737263],[-63.1912575,-17.7737325],[-63.1911621,-17.7737364]]}},
+{"type":"Feature","properties":{"fid":317,"highway":"footway","footway":"crossing","surface":null,"oneway":null,"name":null,"longitud_m":6.8},"geometry":{"type":"LineString","coordinates":[[-63.1920115,-17.7737673],[-63.1920681,-17.7737963]]}},
+{"type":"Feature","properties":{"fid":318,"highway":"primary","footway":null,"surface":"asphalt","oneway":"yes","name":"Rotonda 26 de Febrero y Centerario","longitud_m":8.7},"geometry":{"type":"LineString","coordinates":[[-63.193575,-17.779219],[-63.193654,-17.7791977]]}},
+{"type":"Feature","properties":{"fid":319,"highway":"primary","footway":null,"surface":"asphalt","oneway":"yes","name":"Rotonda 26 de Febrero y Centerario","longitud_m":25.12},"geometry":{"type":"LineString","coordinates":[[-63.1938279,-17.7791862],[-63.1938591,-17.7792315],[-63.1938774,-17.7792829],[-63.1938816,-17.779337],[-63.1938713,-17.7793903],[-63.1938679,-17.7793998]]}},
+{"type":"Feature","properties":{"fid":320,"highway":"primary","footway":null,"surface":"asphalt","oneway":"yes","name":"Avenida 26 de Febrero","longitud_m":614.27},"geometry":{"type":"LineString","coordinates":[[-63.193575,-17.779219],[-63.193528,-17.7790718],[-63.1927408,-17.776319],[-63.1923683,-17.7751509],[-63.192273,-17.7748843],[-63.1920179,-17.7743796],[-63.1919286,-17.774244],[-63.1918278,-17.7741062],[-63.1917138,-17.7740012]]}},
+{"type":"Feature","properties":{"fid":321,"highway":"primary","footway":null,"surface":"asphalt","oneway":"yes","name":"Rotonda 26 de Febrero y Centerario","longitud_m":10.57},"geometry":{"type":"LineString","coordinates":[[-63.1934799,-17.7792479],[-63.193575,-17.779219]]}},
+{"type":"Feature","properties":{"fid":322,"highway":"primary","footway":null,"surface":"asphalt","oneway":"yes","name":"Rotonda 26 de Febrero y Centerario","longitud_m":3.74},"geometry":{"type":"LineString","coordinates":[[-63.1934593,-17.7792754],[-63.1934799,-17.7792479]]}},
+{"type":"Feature","properties":{"fid":323,"highway":"primary","footway":null,"surface":"asphalt","oneway":"yes","name":"Rotonda 26 de Febrero y Centerario","longitud_m":21.91},"geometry":{"type":"LineString","coordinates":[[-63.1934878,-17.779464],[-63.1934623,-17.7794208],[-63.1934487,-17.7793731],[-63.1934476,-17.7793236],[-63.1934593,-17.7792754]]}},
+{"type":"Feature","properties":{"fid":324,"highway":"primary","footway":null,"surface":"asphalt","oneway":"yes","name":"Rotonda 26 de Febrero y Centerario","longitud_m":4.4},"geometry":{"type":"LineString","coordinates":[[-63.1935258,-17.7794801],[-63.1934878,-17.779464]]}},
+{"type":"Feature","properties":{"fid":325,"highway":"primary","footway":null,"surface":"asphalt","oneway":"yes","name":"Rotonda 26 de Febrero y Centerario","longitud_m":15.96},"geometry":{"type":"LineString","coordinates":[[-63.1938679,-17.7793998],[-63.1938309,-17.7794115],[-63.1937237,-17.7794413]]}},
+{"type":"Feature","properties":{"fid":326,"highway":"primary","footway":null,"surface":"asphalt","oneway":"yes","name":"Rotonda 26 de Febrero y Centerario","longitud_m":13.65},"geometry":{"type":"LineString","coordinates":[[-63.1936526,-17.7794583],[-63.1935258,-17.7794801]]}},
+{"type":"Feature","properties":{"fid":327,"highway":"primary","footway":null,"surface":"asphalt","oneway":"yes","name":"Avenida 26 de Febrero","longitud_m":27.72},"geometry":{"type":"LineString","coordinates":[[-63.1936526,-17.7794583],[-63.193575,-17.779219]]}},
+{"type":"Feature","properties":{"fid":328,"highway":"primary","footway":null,"surface":"asphalt","oneway":"yes","name":"Avenida 26 de Febrero","longitud_m":27.94},"geometry":{"type":"LineString","coordinates":[[-63.193654,-17.7791977],[-63.1937237,-17.7794413]]}},
+{"type":"Feature","properties":{"fid":329,"highway":"primary","footway":null,"surface":"asphalt","oneway":"yes","name":"Rotonda 26 de Febrero y Centerario","longitud_m":16.76},"geometry":{"type":"LineString","coordinates":[[-63.193654,-17.7791977],[-63.1937511,-17.7791763],[-63.1938095,-17.7791727]]}},
+{"type":"Feature","properties":{"fid":330,"highway":"footway","footway":"crossing","surface":"asphalt","oneway":null,"name":null,"longitud_m":42.09},"geometry":{"type":"LineString","coordinates":[[-63.1937738,-17.7790038],[-63.1936056,-17.7790511],[-63.193528,-17.7790718],[-63.1934529,-17.7790963],[-63.1933936,-17.7791132]]}},
+{"type":"Feature","properties":{"fid":331,"highway":"footway","footway":"crossing","surface":null,"oneway":null,"name":null,"longitud_m":85.65},"geometry":{"type":"LineString","coordinates":[[-63.193341,-17.7793005],[-63.1933541,-17.7793693],[-63.1933634,-17.7794069],[-63.1933825,-17.7794743],[-63.1933879,-17.7795165],[-63.193451,-17.7795343],[-63.1934953,-17.7795543],[-63.1935327,-17.7795966],[-63.1935467,-17.7796232],[-63.1936027,-17.7796107],[-63.1936918,-17.7795896],[-63.193758,-17.7795731],[-63.1939093,-17.7795365]]}},
+{"type":"Feature","properties":{"fid":332,"highway":"footway","footway":"crossing","surface":null,"oneway":null,"name":null,"longitud_m":66.49},"geometry":{"type":"LineString","coordinates":[[-63.1937738,-17.7790038],[-63.1938222,-17.779034],[-63.1938479,-17.7790963],[-63.1938822,-17.7791918],[-63.1939187,-17.779379],[-63.1939226,-17.7793965],[-63.1939133,-17.7794209],[-63.193925,-17.7794609],[-63.1939343,-17.779501],[-63.1939437,-17.7795254],[-63.1939093,-17.7795365]]}},
+{"type":"Feature","properties":{"fid":333,"highway":"footway","footway":null,"surface":"bricks","oneway":"no","name":"Ciclovía Centenario","longitud_m":10.0},"geometry":{"type":"LineString","coordinates":[[-63.1888116,-17.7802913],[-63.1889039,-17.7802728]]}},
+{"type":"Feature","properties":{"fid":334,"highway":"secondary","footway":null,"surface":"asphalt","oneway":"yes","name":"Avenida Cañoto","longitud_m":157.75},"geometry":{"type":"LineString","coordinates":[[-63.1884721,-17.7783867],[-63.1885916,-17.7786823],[-63.1886948,-17.7789834],[-63.1887814,-17.7792893],[-63.1888512,-17.779599],[-63.18888,-17.7797547]]}},
+{"type":"Feature","properties":{"fid":335,"highway":"secondary","footway":null,"surface":"asphalt","oneway":"yes","name":"Avenida Cañoto","longitud_m":240.72},"geometry":{"type":"LineString","coordinates":[[-63.1871372,-17.7766513],[-63.1872054,-17.7767071],[-63.1873836,-17.7768635],[-63.1875531,-17.7770283],[-63.1875723,-17.777048],[-63.1878112,-17.7773151],[-63.1880277,-17.7775988],[-63.1882208,-17.7778975],[-63.1882879,-17.778015],[-63.1883515,-17.7781343],[-63.1884311,-17.7782976],[-63.1884721,-17.7783867]]}},
+{"type":"Feature","properties":{"fid":336,"highway":"residential","footway":null,"surface":"paving_stones","oneway":"yes","name":"Calle Nicaragua","longitud_m":127.59},"geometry":{"type":"LineString","coordinates":[[-63.1896224,-17.7745142],[-63.1899236,-17.7748889],[-63.1903321,-17.7754454]]}},
+{"type":"Feature","properties":{"fid":337,"highway":"secondary","footway":null,"surface":"paving_stones","oneway":"yes","name":"Avenida Busch","longitud_m":34.21},"geometry":{"type":"LineString","coordinates":[[-63.1893807,-17.7739502],[-63.1893123,-17.7739586],[-63.1890606,-17.7739897]]}},
+{"type":"Feature","properties":{"fid":338,"highway":"tertiary","footway":null,"surface":"asphalt","oneway":"yes","name":"Avenida Hernando Sanabria","longitud_m":225.18},"geometry":{"type":"LineString","coordinates":[[-63.1889407,-17.7800588],[-63.1889653,-17.7800989],[-63.1889888,-17.7801256],[-63.189031,-17.7801531],[-63.1890737,-17.7801722],[-63.1891272,-17.7801814],[-63.1892049,-17.7801781],[-63.1897885,-17.7800696],[-63.1902011,-17.779989],[-63.1904298,-17.7799465],[-63.1904655,-17.7799403],[-63.1906247,-17.7799124],[-63.1909806,-17.7798463]]}},
+{"type":"Feature","properties":{"fid":339,"highway":"secondary","footway":null,"surface":"asphalt","oneway":"yes","name":"Rotonda Cañoto y Centenario","longitud_m":17.47},"geometry":{"type":"LineString","coordinates":[[-63.1889832,-17.7804224],[-63.188999,-17.7805796]]}},
+{"type":"Feature","properties":{"fid":340,"highway":"tertiary","footway":null,"surface":"asphalt","oneway":"yes","name":"Avenida Hernando Sanabria","longitud_m":317.69},"geometry":{"type":"LineString","coordinates":[[-63.1933825,-17.7794743],[-63.1931345,-17.7795263],[-63.1921667,-17.7797111],[-63.1915245,-17.7798258],[-63.1909872,-17.779927],[-63.1906389,-17.7799907],[-63.1904418,-17.7800291]]}},
+{"type":"Feature","properties":{"fid":341,"highway":"secondary","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":16.17},"geometry":{"type":"LineString","coordinates":[[-63.2032892,-17.7775683],[-63.2033072,-17.7774974],[-63.2033446,-17.7774336]]}},
+{"type":"Feature","properties":{"fid":342,"highway":"residential","footway":null,"surface":"concrete","oneway":null,"name":"Calle 1","longitud_m":47.47},"geometry":{"type":"LineString","coordinates":[[-63.2017323,-17.7762372],[-63.20137,-17.775985]]}},
+{"type":"Feature","properties":{"fid":343,"highway":"residential","footway":null,"surface":"concrete","oneway":null,"name":"Calle 4","longitud_m":87.71},"geometry":{"type":"LineString","coordinates":[[-63.2012295,-17.7768669],[-63.2017323,-17.7762372]]}},
+{"type":"Feature","properties":{"fid":344,"highway":"residential","footway":null,"surface":"concrete","oneway":null,"name":"Calle 18 de Noviembre","longitud_m":16.99},"geometry":{"type":"LineString","coordinates":[[-63.2030179,-17.7747125],[-63.2028612,-17.774745]]}},
+{"type":"Feature","properties":{"fid":345,"highway":"secondary","footway":null,"surface":"concrete","oneway":"yes","name":"Avenida Noel Kempff","longitud_m":297.38},"geometry":{"type":"LineString","coordinates":[[-63.2034193,-17.7773677],[-63.2034352,-17.7772365],[-63.2034236,-17.7771039],[-63.2033598,-17.7767422],[-63.2032642,-17.7761405],[-63.2031914,-17.7757169],[-63.2030179,-17.7747125]]}},
+{"type":"Feature","properties":{"fid":346,"highway":"secondary","footway":null,"surface":"concrete","oneway":"yes","name":"Rotonda Tercer Anillo Interno","longitud_m":8.29},"geometry":{"type":"LineString","coordinates":[[-63.2024686,-17.772403],[-63.2024501,-17.7723869],[-63.2024182,-17.7723461]]}},
+{"type":"Feature","properties":{"fid":347,"highway":"residential","footway":null,"surface":null,"oneway":"yes","name":null,"longitud_m":88.7},"geometry":{"type":"LineString","coordinates":[[-63.1883468,-17.7763166],[-63.1890584,-17.7758948]]}},
+{"type":"Feature","properties":{"fid":348,"highway":"secondary","footway":null,"surface":"concrete:plates","oneway":"yes","name":"Calle 21 de Mayo","longitud_m":24.13},"geometry":{"type":"LineString","coordinates":[[-63.184563,-17.7757114],[-63.1845687,-17.7756615],[-63.184579,-17.7755704],[-63.1845827,-17.7755405],[-63.184588,-17.7754946]]}},
+{"type":"Feature","properties":{"fid":349,"highway":"secondary","footway":null,"surface":"paving_stones","oneway":"yes","name":"Calle Libertad","longitud_m":25.19},"geometry":{"type":"LineString","coordinates":[[-63.1833878,-17.7751131],[-63.1833834,-17.7751689],[-63.1833801,-17.775225],[-63.1833745,-17.775281],[-63.1833698,-17.7753401]]}},
+{"type":"Feature","properties":{"fid":350,"highway":"residential","footway":null,"surface":"paving_stones","oneway":"yes","name":"Calle Perú","longitud_m":30.71},"geometry":{"type":"LineString","coordinates":[[-63.1859406,-17.7759315],[-63.186003,-17.7759356],[-63.1860637,-17.775924],[-63.1862119,-17.7758538]]}},
+{"type":"Feature","properties":{"fid":351,"highway":"cycleway","footway":null,"surface":"concrete","oneway":"no","name":"Ciclovía Primer Anillo","longitud_m":14.03},"geometry":{"type":"LineString","coordinates":[[-63.1888557,-17.7807336],[-63.1888411,-17.7806809],[-63.1888384,-17.7806722],[-63.1888205,-17.7806114]]}},
+{"type":"Feature","properties":{"fid":352,"highway":"cycleway","footway":null,"surface":"concrete","oneway":"no","name":"Ciclovía Primer Anillo","longitud_m":156.76},"geometry":{"type":"LineString","coordinates":[[-63.1887649,-17.7796274],[-63.1887572,-17.7796058],[-63.1887205,-17.7795752],[-63.1886941,-17.7795239],[-63.1886882,-17.7794273],[-63.1886168,-17.7792205],[-63.1885886,-17.7790455],[-63.1885255,-17.7788711],[-63.1884919,-17.7786475],[-63.1884175,-17.7784586],[-63.1883627,-17.7783311],[-63.1883427,-17.7782867]]}},
+{"type":"Feature","properties":{"fid":353,"highway":"cycleway","footway":null,"surface":"concrete","oneway":"no","name":"Ciclovía Primer Anillo","longitud_m":194.56},"geometry":{"type":"LineString","coordinates":[[-63.1883183,-17.77825],[-63.1883105,-17.7782391],[-63.1882946,-17.7782269],[-63.188275,-17.7782205],[-63.1882465,-17.7782041],[-63.1882282,-17.7781873],[-63.1881927,-17.7781264],[-63.1881468,-17.7780391],[-63.1880916,-17.7778983],[-63.187946,-17.7776731],[-63.1878863,-17.7776091],[-63.1878195,-17.7775076],[-63.1876777,-17.7773639],[-63.1875621,-17.7772105],[-63.1874611,-17.77711],[-63.1873073,-17.7769548],[-63.1872105,-17.7768775]]}},
+{"type":"Feature","properties":{"fid":354,"highway":"cycleway","footway":null,"surface":"concrete","oneway":"no","name":"Ciclovía Primer Anillo","longitud_m":305.16},"geometry":{"type":"LineString","coordinates":[[-63.1871745,-17.7768495],[-63.1871296,-17.7768097],[-63.1870921,-17.7767765],[-63.1869194,-17.7766246],[-63.1868659,-17.776561],[-63.186813,-17.7765164],[-63.1867694,-17.7764873],[-63.1867125,-17.7764567],[-63.1865038,-17.77636],[-63.1863747,-17.7762917],[-63.1862553,-17.7762172],[-63.1861624,-17.7761426],[-63.1861131,-17.7761136],[-63.185787,-17.7759875],[-63.1856624,-17.7759423],[-63.1853918,-17.7758552],[-63.1852842,-17.7757888],[-63.1851469,-17.775731],[-63.1849167,-17.7756593],[-63.1846593,-17.7755914]]}},
+{"type":"Feature","properties":{"fid":355,"highway":"secondary_link","footway":null,"surface":"concrete:plates","oneway":"yes","name":null,"longitud_m":29.9},"geometry":{"type":"LineString","coordinates":[[-63.1872054,-17.7767071],[-63.187228,-17.7767772],[-63.1872208,-17.7768168],[-63.187209,-17.7768442],[-63.1871919,-17.776863],[-63.1871539,-17.7769047],[-63.1871184,-17.7769368]]}},
+{"type":"Feature","properties":{"fid":356,"highway":"secondary","footway":null,"surface":"asphalt","oneway":"yes","name":"Avenida Cañoto","longitud_m":472.21},"geometry":{"type":"LineString","coordinates":[[-63.1882117,-17.778405],[-63.1881662,-17.7783165],[-63.1880423,-17.7780758],[-63.1878977,-17.7778392],[-63.187839,-17.7777554],[-63.1877382,-17.7776115],[-63.1875644,-17.7773934],[-63.187377,-17.7771859],[-63.1872502,-17.7770589],[-63.1871184,-17.7769368],[-63.1870886,-17.7769105],[-63.1868484,-17.7767141],[-63.1865949,-17.7765335],[-63.1863292,-17.7763695],[-63.1860526,-17.7762229],[-63.1860036,-17.7761993],[-63.1858643,-17.7761359],[-63.185723,-17.7760768],[-63.1855796,-17.7760222],[-63.1848765,-17.7758073]]}},
+{"type":"Feature","properties":{"fid":357,"highway":"secondary","footway":null,"surface":"asphalt","oneway":"yes","name":"Rotonda Cañoto y Centenario","longitud_m":34.26},"geometry":{"type":"LineString","coordinates":[[-63.18888,-17.7797547],[-63.1889129,-17.7799065],[-63.1889407,-17.7800588]]}},
+{"type":"Feature","properties":{"fid":358,"highway":"secondary","footway":null,"surface":"asphalt","oneway":"yes","name":"Avenida Cañoto","longitud_m":157.18},"geometry":{"type":"LineString","coordinates":[[-63.1886232,-17.7797627],[-63.1886019,-17.7796184],[-63.1885889,-17.7795446],[-63.1885651,-17.779409],[-63.1885169,-17.7792016],[-63.1884573,-17.778997],[-63.1883867,-17.7787955],[-63.188337,-17.7786752],[-63.1883051,-17.7785979],[-63.1882543,-17.7784929],[-63.1882117,-17.778405]]}},
+{"type":"Feature","properties":{"fid":359,"highway":"footway","footway":null,"surface":"bricks","oneway":"no","name":"Ciclovía Centenario","longitud_m":475.29},"geometry":{"type":"LineString","coordinates":[[-63.1889674,-17.780252],[-63.1890268,-17.7802383],[-63.1892085,-17.7802036],[-63.1902183,-17.7800188],[-63.1904356,-17.7799835],[-63.1906209,-17.7799524],[-63.1909845,-17.7798916],[-63.1915124,-17.7797824],[-63.1921539,-17.7796505],[-63.193123,-17.7794555],[-63.1933634,-17.7794069]]}},
+{"type":"Feature","properties":{"fid":360,"highway":"footway","footway":"crossing","surface":null,"oneway":null,"name":"Ciclovía Centenario","longitud_m":7.11},"geometry":{"type":"LineString","coordinates":[[-63.1889039,-17.7802728],[-63.1889674,-17.780252]]}},
+{"type":"Feature","properties":{"fid":361,"highway":"residential","footway":null,"surface":"concrete","oneway":"yes","name":null,"longitud_m":35.77},"geometry":{"type":"LineString","coordinates":[[-63.2010522,-17.7727845],[-63.2010367,-17.7726608],[-63.2010266,-17.7725817],[-63.2009992,-17.7725322],[-63.2009481,-17.7724925]]}},
+{"type":"Feature","properties":{"fid":362,"highway":"residential","footway":null,"surface":"concrete","oneway":"yes","name":null,"longitud_m":33.95},"geometry":{"type":"LineString","coordinates":[[-63.2011823,-17.7724653],[-63.2011698,-17.7725145],[-63.2011689,-17.7725724],[-63.2011781,-17.7726442],[-63.2011947,-17.7727692]]}},
+{"type":"Feature","properties":{"fid":363,"highway":"service","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":19.14},"geometry":{"type":"LineString","coordinates":[[-63.202707,-17.7728801],[-63.202532,-17.7729226]]}},
+{"type":"Feature","properties":{"fid":364,"highway":"service","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":507.17},"geometry":{"type":"LineString","coordinates":[[-63.2028612,-17.774745],[-63.2026837,-17.7737987],[-63.202532,-17.7729226],[-63.2025125,-17.7728098],[-63.2024239,-17.7726714],[-63.2022943,-17.7725824],[-63.2021496,-17.7725301],[-63.2019815,-17.7725291],[-63.2011781,-17.7726442],[-63.2010367,-17.7726608],[-63.1999166,-17.7727924]]}},
+{"type":"Feature","properties":{"fid":365,"highway":"service","footway":null,"surface":"asphalt","oneway":null,"name":null,"longitud_m":3.0},"geometry":{"type":"LineString","coordinates":[[-63.1971286,-17.7786998],[-63.1971313,-17.7787155],[-63.1971327,-17.7787266]]}},
+{"type":"Feature","properties":{"fid":366,"highway":"path","footway":null,"surface":"earth","oneway":null,"name":null,"longitud_m":94.26},"geometry":{"type":"LineString","coordinates":[[-63.197229,-17.7768694],[-63.1972552,-17.7772806],[-63.1972202,-17.7773589],[-63.1971245,-17.7775199],[-63.197034,-17.7776656]]}},
+{"type":"Feature","properties":{"fid":367,"highway":"footway","footway":"traffic_island","surface":"paving_stones","oneway":null,"name":null,"longitud_m":10.09},"geometry":{"type":"LineString","coordinates":[[-63.1860862,-17.7761605],[-63.1861131,-17.7761136],[-63.1861316,-17.7760803]]}},
+{"type":"Feature","properties":{"fid":368,"highway":"footway","footway":"crossing","surface":"asphalt","oneway":null,"name":null,"longitud_m":7.77},"geometry":{"type":"LineString","coordinates":[[-63.1860526,-17.7762229],[-63.1860706,-17.7761905],[-63.1860862,-17.7761605]]}},
+{"type":"Feature","properties":{"fid":369,"highway":"footway","footway":"crossing","surface":"asphalt","oneway":null,"name":null,"longitud_m":6.45},"geometry":{"type":"LineString","coordinates":[[-63.1861316,-17.7760803],[-63.1861444,-17.7760545],[-63.1861601,-17.7760289]]}},
+{"type":"Feature","properties":{"fid":370,"highway":"cycleway","footway":null,"surface":"concrete","oneway":"no","name":"Ciclovía Primer Anillo","longitud_m":116.77},"geometry":{"type":"LineString","coordinates":[[-63.1845149,-17.7755582],[-63.1844949,-17.7755695],[-63.1844648,-17.7755758],[-63.1844472,-17.7755767],[-63.1844317,-17.775575],[-63.1842418,-17.7755157],[-63.1834744,-17.7752537]]}},
+{"type":"Feature","properties":{"fid":371,"highway":"cycleway","footway":null,"surface":"concrete","oneway":"no","name":"Ciclovía Primer Anillo","longitud_m":15.79},"geometry":{"type":"LineString","coordinates":[[-63.1846593,-17.7755914],[-63.1846231,-17.7755808],[-63.184579,-17.7755704],[-63.1845285,-17.7755581],[-63.1845149,-17.7755582]]}},
+{"type":"Feature","properties":{"fid":372,"highway":"footway","footway":"traffic_island","surface":"paving_stones","oneway":null,"name":null,"longitud_m":9.41},"geometry":{"type":"LineString","coordinates":[[-63.1846624,-17.7755653],[-63.1846593,-17.7755914],[-63.1846546,-17.77565]]}},
+{"type":"Feature","properties":{"fid":373,"highway":"footway","footway":"traffic_island","surface":"paving_stones","oneway":null,"name":null,"longitud_m":8.3},"geometry":{"type":"LineString","coordinates":[[-63.1845189,-17.7755341],[-63.1845149,-17.7755582],[-63.1845064,-17.7756082]]}},
+{"type":"Feature","properties":{"fid":374,"highway":"footway","footway":"crossing","surface":"asphalt","oneway":null,"name":null,"longitud_m":24.91},"geometry":{"type":"LineString","coordinates":[[-63.183481,-17.7751385],[-63.1834744,-17.7752537],[-63.1834664,-17.7753632]]}},
+{"type":"Feature","properties":{"fid":375,"highway":"footway","footway":"crossing","surface":"asphalt","oneway":null,"name":null,"longitud_m":25.3},"geometry":{"type":"LineString","coordinates":[[-63.1832919,-17.7750841],[-63.1832886,-17.7751976],[-63.1832888,-17.7753127]]}},
+{"type":"Feature","properties":{"fid":376,"highway":"footway","footway":"crossing","surface":"asphalt","oneway":null,"name":null,"longitud_m":9.65},"geometry":{"type":"LineString","coordinates":[[-63.1846546,-17.77565],[-63.1846511,-17.775686],[-63.1846459,-17.7757368]]}},
+{"type":"Feature","properties":{"fid":377,"highway":"footway","footway":"crossing","surface":"asphalt","oneway":null,"name":null,"longitud_m":4.99},"geometry":{"type":"LineString","coordinates":[[-63.1846679,-17.7755205],[-63.1846646,-17.7755532],[-63.1846624,-17.7755653]]}},
+{"type":"Feature","properties":{"fid":378,"highway":"footway","footway":"crossing","surface":"asphalt","oneway":null,"name":null,"longitud_m":9.16},"geometry":{"type":"LineString","coordinates":[[-63.1845064,-17.7756082],[-63.1845008,-17.7756404],[-63.1844925,-17.7756899]]}},
+{"type":"Feature","properties":{"fid":379,"highway":"footway","footway":"crossing","surface":"asphalt","oneway":null,"name":null,"longitud_m":6.58},"geometry":{"type":"LineString","coordinates":[[-63.1845284,-17.7754753],[-63.1845206,-17.7755222],[-63.1845189,-17.7755341]]}},
+{"type":"Feature","properties":{"fid":380,"highway":"secondary","footway":null,"surface":"asphalt","oneway":"yes","name":"Avenida Cañoto","longitud_m":156.29},"geometry":{"type":"LineString","coordinates":[[-63.1858894,-17.7759106],[-63.1859406,-17.7759315],[-63.1861601,-17.7760289],[-63.1863686,-17.7761338],[-63.1865716,-17.7762482],[-63.1867684,-17.7763719],[-63.1869587,-17.7765046],[-63.1871372,-17.7766513]]}},
+{"type":"Feature","properties":{"fid":381,"highway":"cycleway","footway":null,"surface":"concrete","oneway":"no","name":"Ciclovía Primer Anillo","longitud_m":4.91},"geometry":{"type":"LineString","coordinates":[[-63.1872105,-17.7768775],[-63.1871919,-17.776863],[-63.1871745,-17.7768495]]}},
+{"type":"Feature","properties":{"fid":382,"highway":"secondary_link","footway":null,"surface":"concrete:plates","oneway":"yes","name":null,"longitud_m":34.2},"geometry":{"type":"LineString","coordinates":[[-63.1883515,-17.7781343],[-63.1883459,-17.7781817],[-63.1883335,-17.7782473],[-63.188327,-17.7782636],[-63.1882977,-17.778298],[-63.1882515,-17.7783215],[-63.1882239,-17.7783257],[-63.1881662,-17.7783165]]}},
+{"type":"Feature","properties":{"fid":383,"highway":"cycleway","footway":null,"surface":"concrete","oneway":"no","name":"Ciclovía Primer Anillo","longitud_m":4.81},"geometry":{"type":"LineString","coordinates":[[-63.1883427,-17.7782867],[-63.188327,-17.7782636],[-63.1883183,-17.77825]]}},
+{"type":"Feature","properties":{"fid":384,"highway":"footway","footway":"traffic_island","surface":"paving_stones","oneway":null,"name":null,"longitud_m":12.2},"geometry":{"type":"LineString","coordinates":[[-63.1883715,-17.7783268],[-63.1883627,-17.7783311],[-63.188269,-17.778377]]}},
+{"type":"Feature","properties":{"fid":385,"highway":"footway","footway":"crossing","surface":"asphalt","oneway":null,"name":null,"longitud_m":7.1},"geometry":{"type":"LineString","coordinates":[[-63.1884311,-17.7782976],[-63.1883715,-17.7783268]]}},
+{"type":"Feature","properties":{"fid":386,"highway":"footway","footway":"crossing","surface":"asphalt","oneway":null,"name":null,"longitud_m":6.82},"geometry":{"type":"LineString","coordinates":[[-63.188269,-17.778377],[-63.1882552,-17.7783838],[-63.1882117,-17.778405]]}},
+{"type":"Feature","properties":{"fid":387,"highway":"secondary","footway":null,"surface":"asphalt","oneway":"yes","name":"Avenida Cañoto","longitud_m":19.66},"geometry":{"type":"LineString","coordinates":[[-63.1834664,-17.7753632],[-63.1833698,-17.7753401],[-63.1832888,-17.7753127]]}},
+{"type":"Feature","properties":{"fid":388,"highway":"secondary","footway":null,"surface":"concrete:plates","oneway":"yes","name":"Avenida Cañoto","longitud_m":34.88},"geometry":{"type":"LineString","coordinates":[[-63.1848765,-17.7758073],[-63.1846459,-17.7757368],[-63.184563,-17.7757114]]}},
+{"type":"Feature","properties":{"fid":389,"highway":"secondary","footway":null,"surface":"asphalt","oneway":"yes","name":"Avenida Cañoto","longitud_m":121.88},"geometry":{"type":"LineString","coordinates":[[-63.1847985,-17.7755627],[-63.1855915,-17.775809],[-63.1858894,-17.7759106]]}},
+{"type":"Feature","properties":{"fid":390,"highway":"secondary","footway":null,"surface":"concrete:plates","oneway":"yes","name":"Avenida Cañoto","longitud_m":61.35},"geometry":{"type":"LineString","coordinates":[[-63.1842502,-17.7753852],[-63.1845284,-17.7754753],[-63.184588,-17.7754946],[-63.1846679,-17.7755205],[-63.1847985,-17.7755627]]}},
+{"type":"Feature","properties":{"fid":391,"highway":"footway","footway":"traffic_island","surface":"paving_stones","oneway":null,"name":null,"longitud_m":12.43},"geometry":{"type":"LineString","coordinates":[[-63.1887924,-17.7796031],[-63.1887572,-17.7796058],[-63.1886755,-17.7796121]]}},
+{"type":"Feature","properties":{"fid":392,"highway":"footway","footway":"crossing","surface":"paving_stones","oneway":null,"name":null,"longitud_m":7.84},"geometry":{"type":"LineString","coordinates":[[-63.1886755,-17.7796121],[-63.188648,-17.7796157],[-63.1886019,-17.7796184]]}},
+{"type":"Feature","properties":{"fid":393,"highway":"footway","footway":"crossing","surface":"paving_stones","oneway":null,"name":null,"longitud_m":6.25},"geometry":{"type":"LineString","coordinates":[[-63.1888512,-17.779599],[-63.1887924,-17.7796031]]}},
+{"type":"Feature","properties":{"fid":394,"highway":"footway","footway":"crossing","surface":"asphalt","oneway":null,"name":null,"longitud_m":18.11},"geometry":{"type":"LineString","coordinates":[[-63.189031,-17.7801531],[-63.1890265,-17.780215],[-63.1890268,-17.7802383],[-63.189043,-17.7803151]]}},
+{"type":"Feature","properties":{"fid":395,"highway":"cycleway","footway":null,"surface":"concrete","oneway":"no","name":"Ciclovía Primer Anillo","longitud_m":97.25},"geometry":{"type":"LineString","coordinates":[[-63.1888205,-17.7806114],[-63.1888416,-17.7804381],[-63.1888116,-17.7802913],[-63.1887855,-17.7801033],[-63.1887929,-17.7799778],[-63.1887817,-17.7798523],[-63.1887896,-17.7797389]]}},
+{"type":"Feature","properties":{"fid":396,"highway":"cycleway","footway":null,"surface":"concrete","oneway":"no","name":"Ciclovía Primer Anillo","longitud_m":12.61},"geometry":{"type":"LineString","coordinates":[[-63.1887896,-17.7797389],[-63.1887782,-17.7796911],[-63.1887649,-17.7796274]]}},
+{"type":"Feature","properties":{"fid":397,"highway":"residential","footway":null,"surface":"asphalt","oneway":null,"name":"Calle 3 de Mayo","longitud_m":5.83},"geometry":{"type":"LineString","coordinates":[[-63.1988288,-17.7784719],[-63.1988296,-17.7785246]]}},
+{"type":"Feature","properties":{"fid":398,"highway":"residential","footway":null,"surface":"asphalt","oneway":null,"name":"Calle 3 de Mayo","longitud_m":4.21},"geometry":{"type":"LineString","coordinates":[[-63.1988265,-17.7784339],[-63.1988288,-17.7784719]]}},
+{"type":"Feature","properties":{"fid":399,"highway":"residential","footway":null,"surface":"concrete","oneway":null,"name":"Calle Pedro Rojas","longitud_m":6.68},"geometry":{"type":"LineString","coordinates":[[-63.1979902,-17.7786081],[-63.1979938,-17.7786684]]}},
+{"type":"Feature","properties":{"fid":400,"highway":"residential","footway":null,"surface":"concrete","oneway":null,"name":"Calle Pedro Rojas","longitud_m":6.22},"geometry":{"type":"LineString","coordinates":[[-63.1979909,-17.7785519],[-63.1979902,-17.7786081]]}},
+{"type":"Feature","properties":{"fid":401,"highway":"service","footway":null,"surface":"asphalt","oneway":null,"name":null,"longitud_m":4.86},"geometry":{"type":"LineString","coordinates":[[-63.1971393,-17.7787708],[-63.1971455,-17.7788143]]}},
+{"type":"Feature","properties":{"fid":402,"highway":"service","footway":null,"surface":"asphalt","oneway":null,"name":null,"longitud_m":4.94},"geometry":{"type":"LineString","coordinates":[[-63.1971327,-17.7787266],[-63.1971393,-17.7787708]]}},
+{"type":"Feature","properties":{"fid":403,"highway":"tertiary","footway":null,"surface":"asphalt","oneway":"yes","name":"Avenida Centenario","longitud_m":6.38},"geometry":{"type":"LineString","coordinates":[[-63.1950337,-17.7791233],[-63.1950846,-17.7791541]]}},
+{"type":"Feature","properties":{"fid":404,"highway":"tertiary","footway":null,"surface":"asphalt","oneway":"yes","name":"Avenida Centenario","longitud_m":6.85},"geometry":{"type":"LineString","coordinates":[[-63.1949759,-17.7790956],[-63.1950337,-17.7791233]]}},
+{"type":"Feature","properties":{"fid":405,"highway":"residential","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":105.38},"geometry":{"type":"LineString","coordinates":[[-63.2011544,-17.7729718],[-63.2012191,-17.7729643],[-63.2020446,-17.7728763],[-63.2020966,-17.7728796],[-63.2021386,-17.7728983]]}},
+{"type":"Feature","properties":{"fid":406,"highway":"residential","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":98.86},"geometry":{"type":"LineString","coordinates":[[-63.2011544,-17.7729718],[-63.2010777,-17.7729807],[-63.2003469,-17.7730772],[-63.2002818,-17.7730867],[-63.2002433,-17.7731199]]}},
+{"type":"Feature","properties":{"fid":407,"highway":"residential","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":189.5},"geometry":{"type":"LineString","coordinates":[[-63.2006709,-17.7746584],[-63.2007463,-17.7746514],[-63.2024339,-17.7743755]]}},
+{"type":"Feature","properties":{"fid":408,"highway":"primary","footway":null,"surface":"asphalt","oneway":"yes","name":"Rotonda 26 de Febrero y Centerario","longitud_m":2.46},"geometry":{"type":"LineString","coordinates":[[-63.1938095,-17.7791727],[-63.1938279,-17.7791862]]}},
+{"type":"Feature","properties":{"fid":409,"highway":"footway","footway":null,"surface":"asphalt","oneway":null,"name":null,"longitud_m":6.57},"geometry":{"type":"LineString","coordinates":[[-63.1935393,-17.777956],[-63.1935324,-17.777958],[-63.1935281,-17.7779592],[-63.1934799,-17.777973]]}},
+{"type":"Feature","properties":{"fid":410,"highway":"steps","footway":null,"surface":"asphalt","oneway":null,"name":null,"longitud_m":3.91},"geometry":{"type":"LineString","coordinates":[[-63.1935501,-17.7779898],[-63.1935393,-17.777956]]}},
+{"type":"Feature","properties":{"fid":411,"highway":"service","footway":null,"surface":"concrete","oneway":"yes","name":"Avenida Doctor Enrique Aponte Canseco","longitud_m":4.96},"geometry":{"type":"LineString","coordinates":[[-63.1934492,-17.7776956],[-63.1934405,-17.777698],[-63.1934048,-17.7777096]]}},
+{"type":"Feature","properties":{"fid":412,"highway":"service","footway":null,"surface":"concrete","oneway":"yes","name":"Avenida Doctor Enrique Aponte Canseco","longitud_m":26.66},"geometry":{"type":"LineString","coordinates":[[-63.1934375,-17.7776491],[-63.1935563,-17.7776074],[-63.1936806,-17.7775947]]}},
+{"type":"Feature","properties":{"fid":413,"highway":"service","footway":null,"surface":"concrete","oneway":"yes","name":"Avenida Doctor Enrique Aponte Canseco","longitud_m":27.04},"geometry":{"type":"LineString","coordinates":[[-63.1936806,-17.7775947],[-63.1935699,-17.7776541],[-63.1934492,-17.7776956]]}},
+{"type":"Feature","properties":{"fid":414,"highway":"tertiary_link","footway":null,"surface":null,"oneway":"yes","name":null,"longitud_m":9.17},"geometry":{"type":"LineString","coordinates":[[-63.1906389,-17.7799907],[-63.1906272,-17.7799727],[-63.1906209,-17.7799524],[-63.1906201,-17.7799322],[-63.1906247,-17.7799124]]}},
+{"type":"Feature","properties":{"fid":415,"highway":"secondary","footway":null,"surface":"asphalt","oneway":"yes","name":"Rotonda Cañoto y Centenario","longitud_m":1.99},"geometry":{"type":"LineString","coordinates":[[-63.1887564,-17.7806446],[-63.1887522,-17.7806271]]}},
+{"type":"Feature","properties":{"fid":416,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":9.62},"geometry":{"type":"LineString","coordinates":[[-63.1930735,-17.7780878],[-63.1930746,-17.7780875],[-63.1930777,-17.7780866],[-63.1930941,-17.7780821],[-63.1931607,-17.7780636]]}},
+{"type":"Feature","properties":{"fid":417,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":2.29},"geometry":{"type":"LineString","coordinates":[[-63.1926464,-17.7764555],[-63.1926255,-17.7764608]]}},
+{"type":"Feature","properties":{"fid":418,"highway":"secondary","footway":null,"surface":"concrete:plates","oneway":"yes","name":"Avenida Cañoto","longitud_m":16.56},"geometry":{"type":"LineString","coordinates":[[-63.184563,-17.7757114],[-63.1844925,-17.7756899],[-63.1844142,-17.7756659]]}},
+{"type":"Feature","properties":{"fid":419,"highway":"footway","footway":"crossing","surface":null,"oneway":null,"name":null,"longitud_m":25.54},"geometry":{"type":"LineString","coordinates":[[-63.187377,-17.7771859],[-63.1874081,-17.777158],[-63.1874611,-17.77711],[-63.1875531,-17.7770283]]}},
+{"type":"Feature","properties":{"fid":420,"highway":"service","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":18.87},"geometry":{"type":"LineString","coordinates":[[-63.2019815,-17.7725291],[-63.2019547,-17.7723605]]}},
+{"type":"Feature","properties":{"fid":421,"highway":"residential","footway":null,"surface":"concrete","oneway":null,"name":"Calle Raúl Bascopé","longitud_m":60.68},"geometry":{"type":"LineString","coordinates":[[-63.198987,-17.775999],[-63.1990324,-17.776016],[-63.1995422,-17.7759009]]}},
+{"type":"Feature","properties":{"fid":422,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":1.07},"geometry":{"type":"LineString","coordinates":[[-63.1930746,-17.7780875],[-63.1930738,-17.7780971]]}},
+{"type":"Feature","properties":{"fid":423,"highway":"service","footway":null,"surface":"asphalt","oneway":null,"name":null,"longitud_m":11.8},"geometry":{"type":"LineString","coordinates":[[-63.1926363,-17.7762198],[-63.1925468,-17.7762353],[-63.1925265,-17.7762342]]}},
+{"type":"Feature","properties":{"fid":424,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":8.28},"geometry":{"type":"LineString","coordinates":[[-63.1905167,-17.7766174],[-63.1904406,-17.7766344]]}},
+{"type":"Feature","properties":{"fid":425,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":12.99},"geometry":{"type":"LineString","coordinates":[[-63.1900506,-17.7759035],[-63.1900849,-17.7758545],[-63.1900696,-17.775798]]}},
+{"type":"Feature","properties":{"fid":426,"highway":"residential","footway":null,"surface":"asphalt","oneway":"yes","name":"Calle Pasillo Oscar Barbery","longitud_m":8.68},"geometry":{"type":"LineString","coordinates":[[-63.189225,-17.7802539],[-63.1892085,-17.7802036],[-63.1892049,-17.7801781]]}},
+{"type":"Feature","properties":{"fid":427,"highway":"tertiary","footway":null,"surface":"paving_stones","oneway":null,"name":"Avenida Centenario","longitud_m":90.01},"geometry":{"type":"LineString","coordinates":[[-63.1988296,-17.7785246],[-63.1979938,-17.7786684]]}},
+{"type":"Feature","properties":{"fid":428,"highway":"tertiary","footway":null,"surface":"paving_stones","oneway":null,"name":"Avenida Centenario","longitud_m":46.16},"geometry":{"type":"LineString","coordinates":[[-63.1979938,-17.7786684],[-63.1975652,-17.7787421]]}},
+{"type":"Feature","properties":{"fid":429,"highway":"tertiary","footway":null,"surface":"paving_stones","oneway":null,"name":"Avenida Centenario","longitud_m":45.2},"geometry":{"type":"LineString","coordinates":[[-63.1975652,-17.7787421],[-63.1971455,-17.7788143]]}},
+{"type":"Feature","properties":{"fid":430,"highway":"tertiary","footway":null,"surface":"paving_stones","oneway":null,"name":"Avenida Centenario","longitud_m":24.02},"geometry":{"type":"LineString","coordinates":[[-63.1990523,-17.7784844],[-63.1988296,-17.7785246]]}},
+{"type":"Feature","properties":{"fid":431,"highway":"tertiary","footway":null,"surface":"paving_stones","oneway":"yes","name":"Avenida Centenario","longitud_m":217.55},"geometry":{"type":"LineString","coordinates":[[-63.2010693,-17.7781206],[-63.1999807,-17.7783169],[-63.1990523,-17.7784844]]}},
+{"type":"Feature","properties":{"fid":432,"highway":"tertiary","footway":null,"surface":"concrete","oneway":"yes","name":"Avenida Centenario","longitud_m":31.17},"geometry":{"type":"LineString","coordinates":[[-63.1990523,-17.7784844],[-63.199116,-17.7784235],[-63.1992061,-17.7783364],[-63.1992737,-17.778303]]}},
+{"type":"Feature","properties":{"fid":433,"highway":"residential","footway":null,"surface":"paving_stones","oneway":"yes","name":"Calle Guatemala","longitud_m":20.11},"geometry":{"type":"LineString","coordinates":[[-63.1918016,-17.7745003],[-63.1918406,-17.7744614],[-63.1918607,-17.7744352],[-63.1918808,-17.7743956],[-63.1918959,-17.7743464]]}},
+{"type":"Feature","properties":{"fid":434,"highway":"residential","footway":null,"surface":"paving_stones","oneway":"yes","name":"Calle Guatemala","longitud_m":18.03},"geometry":{"type":"LineString","coordinates":[[-63.1919687,-17.7744811],[-63.1919304,-17.7744767],[-63.1918942,-17.7744793],[-63.1918533,-17.774487],[-63.1918016,-17.7745003]]}},
+{"type":"Feature","properties":{"fid":435,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":12.26},"geometry":{"type":"LineString","coordinates":[[-63.1904655,-17.7799403],[-63.1904512,-17.779865],[-63.1904162,-17.7798723]]}},
+{"type":"Feature","properties":{"fid":436,"highway":"residential","footway":null,"surface":"paving_stones","oneway":"yes","name":"Calle Colombia","longitud_m":148.55},"geometry":{"type":"LineString","coordinates":[[-63.1885623,-17.775338],[-63.1879789,-17.7758305],[-63.1875156,-17.7762308]]}},
+{"type":"Feature","properties":{"fid":437,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":4.28},"geometry":{"type":"LineString","coordinates":[[-63.1999807,-17.7783169],[-63.1999739,-17.7782788]]}},
+{"type":"Feature","properties":{"fid":438,"highway":"tertiary","footway":null,"surface":"asphalt","oneway":"yes","name":"Avenida Centenario","longitud_m":23.79},"geometry":{"type":"LineString","coordinates":[[-63.1950846,-17.7791541],[-63.1948636,-17.7791916]]}},
+{"type":"Feature","properties":{"fid":439,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":6.74},"geometry":{"type":"LineString","coordinates":[[-63.1999739,-17.7782788],[-63.1999633,-17.7782187]]}},
+{"type":"Feature","properties":{"fid":440,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":4.02},"geometry":{"type":"LineString","coordinates":[[-63.1999633,-17.7782187],[-63.1999569,-17.7781829]]}},
+{"type":"Feature","properties":{"fid":441,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":17.93},"geometry":{"type":"LineString","coordinates":[[-63.1985543,-17.7732866],[-63.1985078,-17.7731308]]}},
+{"type":"Feature","properties":{"fid":442,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":19.04},"geometry":{"type":"LineString","coordinates":[[-63.1985078,-17.7731308],[-63.1984685,-17.7732987]]}},
+{"type":"Feature","properties":{"fid":443,"highway":"service","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":67.73},"geometry":{"type":"LineString","coordinates":[[-63.1987788,-17.7751102],[-63.1987546,-17.7747398],[-63.1987667,-17.7747041],[-63.1987935,-17.7746645],[-63.1988351,-17.7746491],[-63.1989533,-17.7746397]]}},
+{"type":"Feature","properties":{"fid":444,"highway":"service","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":64.54},"geometry":{"type":"LineString","coordinates":[[-63.1972638,-17.7745109],[-63.1973042,-17.7745055],[-63.1978682,-17.7744405]]}},
+{"type":"Feature","properties":{"fid":445,"highway":"service","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":4.35},"geometry":{"type":"LineString","coordinates":[[-63.1964667,-17.7788858],[-63.1964607,-17.7788469]]}},
+{"type":"Feature","properties":{"fid":446,"highway":"service","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":4.95},"geometry":{"type":"LineString","coordinates":[[-63.1964707,-17.7789304],[-63.1964667,-17.7788858]]}},
+{"type":"Feature","properties":{"fid":447,"highway":"service","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":37.95},"geometry":{"type":"LineString","coordinates":[[-63.1964607,-17.7788469],[-63.1964585,-17.7788326],[-63.1964572,-17.7788207],[-63.1964506,-17.7787901],[-63.1964305,-17.7786655],[-63.1964117,-17.7785072]]}},
+{"type":"Feature","properties":{"fid":448,"highway":"service","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":3.83},"geometry":{"type":"LineString","coordinates":[[-63.1967644,-17.7788274],[-63.1967591,-17.7787932]]}},
+{"type":"Feature","properties":{"fid":449,"highway":"service","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":5.72},"geometry":{"type":"LineString","coordinates":[[-63.1967728,-17.7788785],[-63.1967644,-17.7788274]]}},
+{"type":"Feature","properties":{"fid":450,"highway":"service","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":38.64},"geometry":{"type":"LineString","coordinates":[[-63.1967591,-17.7787932],[-63.1967579,-17.7787805],[-63.196755,-17.7787671],[-63.1967497,-17.7787425],[-63.1967014,-17.7784484]]}},
+{"type":"Feature","properties":{"fid":451,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":4.08},"geometry":{"type":"LineString","coordinates":[[-63.1959801,-17.7751426],[-63.1959416,-17.7751426]]}},
+{"type":"Feature","properties":{"fid":452,"highway":"steps","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":6.33},"geometry":{"type":"LineString","coordinates":[[-63.1960398,-17.7751422],[-63.1959801,-17.7751426]]}},
+{"type":"Feature","properties":{"fid":453,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":7.65},"geometry":{"type":"LineString","coordinates":[[-63.1959952,-17.77505],[-63.1959319,-17.7750167]]}},
+{"type":"Feature","properties":{"fid":454,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":6.19},"geometry":{"type":"LineString","coordinates":[[-63.1960046,-17.7752277],[-63.1959484,-17.775243]]}},
+{"type":"Feature","properties":{"fid":455,"highway":"steps","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":6.86},"geometry":{"type":"LineString","coordinates":[[-63.1960637,-17.7750584],[-63.1960081,-17.7750266]]}},
+{"type":"Feature","properties":{"fid":456,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":6.62},"geometry":{"type":"LineString","coordinates":[[-63.1960835,-17.7752271],[-63.1960382,-17.7752683]]}},
+{"type":"Feature","properties":{"fid":457,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":28.0},"geometry":{"type":"LineString","coordinates":[[-63.1961103,-17.7752444],[-63.1961304,-17.7752571],[-63.1961287,-17.7752764],[-63.1961067,-17.7753118],[-63.1960611,-17.7753794],[-63.1960474,-17.7754019],[-63.1960304,-17.775411],[-63.1959843,-17.7754135]]}},
+{"type":"Feature","properties":{"fid":458,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":24.27},"geometry":{"type":"LineString","coordinates":[[-63.1959766,-17.7747993],[-63.1959679,-17.7748299],[-63.1959713,-17.7748869],[-63.1959806,-17.7749252],[-63.1960146,-17.7749651],[-63.1960441,-17.774993]]}},
+{"type":"Feature","properties":{"fid":459,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":16.12},"geometry":{"type":"LineString","coordinates":[[-63.1959025,-17.7747384],[-63.1958983,-17.7746404],[-63.1959018,-17.7745929]]}},
+{"type":"Feature","properties":{"fid":460,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":19.26},"geometry":{"type":"LineString","coordinates":[[-63.1966742,-17.7744673],[-63.1966861,-17.774641]]}},
+{"type":"Feature","properties":{"fid":461,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":15.6},"geometry":{"type":"LineString","coordinates":[[-63.1969387,-17.774657],[-63.1969772,-17.7746056],[-63.1969739,-17.7745279]]}},
+{"type":"Feature","properties":{"fid":462,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":35.91},"geometry":{"type":"LineString","coordinates":[[-63.1980688,-17.7749691],[-63.1979966,-17.7749699],[-63.1979392,-17.7750069],[-63.1977911,-17.7751319]]}},
+{"type":"Feature","properties":{"fid":463,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":7.2},"geometry":{"type":"LineString","coordinates":[[-63.1943023,-17.7739915],[-63.1943472,-17.7740403]]}},
+{"type":"Feature","properties":{"fid":464,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":8.41},"geometry":{"type":"LineString","coordinates":[[-63.1959072,-17.7781174],[-63.1958321,-17.7781418]]}},
+{"type":"Feature","properties":{"fid":465,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":85.9},"geometry":{"type":"LineString","coordinates":[[-63.1959072,-17.7781174],[-63.1960239,-17.7783958],[-63.1960399,-17.7784779],[-63.196097,-17.778867]]}},
+{"type":"Feature","properties":{"fid":466,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":6.18},"geometry":{"type":"LineString","coordinates":[[-63.195627,-17.7745537],[-63.1956853,-17.7745527]]}},
+{"type":"Feature","properties":{"fid":467,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":7.08},"geometry":{"type":"LineString","coordinates":[[-63.1956301,-17.7745167],[-63.1956853,-17.7745527]]}},
+{"type":"Feature","properties":{"fid":468,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":13.5},"geometry":{"type":"LineString","coordinates":[[-63.1941075,-17.7756944],[-63.1941185,-17.775816]]}},
+{"type":"Feature","properties":{"fid":469,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":2.38},"geometry":{"type":"LineString","coordinates":[[-63.1940687,-17.7756479],[-63.1940687,-17.7756694]]}},
+{"type":"Feature","properties":{"fid":470,"highway":"service","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":3.62},"geometry":{"type":"LineString","coordinates":[[-63.1989533,-17.7746397],[-63.1989874,-17.7746388]]}},
+{"type":"Feature","properties":{"fid":471,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":27.84},"geometry":{"type":"LineString","coordinates":[[-63.1970652,-17.7739686],[-63.196803,-17.773983]]}},
+{"type":"Feature","properties":{"fid":472,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":35.89},"geometry":{"type":"LineString","coordinates":[[-63.1984616,-17.7751921],[-63.1984616,-17.7753828],[-63.1983771,-17.7753886],[-63.1983317,-17.775418]]}},
+{"type":"Feature","properties":{"fid":473,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":168.03},"geometry":{"type":"LineString","coordinates":[[-63.1987667,-17.7747041],[-63.1987,-17.774667],[-63.1984914,-17.7746782],[-63.198434,-17.7747314],[-63.1984616,-17.7751921],[-63.1982746,-17.7751984],[-63.1982484,-17.7751984],[-63.198199,-17.7751509],[-63.1981018,-17.7750654],[-63.1980752,-17.7750238],[-63.1980688,-17.7749691],[-63.1980784,-17.7748931],[-63.1981581,-17.7747897]]}},
+{"type":"Feature","properties":{"fid":474,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":25.16},"geometry":{"type":"LineString","coordinates":[[-63.1968039,-17.7761657],[-63.1968038,-17.7762701],[-63.1967241,-17.7763666]]}},
+{"type":"Feature","properties":{"fid":475,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":4.19},"geometry":{"type":"LineString","coordinates":[[-63.1968036,-17.7761278],[-63.1968039,-17.7761657]]}},
+{"type":"Feature","properties":{"fid":476,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":24.45},"geometry":{"type":"LineString","coordinates":[[-63.1967303,-17.776517],[-63.1968523,-17.7766181],[-63.1969048,-17.7766615]]}},
+{"type":"Feature","properties":{"fid":477,"highway":"path","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":47.12},"geometry":{"type":"LineString","coordinates":[[-63.1969038,-17.7777134],[-63.1967148,-17.7775883],[-63.1965157,-17.777511]]}},
+{"type":"Feature","properties":{"fid":478,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":14.85},"geometry":{"type":"LineString","coordinates":[[-63.196737,-17.7755262],[-63.1968468,-17.7756095]]}},
+{"type":"Feature","properties":{"fid":479,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":22.72},"geometry":{"type":"LineString","coordinates":[[-63.1963672,-17.7762288],[-63.1964197,-17.7762729],[-63.1965317,-17.7763604]]}},
+{"type":"Feature","properties":{"fid":480,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":7.39},"geometry":{"type":"LineString","coordinates":[[-63.1964713,-17.7767474],[-63.1964675,-17.7766807]]}},
+{"type":"Feature","properties":{"fid":481,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":11.11},"geometry":{"type":"LineString","coordinates":[[-63.1973464,-17.7761408],[-63.1973489,-17.7762412]]}},
+{"type":"Feature","properties":{"fid":482,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":60.21},"geometry":{"type":"LineString","coordinates":[[-63.1977175,-17.775775],[-63.1976942,-17.7758654],[-63.1976502,-17.7759477],[-63.1976044,-17.7760042],[-63.1975496,-17.776053],[-63.1974872,-17.7760927],[-63.1974188,-17.7761222],[-63.1973464,-17.7761408]]}},
+{"type":"Feature","properties":{"fid":483,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":11.38},"geometry":{"type":"LineString","coordinates":[[-63.1942411,-17.7769213],[-63.1942522,-17.7769588],[-63.194215,-17.7769695],[-63.1942045,-17.7769942]]}},
+{"type":"Feature","properties":{"fid":484,"highway":"steps","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":26.3},"geometry":{"type":"LineString","coordinates":[[-63.1944774,-17.7768489],[-63.1942411,-17.7769213]]}},
+{"type":"Feature","properties":{"fid":485,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":38.2},"geometry":{"type":"LineString","coordinates":[[-63.1946727,-17.7770409],[-63.1946482,-17.7770318],[-63.1945774,-17.7770516],[-63.1945035,-17.7768402],[-63.1944774,-17.7768489]]}},
+{"type":"Feature","properties":{"fid":486,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":47.96},"geometry":{"type":"LineString","coordinates":[[-63.1961964,-17.7740246],[-63.1962267,-17.774348],[-63.1962392,-17.7744561]]}},
+{"type":"Feature","properties":{"fid":487,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":79.95},"geometry":{"type":"LineString","coordinates":[[-63.1945928,-17.7751689],[-63.1947802,-17.7753246],[-63.1949704,-17.7754825],[-63.1952244,-17.7754661]]}},
+{"type":"Feature","properties":{"fid":488,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":3.19},"geometry":{"type":"LineString","coordinates":[[-63.1941058,-17.7756656],[-63.1941075,-17.7756944]]}},
+{"type":"Feature","properties":{"fid":489,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":144.29},"geometry":{"type":"LineString","coordinates":[[-63.1945208,-17.773646],[-63.1944644,-17.7736492],[-63.1943853,-17.7737935],[-63.1943947,-17.7739199],[-63.1943867,-17.7739672],[-63.1943472,-17.7740403],[-63.1943145,-17.7740639],[-63.1942549,-17.7740791],[-63.1938174,-17.7741146],[-63.1937183,-17.7741597],[-63.1937268,-17.7743656]]}},
+{"type":"Feature","properties":{"fid":490,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":26.88},"geometry":{"type":"LineString","coordinates":[[-63.1948877,-17.7739656],[-63.1948065,-17.7737354]]}},
+{"type":"Feature","properties":{"fid":491,"highway":"footway","footway":null,"surface":"paving_stones","oneway":null,"name":null,"longitud_m":67.81},"geometry":{"type":"LineString","coordinates":[[-63.1964771,-17.7737946],[-63.1958395,-17.773845]]}},
+{"type":"Feature","properties":{"fid":492,"highway":"footway","footway":null,"surface":"paving_stones","oneway":null,"name":null,"longitud_m":35.22},"geometry":{"type":"LineString","coordinates":[[-63.1967896,-17.7736864],[-63.1964771,-17.7737946]]}},
+{"type":"Feature","properties":{"fid":493,"highway":"footway","footway":null,"surface":"paving_stones","oneway":null,"name":null,"longitud_m":15.23},"geometry":{"type":"LineString","coordinates":[[-63.1968243,-17.7734653],[-63.1968255,-17.7734768],[-63.1968196,-17.7736028]]}},
+{"type":"Feature","properties":{"fid":494,"highway":"footway","footway":null,"surface":"paving_stones","oneway":null,"name":null,"longitud_m":21.69},"geometry":{"type":"LineString","coordinates":[[-63.1970285,-17.7734526],[-63.1968243,-17.7734653]]}},
+{"type":"Feature","properties":{"fid":495,"highway":"service","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":23.29},"geometry":{"type":"LineString","coordinates":[[-63.1970759,-17.7782365],[-63.1970525,-17.7780272]]}},
+{"type":"Feature","properties":{"fid":496,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":4.22},"geometry":{"type":"LineString","coordinates":[[-63.196097,-17.778867],[-63.1960996,-17.7788851],[-63.1961034,-17.7789046]]}},
+{"type":"Feature","properties":{"fid":497,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":2.95},"geometry":{"type":"LineString","coordinates":[[-63.19718,-17.7730893],[-63.1971829,-17.7731158]]}},
+{"type":"Feature","properties":{"fid":498,"highway":"path","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":6.83},"geometry":{"type":"LineString","coordinates":[[-63.192246,-17.7738952],[-63.1922999,-17.7738614]]}},
+{"type":"Feature","properties":{"fid":499,"highway":"path","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":6.9},"geometry":{"type":"LineString","coordinates":[[-63.1923939,-17.7741092],[-63.1924492,-17.7740763]]}},
+{"type":"Feature","properties":{"fid":500,"highway":"service","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":15.98},"geometry":{"type":"LineString","coordinates":[[-63.1982848,-17.7728391],[-63.1982882,-17.7728873],[-63.1982917,-17.7729029],[-63.1983055,-17.772982]]}},
+{"type":"Feature","properties":{"fid":501,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":22.2},"geometry":{"type":"LineString","coordinates":[[-63.1912022,-17.7763426],[-63.1911284,-17.7763124],[-63.1910087,-17.7762659]]}},
+{"type":"Feature","properties":{"fid":502,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":18.81},"geometry":{"type":"LineString","coordinates":[[-63.1912201,-17.7784953],[-63.1912633,-17.7783304]]}},
+{"type":"Feature","properties":{"fid":503,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":17.94},"geometry":{"type":"LineString","coordinates":[[-63.1925107,-17.779354],[-63.1926787,-17.7793341]]}},
+{"type":"Feature","properties":{"fid":504,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":5.58},"geometry":{"type":"LineString","coordinates":[[-63.192459,-17.7793637],[-63.1925107,-17.779354]]}},
+{"type":"Feature","properties":{"fid":505,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":22.5},"geometry":{"type":"LineString","coordinates":[[-63.1909017,-17.7776445],[-63.1908964,-17.7776432],[-63.1908193,-17.7776239],[-63.1906961,-17.777594]]}},
+{"type":"Feature","properties":{"fid":506,"highway":"footway","footway":null,"surface":null,"oneway":"no","name":null,"longitud_m":2.67},"geometry":{"type":"LineString","coordinates":[[-63.1927566,-17.7769197],[-63.1927327,-17.7769272]]}},
+{"type":"Feature","properties":{"fid":507,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":59.0},"geometry":{"type":"LineString","coordinates":[[-63.1915778,-17.7758225],[-63.1916808,-17.7756147],[-63.1919782,-17.7755109]]}},
+{"type":"Feature","properties":{"fid":508,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":1.69},"geometry":{"type":"LineString","coordinates":[[-63.1932072,-17.7785216],[-63.1932204,-17.7785131]]}},
+{"type":"Feature","properties":{"fid":509,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":39.98},"geometry":{"type":"LineString","coordinates":[[-63.1907873,-17.7774383],[-63.1906961,-17.777594],[-63.1906612,-17.7776498],[-63.1906352,-17.7776913],[-63.1906104,-17.7777565]]}},
+{"type":"Feature","properties":{"fid":510,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":15.53},"geometry":{"type":"LineString","coordinates":[[-63.1909099,-17.7773717],[-63.1907905,-17.7774531]]}},
+{"type":"Feature","properties":{"fid":511,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":20.81},"geometry":{"type":"LineString","coordinates":[[-63.1907873,-17.7774383],[-63.1907905,-17.7774531],[-63.1908193,-17.7776239]]}},
+{"type":"Feature","properties":{"fid":512,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":14.04},"geometry":{"type":"LineString","coordinates":[[-63.1910339,-17.7776518],[-63.1909017,-17.7776445]]}},
+{"type":"Feature","properties":{"fid":513,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":22.95},"geometry":{"type":"LineString","coordinates":[[-63.1903169,-17.777641],[-63.190498,-17.7777114],[-63.1905174,-17.7777194]]}},
+{"type":"Feature","properties":{"fid":514,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":22.26},"geometry":{"type":"LineString","coordinates":[[-63.190558,-17.7775971],[-63.1906476,-17.7774151]]}},
+{"type":"Feature","properties":{"fid":515,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":14.15},"geometry":{"type":"LineString","coordinates":[[-63.190498,-17.7777114],[-63.190558,-17.7775971]]}},
+{"type":"Feature","properties":{"fid":516,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":4.35},"geometry":{"type":"LineString","coordinates":[[-63.1904693,-17.7773302],[-63.1904326,-17.7773127]]}},
+{"type":"Feature","properties":{"fid":517,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":7.39},"geometry":{"type":"LineString","coordinates":[[-63.1907174,-17.7774483],[-63.1906551,-17.7774183]]}},
+{"type":"Feature","properties":{"fid":518,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":2.96},"geometry":{"type":"LineString","coordinates":[[-63.19095,-17.7764398],[-63.1909465,-17.7764133]]}},
+{"type":"Feature","properties":{"fid":519,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":1.66},"geometry":{"type":"LineString","coordinates":[[-63.190971,-17.7763992],[-63.1909567,-17.7763931]]}},
+{"type":"Feature","properties":{"fid":520,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":1.1},"geometry":{"type":"LineString","coordinates":[[-63.1909946,-17.776295],[-63.1909992,-17.7762861]]}},
+{"type":"Feature","properties":{"fid":521,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":14.39},"geometry":{"type":"LineString","coordinates":[[-63.1909992,-17.7762861],[-63.1910087,-17.7762659],[-63.1909487,-17.7761746]]}},
+{"type":"Feature","properties":{"fid":522,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":43.53},"geometry":{"type":"LineString","coordinates":[[-63.1923042,-17.7771943],[-63.1923696,-17.7774447],[-63.1925074,-17.7774148]]}},
+{"type":"Feature","properties":{"fid":523,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":5.49},"geometry":{"type":"LineString","coordinates":[[-63.1919486,-17.7780215],[-63.1919499,-17.7779719]]}},
+{"type":"Feature","properties":{"fid":524,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":3.47},"geometry":{"type":"LineString","coordinates":[[-63.1918333,-17.7774279],[-63.19183,-17.7774591]]}},
+{"type":"Feature","properties":{"fid":525,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":58.71},"geometry":{"type":"LineString","coordinates":[[-63.1924516,-17.7778581],[-63.1923543,-17.7778987],[-63.19233,-17.7779046],[-63.1921058,-17.7778613],[-63.1919499,-17.7779719]]}},
+{"type":"Feature","properties":{"fid":526,"highway":"footway","footway":null,"surface":"concrete","oneway":"no","name":null,"longitud_m":12.54},"geometry":{"type":"LineString","coordinates":[[-63.1925836,-17.7778113],[-63.1925871,-17.777698]]}},
+{"type":"Feature","properties":{"fid":527,"highway":"footway","footway":null,"surface":null,"oneway":"no","name":null,"longitud_m":25.99},"geometry":{"type":"LineString","coordinates":[[-63.1918991,-17.7782697],[-63.1920077,-17.7782901],[-63.1921393,-17.7783169]]}},
+{"type":"Feature","properties":{"fid":528,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":34.03},"geometry":{"type":"LineString","coordinates":[[-63.1905679,-17.7782208],[-63.1902869,-17.7782167],[-63.1902867,-17.7781784]]}},
+{"type":"Feature","properties":{"fid":529,"highway":"footway","footway":null,"surface":"concrete","oneway":"no","name":null,"longitud_m":155.9},"geometry":{"type":"LineString","coordinates":[[-63.1918771,-17.7783783],[-63.1916471,-17.7784516],[-63.1914081,-17.7785444],[-63.1914252,-17.7783431],[-63.1912633,-17.7783304],[-63.1912671,-17.7782961],[-63.1910679,-17.7782875],[-63.191096,-17.7779677],[-63.1911229,-17.7779687]]}},
+{"type":"Feature","properties":{"fid":530,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":15.41},"geometry":{"type":"LineString","coordinates":[[-63.192571,-17.7784017],[-63.1925444,-17.7785386]]}},
+{"type":"Feature","properties":{"fid":531,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":22.5},"geometry":{"type":"LineString","coordinates":[[-63.1919244,-17.7781563],[-63.1921329,-17.7781944]]}},
+{"type":"Feature","properties":{"fid":532,"highway":"footway","footway":null,"surface":"concrete","oneway":"no","name":null,"longitud_m":19.34},"geometry":{"type":"LineString","coordinates":[[-63.1920077,-17.7782901],[-63.1919944,-17.7783468],[-63.1919357,-17.7783632],[-63.1918771,-17.7783783]]}},
+{"type":"Feature","properties":{"fid":533,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":58.84},"geometry":{"type":"LineString","coordinates":[[-63.1915987,-17.7787852],[-63.1917937,-17.7785331],[-63.191894,-17.7784034],[-63.1919357,-17.7783632]]}},
+{"type":"Feature","properties":{"fid":534,"highway":"footway","footway":null,"surface":null,"oneway":"no","name":null,"longitud_m":94.05},"geometry":{"type":"LineString","coordinates":[[-63.1921329,-17.7781944],[-63.192145,-17.7781605],[-63.192202,-17.7781317],[-63.1924675,-17.7781758],[-63.1925422,-17.7781333],[-63.1925907,-17.778153],[-63.1926046,-17.7781141],[-63.1926389,-17.7780143],[-63.1926473,-17.7779946],[-63.1925836,-17.7778113]]}},
+{"type":"Feature","properties":{"fid":535,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":50.84},"geometry":{"type":"LineString","coordinates":[[-63.192197,-17.778807],[-63.192236,-17.7786239],[-63.1925154,-17.7786756]]}},
+{"type":"Feature","properties":{"fid":536,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":39.71},"geometry":{"type":"LineString","coordinates":[[-63.192485,-17.7788328],[-63.1922483,-17.7789866],[-63.1922281,-17.7789518],[-63.1922025,-17.778914]]}},
+{"type":"Feature","properties":{"fid":537,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":8.7},"geometry":{"type":"LineString","coordinates":[[-63.1907894,-17.7790739],[-63.1907089,-17.7790892]]}},
+{"type":"Feature","properties":{"fid":538,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":29.92},"geometry":{"type":"LineString","coordinates":[[-63.1914399,-17.7796232],[-63.1913256,-17.7796195],[-63.1911585,-17.779604]]}},
+{"type":"Feature","properties":{"fid":539,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":18.34},"geometry":{"type":"LineString","coordinates":[[-63.1914077,-17.7794736],[-63.1913256,-17.7796195]]}},
+{"type":"Feature","properties":{"fid":540,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":16.2},"geometry":{"type":"LineString","coordinates":[[-63.1913349,-17.7794186],[-63.1913705,-17.779435],[-63.1914077,-17.7794736],[-63.1914473,-17.7795148]]}},
+{"type":"Feature","properties":{"fid":541,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":19.38},"geometry":{"type":"LineString","coordinates":[[-63.1913732,-17.7792626],[-63.1913853,-17.7793922],[-63.1913705,-17.779435]]}},
+{"type":"Feature","properties":{"fid":542,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":2.65},"geometry":{"type":"LineString","coordinates":[[-63.1901028,-17.7778549],[-63.1901276,-17.7778519]]}},
+{"type":"Feature","properties":{"fid":543,"highway":"footway","footway":null,"surface":"asphalt","oneway":null,"name":null,"longitud_m":11.06},"geometry":{"type":"LineString","coordinates":[[-63.1901146,-17.7777751],[-63.1902189,-17.7777747]]}},
+{"type":"Feature","properties":{"fid":544,"highway":"service","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":8.75},"geometry":{"type":"LineString","coordinates":[[-63.1900398,-17.7778249],[-63.1900981,-17.7778226],[-63.1901222,-17.7778202]]}},
+{"type":"Feature","properties":{"fid":545,"highway":"service","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":11.0},"geometry":{"type":"LineString","coordinates":[[-63.1928231,-17.7768699],[-63.1927452,-17.7768832],[-63.1927209,-17.7768874]]}},
+{"type":"Feature","properties":{"fid":546,"highway":"service","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":12.5},"geometry":{"type":"LineString","coordinates":[[-63.1915033,-17.7797501],[-63.1914828,-17.7796776],[-63.1914776,-17.7796401]]}},
+{"type":"Feature","properties":{"fid":547,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":6.02},"geometry":{"type":"LineString","coordinates":[[-63.1961096,-17.7789367],[-63.19612,-17.7789902]]}},
+{"type":"Feature","properties":{"fid":548,"highway":"footway","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":3.61},"geometry":{"type":"LineString","coordinates":[[-63.1961034,-17.7789046],[-63.1961096,-17.7789367]]}},
+{"type":"Feature","properties":{"fid":549,"highway":"service","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":42.35},"geometry":{"type":"LineString","coordinates":[[-63.1913,-17.7741167],[-63.1913837,-17.7740513],[-63.1914405,-17.7740143],[-63.1916338,-17.7739081]]}},
+{"type":"Feature","properties":{"fid":550,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":13.86},"geometry":{"type":"LineString","coordinates":[[-63.1925836,-17.7778113],[-63.1924532,-17.7778207]]}},
+{"type":"Feature","properties":{"fid":551,"highway":"secondary","footway":null,"surface":"asphalt","oneway":"yes","name":"Rotonda Cañoto y Centenario","longitud_m":40.49},"geometry":{"type":"LineString","coordinates":[[-63.1889407,-17.7800588],[-63.1889674,-17.780252],[-63.1889832,-17.7804224]]}},
+{"type":"Feature","properties":{"fid":552,"highway":"secondary","footway":null,"surface":"concrete","oneway":null,"name":null,"longitud_m":10.81},"geometry":{"type":"LineString","coordinates":[[-63.2033446,-17.7774336],[-63.2033788,-17.7773974],[-63.2034193,-17.7773677]]}},
+{"type":"Feature","properties":{"fid":553,"highway":"residential","footway":null,"surface":"paving_stones","oneway":"yes","name":"Calle Guatemala","longitud_m":179.23},"geometry":{"type":"LineString","coordinates":[[-63.1900232,-17.7758506],[-63.1893275,-17.7763697],[-63.1886373,-17.7767742]]}},
+{"type":"Feature","properties":{"fid":554,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":190.84},"geometry":{"type":"LineString","coordinates":[[-63.1953723,-17.777619],[-63.1952932,-17.7776809],[-63.1952678,-17.7777486],[-63.1952678,-17.7778393],[-63.195255,-17.7778853],[-63.1952067,-17.7779829],[-63.1951907,-17.7780615],[-63.1952074,-17.7782013],[-63.1952148,-17.7782486],[-63.1952094,-17.7782837],[-63.195131,-17.7783897],[-63.1949251,-17.7785627],[-63.1947622,-17.7788405],[-63.1947112,-17.7789605],[-63.1946884,-17.7790337],[-63.1946969,-17.7791212]]}},
+{"type":"Feature","properties":{"fid":555,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":14.33},"geometry":{"type":"LineString","coordinates":[[-63.1971256,-17.7761222],[-63.1971238,-17.7762517]]}},
+{"type":"Feature","properties":{"fid":556,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":65.88},"geometry":{"type":"LineString","coordinates":[[-63.1978958,-17.7759703],[-63.1978762,-17.7760424],[-63.1978836,-17.7761184],[-63.1978896,-17.7762353],[-63.1978682,-17.776257],[-63.1978279,-17.7762672],[-63.1977991,-17.7762742],[-63.1977843,-17.7762876],[-63.1977817,-17.7763406],[-63.1977776,-17.7763649],[-63.1977595,-17.7763726],[-63.1976414,-17.7763744]]}},
+{"type":"Feature","properties":{"fid":557,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":63.6},"geometry":{"type":"LineString","coordinates":[[-63.1972552,-17.7772806],[-63.1974484,-17.7770424],[-63.1976423,-17.7768421]]}},
+{"type":"Feature","properties":{"fid":558,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":97.93},"geometry":{"type":"LineString","coordinates":[[-63.1970046,-17.7777153],[-63.1969897,-17.7776388],[-63.1969589,-17.777589],[-63.1969468,-17.7774753],[-63.1969415,-17.777354],[-63.1969777,-17.7772212],[-63.1969723,-17.777119],[-63.1969012,-17.776923],[-63.196879,-17.7768598]]}},
+{"type":"Feature","properties":{"fid":559,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":21.85},"geometry":{"type":"LineString","coordinates":[[-63.1962025,-17.7756798],[-63.1962045,-17.7757073],[-63.19621,-17.7758302],[-63.1962139,-17.775877]]}},
+{"type":"Feature","properties":{"fid":560,"highway":"service","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":50.55},"geometry":{"type":"LineString","coordinates":[[-63.1918707,-17.7773802],[-63.1918768,-17.777241],[-63.1918835,-17.7772193],[-63.1919029,-17.7772071],[-63.1919988,-17.777211],[-63.1920223,-17.7772288],[-63.1920344,-17.7772544],[-63.1920344,-17.7773784]]}},
+{"type":"Feature","properties":{"fid":561,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":7.19},"geometry":{"type":"LineString","coordinates":[[-63.1833037,-17.7750201],[-63.1832919,-17.7750841]]}},
+{"type":"Feature","properties":{"fid":562,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":32.06},"geometry":{"type":"LineString","coordinates":[[-63.183481,-17.7751385],[-63.1834862,-17.7750821],[-63.1833884,-17.7750575],[-63.1833037,-17.7750201],[-63.1832619,-17.7749956]]}},
+{"type":"Feature","properties":{"fid":563,"highway":"footway","footway":null,"surface":null,"oneway":null,"name":null,"longitud_m":36.46},"geometry":{"type":"LineString","coordinates":[[-63.1834664,-17.7753632],[-63.1834446,-17.7754301],[-63.1833645,-17.7754139],[-63.1832689,-17.7753988],[-63.1832888,-17.7753127]]}},
+{"type":"Feature","properties":{"fid":564,"highway":"secondary","footway":null,"surface":"paving_stones","oneway":"yes","name":"Calle Libertad","longitud_m":6.15},"geometry":{"type":"LineString","coordinates":[[-63.1833884,-17.7750575],[-63.1833878,-17.7751131]]}},
+{"type":"Feature","properties":{"fid":565,"highway":"secondary","footway":null,"surface":"asphalt","oneway":"yes","name":"Avenida Cañoto","longitud_m":105.9},"geometry":{"type":"LineString","coordinates":[[-63.1844142,-17.7756659],[-63.1834664,-17.7753632]]}},
+{"type":"Feature","properties":{"fid":566,"highway":"secondary","footway":null,"surface":"asphalt","oneway":"yes","name":"Avenida Cañoto","longitud_m":85.98},"geometry":{"type":"LineString","coordinates":[[-63.183481,-17.7751385],[-63.1842502,-17.7753852]]}}
+]
 }

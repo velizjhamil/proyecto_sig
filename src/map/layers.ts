@@ -1,25 +1,40 @@
 import * as maplibregl from 'maplibre-gl'
-import type { ExpressionSpecification, StyleSpecification } from 'maplibre-gl'
+import type { ExpressionSpecification, FilterSpecification, StyleSpecification } from 'maplibre-gl'
 import type { Feature, FeatureCollection, LineString, Point } from 'geojson'
 import type { CampusCollection, CampusData, LngLat, MapTheme, OfficeFeature, Route, SourceName } from '../types'
 
-export const SOURCE_NAMES: readonly SourceName[] = ['areas_verdes', 'edificios', 'senderos', 'acreditaciones', 'servicios']
-/** Layers whose features open a popup on click. */
-export const INTERACTIVE_LAYERS = ['servicios', 'edificios-3d', 'areas-verdes'] as const
+export const SOURCE_NAMES: readonly SourceName[] = [
+  'areas_verdes',
+  'edificios',
+  'senderos',
+  'acreditaciones',
+  'servicios_punto',
+  'servicios_poligono',
+]
+
+/** Top-to-bottom interactive layers queried on map click. */
+export const INTERACTIVE_LAYERS = ['servicios-punto', 'edificios-3d', 'servicios-poligono', 'areas-verdes'] as const
+
+const PEDESTRIAN_HIGHWAYS = ['footway', 'path', 'steps', 'cycleway', 'pedestrian']
+const IS_PEDESTRIAN: FilterSpecification = ['in', ['get', 'highway'], ['literal', PEDESTRIAN_HIGHWAYS]]
+const IS_STREET: FilterSpecification = ['!', IS_PEDESTRIAN]
 
 const EMPTY_COLLECTION: FeatureCollection = { type: 'FeatureCollection', features: [] }
 
 const COLORS = {
-  building: '#e2e8f0',
-  accreditationBuilding: '#dbeafe',
-  selectedBuilding: '#dc2626',
+  selectedBuilding: '#e0432b',
   route: '#e11d48',
   routeCasing: '#ffffff',
 }
 
-/** Paint values that change between the day and night satellite looks. */
+/** Paint values that change between the clean paper-light day look and dark night mode. */
 const THEMES: Record<MapTheme, {
-  imageryBrightness: number
+  backgroundColor: string
+  imageryOpacity: number
+  imageryBrightnessMax: number
+  imagerySaturation: number
+  streetColor: string
+  pathCasingOpacity: number
   pathColor: string
   pathWidth: number
   pathGlowOpacity: number
@@ -29,24 +44,34 @@ const THEMES: Record<MapTheme, {
   labelHalo: string
 }> = {
   day: {
-    imageryBrightness: 1,
-    pathColor: 'rgba(250, 244, 228, 0.7)',
-    pathWidth: 2,
+    backgroundColor: '#ffffff',
+    imageryOpacity: 0.08,
+    imageryBrightnessMax: 1,
+    imagerySaturation: -0.85,
+    streetColor: '#8dd3f5',
+    pathCasingOpacity: 0,
+    pathColor: '#52bae9',
+    pathWidth: 1.9,
     pathGlowOpacity: 0,
-    nodeOpacity: 0.5,
+    nodeOpacity: 0.55,
     nodeHaloOpacity: 0,
     labelColor: '#1e293b',
-    labelHalo: 'rgba(255, 255, 255, 0.9)',
+    labelHalo: 'rgba(255, 255, 255, 0.96)',
   },
   night: {
-    imageryBrightness: 0.45,
-    pathColor: '#ffd43b',
-    pathWidth: 2.5,
-    pathGlowOpacity: 0.55,
-    nodeOpacity: 1,
-    nodeHaloOpacity: 0.7,
-    labelColor: '#e2e8f0',
-    labelHalo: '#05070d',
+    backgroundColor: '#0f172a',
+    imageryOpacity: 0.3,
+    imageryBrightnessMax: 0.55,
+    imagerySaturation: -0.7,
+    streetColor: 'rgba(125, 211, 252, 0.28)',
+    pathCasingOpacity: 0,
+    pathColor: '#38bdf8',
+    pathWidth: 2.2,
+    pathGlowOpacity: 0.45,
+    nodeOpacity: 0.85,
+    nodeHaloOpacity: 0.5,
+    labelColor: '#f1f5f9',
+    labelHalo: '#0f172a',
   },
 }
 
@@ -55,13 +80,17 @@ export const BASE_STYLE: StyleSpecification = {
   glyphs: 'https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf',
   sources: {
     imagery: {
-      type: 'raster', tileSize: 256, attribution: 'Tiles © Esri — World Imagery',
+      type: 'raster', tileSize: 256, maxzoom: 18, attribution: 'Tiles © Esri — World Imagery',
       tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
     },
   },
   layers: [
-    { id: 'background', type: 'background', paint: { 'background-color': '#dfe6ee' } },
-    { id: 'imagery', type: 'raster', source: 'imagery', paint: { 'raster-brightness-max': THEMES.day.imageryBrightness } },
+    { id: 'background', type: 'background', paint: { 'background-color': THEMES.day.backgroundColor } },
+    { id: 'imagery', type: 'raster', source: 'imagery', paint: {
+      'raster-opacity': THEMES.day.imageryOpacity,
+      'raster-brightness-max': THEMES.day.imageryBrightnessMax,
+      'raster-saturation': THEMES.day.imagerySaturation,
+    } },
   ],
 }
 
@@ -74,11 +103,12 @@ export async function loadCampusData(baseUrl: string): Promise<CampusData> {
   return Object.fromEntries(entries) as CampusData
 }
 
-/** Path vertices: every vertex is a node; intersections (shared by 3+ segment ends) are drawn bigger. */
-function pathNodes(paths: CampusCollection): FeatureCollection<Point> {
+/** Pedestrian intersection vertices (shared by 3+ segment ends) so high-density geometry stays clean. */
+function pathIntersections(paths: CampusCollection): FeatureCollection<Point> {
   const degree = new Map<string, { coordinates: number[], count: number }>()
   for (const feature of paths.features) {
     if (feature.geometry?.type !== 'LineString') continue
+    if (!PEDESTRIAN_HIGHWAYS.includes(String(feature.properties?.highway ?? ''))) continue
     const coordinates = (feature.geometry as LineString).coordinates
     coordinates.forEach((position, index) => {
       const key = position.join(',')
@@ -90,92 +120,143 @@ function pathNodes(paths: CampusCollection): FeatureCollection<Point> {
   }
   return {
     type: 'FeatureCollection',
-    features: [...degree.values()].map(({ coordinates, count }) => ({
-      type: 'Feature', geometry: { type: 'Point', coordinates }, properties: { interseccion: count >= 3 },
-    })),
+    features: [...degree.values()]
+      .filter(({ count }) => count >= 3)
+      .map(({ coordinates }) => ({
+        type: 'Feature', geometry: { type: 'Point', coordinates }, properties: {},
+      })),
   }
 }
 
+/** Warm cream-yellow building family (`fid % 4`) inspired by architectural campus maps. */
 const buildingColor = (selectedBuilding: string | null): ExpressionSpecification => [
   'case',
   ['==', ['get', 'nombre'], selectedBuilding ?? ''], COLORS.selectedBuilding,
-  ['==', ['get', 'categoria'], 'acreditacion'], COLORS.accreditationBuilding,
-  COLORS.building,
+  ['==', ['get', 'categoria'], 'faculty'], '#efe3a4',
+  ['==', ['get', 'categoria'], 'administration'], '#f6dca0',
+  ['==', ['get', 'categoria'], 'laboratory'], '#eae4b2',
+  [
+    'match',
+    ['%', ['coalesce', ['to-number', ['get', 'fid'], 0], 0], 4],
+    0, '#f7f1c6',
+    1, '#f3ebb6',
+    2, '#efe5a9',
+    '#f5eebe',
+  ],
 ]
 
-/** Adds every campus source and layer, bottom to top: green areas, paths, route, buildings, services, labels. */
+/** Adds every campus source and layer, bottom to top: green areas, service polygons, paths, route, buildings, service points, labels. */
 export function addCampusLayers(map: maplibregl.Map, data: CampusData, theme: MapTheme) {
   const round = { 'line-cap': 'round', 'line-join': 'round' } as const
-  map.setLight({ anchor: 'map', position: [1.4, 210, 35], color: '#ffffff', intensity: 0.4 })
+  map.setLight({ anchor: 'map', position: [1.3, 210, 36], color: '#ffffff', intensity: 0.45 })
   for (const name of SOURCE_NAMES) map.addSource(name, { type: 'geojson', data: data[name] })
-  map.addSource('senderos-nodos', { type: 'geojson', data: pathNodes(data.senderos) })
+  map.addSource('senderos-nodos', { type: 'geojson', data: pathIntersections(data.senderos) })
   map.addSource('ruta', { type: 'geojson', data: EMPTY_COLLECTION })
 
   map.addLayer({ id: 'areas-verdes', type: 'fill', source: 'areas_verdes', paint: {
-    'fill-color': ['match', ['get', 'tipo'], 'cancha', '#1f5f3a', '#1b4d33'],
-    'fill-opacity': 0.55,
-    'fill-outline-color': '#40c057',
+    'fill-color': ['match', ['get', 'tipo'], 'cancha', '#7ec4ab', '#97d3bd'],
+    'fill-opacity': 0.88,
   } })
   map.addLayer({ id: 'areas-verdes-borde', type: 'line', source: 'areas_verdes', paint: {
-    'line-color': '#51cf66', 'line-width': 1, 'line-opacity': 0.45, 'line-dasharray': [2, 2],
+    'line-color': '#355c4f', 'line-width': 0.9, 'line-opacity': 0.75,
   } })
 
-  map.addLayer({ id: 'senderos-glow', type: 'line', source: 'senderos', layout: round, paint: {
-    'line-color': '#ffb703', 'line-width': 10, 'line-blur': 8,
+  map.addLayer({ id: 'servicios-poligono', type: 'fill', source: 'servicios_poligono', paint: {
+    'fill-color': [
+      'match', ['get', 'amenity'],
+      ['university', 'school'], '#efe5ab',
+      'parking', '#f5cba3',
+      '#f8d4b0',
+    ],
+    'fill-opacity': 0.82,
   } })
-  map.addLayer({ id: 'senderos-core', type: 'line', source: 'senderos', layout: round, paint: {} })
-  map.addLayer({ id: 'senderos-nodos-halo', type: 'circle', source: 'senderos-nodos', paint: {
-    'circle-radius': ['case', ['get', 'interseccion'], 9, 6],
-    'circle-color': '#ffb703', 'circle-blur': 1, 'circle-pitch-alignment': 'map',
-  } })
-  map.addLayer({ id: 'senderos-nodos', type: 'circle', source: 'senderos-nodos', paint: {
-    'circle-radius': ['case', ['get', 'interseccion'], 3, 2],
-    'circle-color': '#fff3c4', 'circle-pitch-alignment': 'map',
+  map.addLayer({ id: 'servicios-poligono-borde', type: 'line', source: 'servicios_poligono', paint: {
+    'line-color': '#475569',
+    'line-width': 0.9,
+    'line-opacity': 0.75,
   } })
 
-  // Route: soft shadow + white casing + rose core keeps it legible on bright and dimmed imagery.
+  map.addLayer({ id: 'senderos-calles', type: 'line', source: 'senderos', filter: IS_STREET, layout: round, paint: {
+    'line-width': ['match', ['get', 'highway'], ['primary', 'primary_link'], 2.4, ['secondary', 'secondary_link'], 1.9, 1.3],
+  } })
+  map.addLayer({ id: 'senderos-glow', type: 'line', source: 'senderos', filter: IS_PEDESTRIAN, layout: round, paint: {
+    'line-color': '#38bdf8', 'line-width': 8, 'line-blur': 6,
+  } })
+  map.addLayer({ id: 'senderos-casing', type: 'line', source: 'senderos', filter: IS_PEDESTRIAN, layout: round, paint: {
+    'line-color': '#ffffff', 'line-width': 3.2,
+  } })
+  map.addLayer({ id: 'senderos-core', type: 'line', source: 'senderos', filter: IS_PEDESTRIAN, layout: round, paint: {} })
+  map.addLayer({ id: 'senderos-nodos-halo', type: 'circle', source: 'senderos-nodos', minzoom: 17, paint: {
+    'circle-radius': 6, 'circle-color': '#38bdf8', 'circle-blur': 1, 'circle-pitch-alignment': 'map',
+  } })
+  map.addLayer({ id: 'senderos-nodos', type: 'circle', source: 'senderos-nodos', minzoom: 17, paint: {
+    'circle-radius': 2.2, 'circle-color': '#bae6fd', 'circle-stroke-color': '#0284c7', 'circle-stroke-width': 0.8, 'circle-pitch-alignment': 'map',
+  } })
+
+  // Route: soft shadow + white casing + rose core keeps it unmistakable over the sky-blue path network.
   map.addLayer({ id: 'ruta-sombra', type: 'line', source: 'ruta', layout: round, paint: {
-    'line-color': 'rgba(15, 23, 42, 0.35)', 'line-width': 14, 'line-blur': 5,
+    'line-color': 'rgba(15, 23, 42, 0.25)', 'line-width': 13, 'line-blur': 4,
   } })
   map.addLayer({ id: 'ruta-borde', type: 'line', source: 'ruta', layout: round, paint: {
-    'line-color': COLORS.routeCasing, 'line-width': ['match', ['get', 'tramo'], 'red', 10, 7],
+    'line-color': COLORS.routeCasing, 'line-width': ['match', ['get', 'tramo'], 'red', 9.5, 6.5],
   } })
   map.addLayer({ id: 'ruta-linea', type: 'line', source: 'ruta', filter: ['==', ['get', 'tramo'], 'red'], layout: round, paint: {
-    'line-color': COLORS.route, 'line-width': 5.5,
+    'line-color': COLORS.route, 'line-width': 5,
   } })
   map.addLayer({ id: 'ruta-conector', type: 'line', source: 'ruta', filter: ['==', ['get', 'tramo'], 'conector'], layout: { 'line-cap': 'round' }, paint: {
     'line-color': COLORS.route, 'line-width': 3, 'line-dasharray': [1, 1.4],
   } })
 
+  map.addLayer({ id: 'edificios-borde', type: 'line', source: 'edificios', paint: {
+    'line-color': '#334155', 'line-width': 1, 'line-opacity': 0.78,
+  } })
   map.addLayer({ id: 'edificios-3d', type: 'fill-extrusion', source: 'edificios', paint: {
     'fill-extrusion-color': buildingColor(null),
-    'fill-extrusion-height': ['*', ['to-number', ['get', 'pisos'], 1], 4.5],
+    'fill-extrusion-height': [
+      '*',
+      ['case', ['==', ['typeof', ['get', 'pisos']], 'null'], 1, ['max', 1, ['to-number', ['get', 'pisos'], 1]]],
+      4.5,
+    ],
     'fill-extrusion-base': 0,
-    'fill-extrusion-opacity': 0.92,
+    'fill-extrusion-opacity': 1,
     'fill-extrusion-vertical-gradient': true,
   } })
-  map.addLayer({ id: 'servicios', type: 'circle', source: 'servicios', paint: {
-    'circle-radius': 6,
-    'circle-color': ['match', ['get', 'tipo'], ['centro_medico', 'extintor'], '#e03131', '#0b1020'],
-    'circle-stroke-color': '#ffffff',
-    'circle-stroke-width': 3,
+  map.addLayer({ id: 'servicios-punto', type: 'circle', source: 'servicios_punto', paint: {
+    'circle-radius': ['interpolate', ['linear'], ['zoom'], 15, 4.2, 18, 6.4],
+    'circle-color': [
+      'match', ['get', 'tipo'],
+      ['clinic', 'doctors', 'pharmacy', 'dentist'], '#f29f8d',
+      ['library', 'theatre', 'studio', 'childcare'], '#9ecae8',
+      '#f7cba3',
+    ],
+    'circle-stroke-color': '#334155',
+    'circle-stroke-width': 1.4,
     'circle-pitch-alignment': 'map',
   } })
   map.addLayer({ id: 'edificios-labels', type: 'symbol', source: 'edificios', minzoom: 16.8, layout: {
-    'text-field': ['get', 'nombre'], 'text-font': ['Noto Sans Regular'], 'text-size': 11, 'text-offset': [0, 1.4],
-  }, paint: { 'text-halo-width': 1.4 } })
+    'text-field': ['get', 'nombre'],
+    'text-font': ['Noto Sans Regular'],
+    'text-size': 11,
+    'text-max-width': 9,
+    'text-offset': [0, 1.2],
+  }, paint: { 'text-halo-width': 1.6 } })
 
   applyTheme(map, theme)
 }
 
-/** Switches imagery brightness, path look and label contrast. Safe before the campus layers exist. */
+/** Switches background paper/dark tone, faint imagery opacity, path look and label contrast. */
 export function applyTheme(map: maplibregl.Map, theme: MapTheme) {
   const values = THEMES[theme]
   type PaintArgs = Parameters<maplibregl.Map['setPaintProperty']>
   const paint = (layer: string, property: PaintArgs[1], value: PaintArgs[2]) => {
     if (map.getLayer(layer)) map.setPaintProperty(layer, property, value)
   }
-  paint('imagery', 'raster-brightness-max', values.imageryBrightness)
+  paint('background', 'background-color', values.backgroundColor)
+  paint('imagery', 'raster-opacity', values.imageryOpacity)
+  paint('imagery', 'raster-brightness-max', values.imageryBrightnessMax)
+  paint('imagery', 'raster-saturation', values.imagerySaturation)
+  paint('senderos-calles', 'line-color', values.streetColor)
+  paint('senderos-casing', 'line-opacity', values.pathCasingOpacity)
   paint('senderos-core', 'line-color', values.pathColor)
   paint('senderos-core', 'line-width', values.pathWidth)
   paint('senderos-glow', 'line-opacity', values.pathGlowOpacity)
@@ -206,11 +287,22 @@ export function setRouteData(map: maplibregl.Map, route: Route | null) {
   source?.setData(route ? routeFeatures(route) : EMPTY_COLLECTION)
 }
 
-/** Adds one HTML marker per office and returns a function that highlights the active one. */
+/** Adds one HTML marker per office, staggering nearby markers horizontally so overlapping pills stay visible. */
 export function addOfficeMarkers(map: maplibregl.Map, offices: OfficeFeature[], onSelect: (office: OfficeFeature) => void) {
   const elements = new Map<string, HTMLElement>()
-  for (const office of offices) {
-    const sigla = String(office.properties.sigla ?? '')
+  const sorted = [...offices].sort((a, b) => a.geometry.coordinates[0] - b.geometry.coordinates[0])
+
+  sorted.forEach((office, index) => {
+    const key = String(office.properties.fid ?? office.properties.sigla ?? index)
+    const sigla = String(office.properties.sigla ?? office.properties.nombre ?? '')
+    const [lng, lat] = office.geometry.coordinates as LngLat
+    const closeNeighbors = sorted.filter(other => {
+      const [olng, olat] = other.geometry.coordinates
+      return Math.hypot(lng - olng, lat - olat) < 0.00035
+    })
+    const neighborIndex = closeNeighbors.indexOf(office)
+    const offsetX = closeNeighbors.length > 1 ? (neighborIndex - (closeNeighbors.length - 1) / 2) * 58 : 0
+
     const element = document.createElement('button')
     element.type = 'button'
     element.className = 'office-marker'
@@ -225,9 +317,11 @@ export function addOfficeMarkers(map: maplibregl.Map, offices: OfficeFeature[], 
       event.stopPropagation()
       onSelect(office)
     })
-    elements.set(sigla, element)
-    new maplibregl.Marker({ element, anchor: 'bottom' }).setLngLat(office.geometry.coordinates as LngLat).addTo(map)
-  }
-  return (activeSigla: string | null) =>
-    elements.forEach((element, sigla) => element.classList.toggle('is-active', sigla === activeSigla))
+    elements.set(key, element)
+    new maplibregl.Marker({ element, anchor: 'bottom', offset: [offsetX, 0] })
+      .setLngLat([lng, lat])
+      .addTo(map)
+  })
+  return (activeKey: string | null) =>
+    elements.forEach((element, key) => element.classList.toggle('is-active', key === activeKey))
 }

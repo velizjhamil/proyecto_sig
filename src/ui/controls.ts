@@ -6,16 +6,14 @@ import { ICONS } from './icons'
 
 const $ = (selector: string) => document.querySelector<HTMLButtonElement>(selector)!
 
-/** Header actions (home, day/night) and the floating map buttons (3D, recenter, fullscreen, locate). */
+/** Header theme toggle and floating map buttons (3D, recenter, fullscreen, GPS locate). */
 export function createMapControls(map: maplibregl.Map, mapCard: HTMLElement, { onLocate }: { onLocate: () => void }) {
   const themeButton = $('#theme-btn')
   const toggle3d = $('#toggle-3d')
   const fullscreen = $('#fullscreen')
   let theme: MapTheme = 'day'
 
-  const flyHome = () => map.flyTo({ ...HOME_VIEW, duration: 1400, essential: true })
-  $('#home-btn').addEventListener('click', flyHome)
-  $('#recenter').addEventListener('click', flyHome)
+  $('#recenter').addEventListener('click', () => map.flyTo({ ...HOME_VIEW, duration: 1400, essential: true }))
   $('#locate-fab').addEventListener('click', onLocate)
 
   themeButton.addEventListener('click', () => {
@@ -29,7 +27,7 @@ export function createMapControls(map: maplibregl.Map, mapCard: HTMLElement, { o
 
   toggle3d.addEventListener('click', () => {
     const to3d = map.getPitch() <= 5
-    map.easeTo({ pitch: to3d ? 60 : 0, bearing: to3d ? -20 : 0, duration: 900 })
+    map.easeTo({ pitch: to3d ? 55 : 0, bearing: to3d ? -15 : 0, duration: 900 })
   })
   map.on('pitchend', () => {
     const is3d = map.getPitch() > 5

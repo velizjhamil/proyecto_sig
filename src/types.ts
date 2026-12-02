@@ -4,29 +4,55 @@ import type { Feature, FeatureCollection, Geometry, LineString, Point } from 'ge
 export type LngLat = [number, number]
 export type Properties = Record<string, unknown>
 export type CampusCollection = FeatureCollection<Geometry, Properties>
-export type SourceName = 'areas_verdes' | 'edificios' | 'senderos' | 'acreditaciones' | 'servicios'
+export type SourceName =
+  | 'areas_verdes'
+  | 'edificios'
+  | 'senderos'
+  | 'acreditaciones'
+  | 'servicios_punto'
+  | 'servicios_poligono'
 export type CampusData = Record<SourceName, CampusCollection>
 
-/* Offices and services */
+/* Places, offices and services */
+export type PlaceKind = 'oficina' | 'edificio' | 'servicio' | 'area_verde'
+
 export interface OfficeProperties extends Properties {
+  fid?: number
   nombre?: string
   sigla?: string
   facultad?: string
   /** Name of the building that hosts the office; matches `edificios.nombre`. */
-  edificio?: string
+  edificio?: string | null
   piso?: number | string
   horario?: string
-  telefono?: string
+  telefono?: string | null
 }
 export type OfficeFeature = Feature<Point, OfficeProperties>
 
 export interface ServiceProperties extends Properties {
-  nombre?: string
-  /** e.g. `entrada`, `extintor`, `centro_medico`. */
+  fid?: number
+  nombre?: string | null
+  name?: string | null
+  /** OSM-style type in `servicios_punto` (e.g. `clinic`, `library`, `cafe`). */
   tipo?: string
+  /** OSM-style amenity in `servicios_poligono` (e.g. `parking`, `toilets`). */
+  amenity?: string
 }
 export type ServiceFeature = Feature<Geometry, ServiceProperties>
-export type EntranceFeature = Feature<Point, ServiceProperties>
+
+/** Unified searchable & routable destination across offices, buildings, services and green areas. */
+export interface CampusPlace {
+  id: string
+  kind: PlaceKind
+  title: string
+  subtitle: string
+  badge: string
+  coordinates: LngLat
+  properties: Properties
+  /** Matching `edificios.nombre` to highlight in 3D when selected. */
+  buildingName: string | null
+  officeSigla?: string
+}
 
 /* Routing */
 export interface GraphNode {
@@ -34,7 +60,7 @@ export interface GraphNode {
   coordinates: LngLat
 }
 
-/** Undirected weighted graph: shared path vertices are nodes, segment lengths in meters are weights. */
+/** Undirected weighted graph: shared path vertices are nodes, weighted edge costs + geometric lengths in meters. */
 export interface RoutingGraph {
   nodes: Map<string, GraphNode>
   edges: Map<string, Map<string, number>>
@@ -57,7 +83,7 @@ export interface NearbyService<P = Properties> {
   distanceMeters: number
 }
 
-export type OriginKind = 'gps' | 'mapa' | 'entrada'
+export type OriginKind = 'gps' | 'mapa' | 'campus'
 export interface Origin {
   coordinates: LngLat
   label: string
