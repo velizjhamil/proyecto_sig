@@ -49,8 +49,10 @@ export interface CampusPlace {
   badge: string
   coordinates: LngLat
   properties: Properties
-  /** Matching `edificios.nombre` to highlight in 3D when selected. */
+  /** Matching `edificios.fid` / `edificios.nombre` to highlight in 3D when selected. */
+  buildingFid?: number | null
   buildingName: string | null
+  isFaculty?: boolean
   officeSigla?: string
 }
 

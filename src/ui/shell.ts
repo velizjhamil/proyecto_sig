@@ -42,14 +42,18 @@ export function renderShell(root: HTMLElement) {
             <section id="route-card" class="route-card" aria-live="polite" aria-label="Resumen de la ruta" hidden></section>
           </section>
           <div class="filter-tabs" role="tablist" aria-label="Filtrar lugares">
-            <button class="filter-tab is-active" type="button" data-filter="all" role="tab" aria-selected="true">Todos</button>
-            <button class="filter-tab" type="button" data-filter="oficina" role="tab" aria-selected="false">Oficinas</button>
+            <button class="filter-tab is-active" type="button" data-filter="oficina" role="tab" aria-selected="true">Oficinas</button>
             <button class="filter-tab" type="button" data-filter="edificio" role="tab" aria-selected="false">Edificios</button>
-            <button class="filter-tab" type="button" data-filter="servicio" role="tab" aria-selected="false">Servicios</button>
+            <button class="filter-tab" type="button" data-filter="otros" role="tab" aria-selected="false">Otros ▾</button>
+          </div>
+          <div id="other-filters" class="subfilter-tabs" role="group" aria-label="Categorías en Otros" hidden>
+            <button class="subfilter-tab is-active" type="button" data-subfilter="all" aria-pressed="true">Todo</button>
+            <button class="subfilter-tab" type="button" data-subfilter="servicio" aria-pressed="false">Servicios</button>
+            <button class="subfilter-tab" type="button" data-subfilter="area_verde" aria-pressed="false">Áreas verdes</button>
           </div>
           <div class="list-header">
-            <h2 class="section-title">Lugares del campus</h2>
-            <span id="office-count" class="count-badge">0 lugares</span>
+            <h2 id="list-title" class="section-title">Oficinas de acreditación</h2>
+            <span id="office-count" class="count-badge">0 oficinas</span>
           </div>
         </div>
         <ul id="office-list" class="office-list" aria-live="polite"></ul>
@@ -66,6 +70,7 @@ export function renderShell(root: HTMLElement) {
         </nav>
         <footer class="legend" aria-label="Leyenda">
           <span class="legend-item"><i class="swatch swatch-office"></i>Oficina</span>
+          <span class="legend-item"><i class="swatch swatch-faculty"></i>Facultad</span>
           <span class="legend-item"><i class="swatch swatch-building"></i>Edificio</span>
           <span class="legend-item"><i class="swatch swatch-service"></i>Servicio</span>
           <span class="legend-item"><i class="swatch swatch-amenity"></i>Parqueo / Área</span>
