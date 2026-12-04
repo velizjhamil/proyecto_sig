@@ -1,11 +1,12 @@
 import { NEARBY_SERVICE_METERS, SERVICE_LABELS } from '../config'
 import { walkingMinutes } from '../routing/dijkstra'
 import type {
-  CampusPlace, NearbyService, NoticeAction, NoticeTone, Origin, Route, ServiceProperties,
+  CampusPlace, CampusSite, NearbyService, NoticeAction, NoticeTone, Origin, Route, ServiceProperties,
 } from '../types'
 import { ICONS } from './icons'
 
 export interface SidebarHandlers {
+  onSelectSite: (site: CampusSite) => void
   onSelectPlace: (place: CampusPlace) => void
   onRoutePlace: (place: CampusPlace) => void
   onLocate: () => void
@@ -34,15 +35,16 @@ function element<K extends keyof HTMLElementTagNameMap>(tag: K, className: strin
 }
 
 function serviceGroup(tipo: string): string {
-  if (['clinic', 'doctors', 'pharmacy', 'dentist'].includes(tipo)) return 'health'
-  if (['library', 'theatre', 'studio', 'childcare'].includes(tipo)) return 'academic'
+  if (['clinic', 'hospital', 'doctors', 'pharmacy', 'dentist'].includes(tipo)) return 'health'
+  if (['library', 'theatre', 'studio', 'childcare', 'school'].includes(tipo)) return 'academic'
   return 'general'
 }
 
-/** Side panel: search, office-first category filters, place list, walking-route controls and route summary. */
+/** Side panel: campus/province selector, search, office-first filters, place list and route summary. */
 export function createSidebar(handlers: SidebarHandlers) {
   const panel = $('#panel')
   const toggle = $<HTMLButtonElement>('#panel-toggle')
+  const siteSelect = $<HTMLSelectElement>('#site-select')
   const input = $<HTMLInputElement>('#search-input')
   const list = $<HTMLUListElement>('#office-list')
   const listTitle = $('#list-title')
@@ -57,10 +59,37 @@ export function createSidebar(handlers: SidebarHandlers) {
   const filterTabs = document.querySelectorAll<HTMLButtonElement>('.filter-tab')
   const subfilterTabs = document.querySelectorAll<HTMLButtonElement>('.subfilter-tab')
 
+  let sites: CampusSite[] = []
+  let activeSiteId = 'central'
   let places: CampusPlace[] = []
   let activeId: string | null = null
   let activeFilter: PrimaryFilter = 'oficina'
   let activeSubfilter: OtherSubfilter = 'all'
+
+  siteSelect.addEventListener('change', () => {
+    const selected = sites.find(site => site.id === siteSelect.value)
+    if (!selected) return
+    activeSiteId = selected.id
+    renderList()
+    handlers.onSelectSite(selected)
+  })
+
+  function setSites(nextSites: CampusSite[]) {
+    sites = nextSites
+    siteSelect.replaceChildren(...nextSites.map(site => {
+      const option = document.createElement('option')
+      option.value = site.id
+      option.textContent = site.name
+      return option
+    }))
+    if (nextSites.length) activeSiteId = nextSites[0].id
+  }
+
+  function setActiveSite(siteId: string) {
+    activeSiteId = siteId
+    siteSelect.value = siteId
+    renderList()
+  }
 
   /* Panel visibility */
   const isOpen = () => !panel.classList.contains('is-hidden')
@@ -118,7 +147,8 @@ export function createSidebar(handlers: SidebarHandlers) {
     const matchesQuery = (place: CampusPlace) =>
       !query || [place.title, place.subtitle, place.badge].some(value => normalize(value).includes(query))
 
-    const matches = places.filter(place => matchesCategory(place) && matchesQuery(place))
+    const sitePlaces = places.filter(place => place.siteId === activeSiteId)
+    const matches = sitePlaces.filter(place => matchesCategory(place) && matchesQuery(place))
     const unit = activeFilter === 'oficina'
       ? (matches.length === 1 ? 'oficina' : 'oficinas')
       : (matches.length === 1 ? 'lugar' : 'lugares')
@@ -126,8 +156,8 @@ export function createSidebar(handlers: SidebarHandlers) {
 
     if (!matches.length) {
       const empty = element('li', 'empty', 'Sin resultados en esta categoría')
-      if (query && activeFilter !== 'all' && places.some(matchesQuery)) {
-        const showAll = element('button', 'empty-action', 'Buscar en todo el campus')
+      if (query && activeFilter !== 'all' && sitePlaces.some(matchesQuery)) {
+        const showAll = element('button', 'empty-action', 'Buscar en toda la sede')
         showAll.type = 'button'
         showAll.addEventListener('click', () => setFilter('all'))
         empty.append(showAll)
@@ -281,6 +311,8 @@ export function createSidebar(handlers: SidebarHandlers) {
   return {
     isOpen,
     setOpen,
+    setSites,
+    setActiveSite,
     setPlaces(next: CampusPlace[]) { places = next; renderList() },
     setActive,
     setLocating,

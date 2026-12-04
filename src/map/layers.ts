@@ -135,7 +135,7 @@ const hasProp = (prop: string): ExpressionSpecification => [
   ['!=', ['get', prop], ''],
 ]
 
-/** Warm cream-yellow building family, with a richer golden-amber tone for faculty buildings (`facultad` / `sigla_facultad`). */
+/** Visual hierarchy: selected > faculty > categorized > named campus buildings (warm cream) > unnamed urban filler (muted gray). */
 const buildingColor = (selectedFid: number | null, selectedName: string | null): ExpressionSpecification => [
   'case',
   selectedFid != null
@@ -145,6 +145,14 @@ const buildingColor = (selectedFid: number | null, selectedName: string | null):
   ['any', hasProp('facultad'), hasProp('sigla_facultad'), ['==', ['get', 'categoria'], 'faculty']], '#f2c75c',
   ['==', ['get', 'categoria'], 'administration'], '#f6dca0',
   ['==', ['get', 'categoria'], 'laboratory'], '#eae4b2',
+  ['!', hasProp('nombre')], [
+    'match',
+    ['%', ['coalesce', ['to-number', ['get', 'fid'], 0], 0], 4],
+    0, '#e5e7ec',
+    1, '#dfe2e8',
+    2, '#dadde4',
+    '#e8eaef',
+  ],
   [
     'match',
     ['%', ['coalesce', ['to-number', ['get', 'fid'], 0], 0], 4],
@@ -223,9 +231,14 @@ export function addCampusLayers(map: maplibregl.Map, data: CampusData, theme: Ma
   map.addLayer({ id: 'edificios-3d', type: 'fill-extrusion', source: 'edificios', paint: {
     'fill-extrusion-color': buildingColor(null, null),
     'fill-extrusion-height': [
-      '*',
-      ['case', ['==', ['typeof', ['get', 'pisos']], 'null'], 1, ['max', 1, ['to-number', ['get', 'pisos'], 1]]],
-      4.5,
+      'case',
+      ['!', hasProp('nombre')],
+      3.5,
+      [
+        '*',
+        ['case', ['==', ['typeof', ['get', 'pisos']], 'null'], 1, ['max', 1, ['to-number', ['get', 'pisos'], 1]]],
+        4.5,
+      ],
     ],
     'fill-extrusion-base': 0,
     'fill-extrusion-opacity': 1,
@@ -235,8 +248,8 @@ export function addCampusLayers(map: maplibregl.Map, data: CampusData, theme: Ma
     'circle-radius': ['interpolate', ['linear'], ['zoom'], 15, 4.2, 18, 6.4],
     'circle-color': [
       'match', ['get', 'tipo'],
-      ['clinic', 'doctors', 'pharmacy', 'dentist'], '#f29f8d',
-      ['library', 'theatre', 'studio', 'childcare'], '#9ecae8',
+      ['clinic', 'hospital', 'doctors', 'pharmacy', 'dentist'], '#f29f8d',
+      ['library', 'theatre', 'studio', 'childcare', 'school'], '#9ecae8',
       '#f7cba3',
     ],
     'circle-stroke-color': '#334155',

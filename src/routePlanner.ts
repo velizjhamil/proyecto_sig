@@ -1,9 +1,7 @@
 import * as maplibregl from 'maplibre-gl'
 import { bbox, distance, point } from '@turf/turf'
 import {
-  CAMPUS_CENTER,
-  CAMPUS_FALLBACK_ORIGIN,
-  MAX_METERS_FROM_CAMPUS,
+  CAMPUS_SITES,
   NEARBY_SERVICE_METERS,
   NEARBY_SERVICE_TYPES,
 } from './config'
@@ -11,29 +9,41 @@ import { setRouteData } from './map/layers'
 import { computeRoute, servicesNearRoute } from './routing/dijkstra'
 import { isMobile } from './ui/shell'
 import type { Sidebar } from './ui/sidebar'
-import type { CampusPlace, LngLat, Origin, OriginKind, Route, RoutingGraph, ServiceFeature } from './types'
+import type { CampusPlace, CampusSite, LngLat, Origin, OriginKind, Route, RoutingGraph, ServiceFeature } from './types'
 
 interface PlannerHooks {
   closePopup: () => void
   selectPlace: (place: CampusPlace | null) => void
+  onSiteDetected?: (site: CampusSite) => void
+}
+
+function nearestSite(coordinates: LngLat): { site: CampusSite; meters: number } {
+  const target = point(coordinates)
+  let best = { site: CAMPUS_SITES[0], meters: Infinity }
+  for (const site of CAMPUS_SITES) {
+    const meters = distance(target, point(site.center), { units: 'meters' })
+    if (meters < best.meters) best = { site, meters }
+  }
+  return best
 }
 
 /** Walking-route state machine: origin (GPS, map pick or campus fallback), destination place and the drawn route. */
 export function createRoutePlanner(map: maplibregl.Map, sidebar: Sidebar, hooks: PlannerHooks) {
   let graph: RoutingGraph | null = null
   let services: ServiceFeature[] = []
+  let activeSite: CampusSite = CAMPUS_SITES[0]
   let origin: Origin | null = null
   let destination: CampusPlace | null = null
   let picking = false
   let originMarker: maplibregl.Marker | null = null
 
-  const useFallbackOrigin = {
-    label: 'Probar desde el campus (Vicerrectorado)',
+  const fallbackForSite = (site: CampusSite) => ({
+    label: `Probar desde ${site.name}`,
     onClick: () => {
       setPicking(false)
-      setOrigin(CAMPUS_FALLBACK_ORIGIN.coordinates, CAMPUS_FALLBACK_ORIGIN.label, 'campus')
+      setOrigin(site.fallbackOrigin.coordinates, site.fallbackOrigin.label, 'campus')
     },
-  }
+  })
 
   /** Draws (or moves) the pulsing marker; GPS fixes are blue, simulated origins are cyan. */
   function placeOriginMarker(coordinates: LngLat, label: string, kind: OriginKind) {
@@ -49,18 +59,26 @@ export function createRoutePlanner(map: maplibregl.Map, sidebar: Sidebar, hooks:
   }
 
   function setOrigin(coordinates: LngLat, label: string, kind: OriginKind) {
-    const metersFromCampus = distance(point(coordinates), point(CAMPUS_CENTER), { units: 'meters' })
-    if (metersFromCampus > MAX_METERS_FROM_CAMPUS) {
-      const km = (metersFromCampus / 1000).toLocaleString('es-BO', { maximumFractionDigits: 1 })
+    const { site, meters } = nearestSite(coordinates)
+    if (meters > site.radiusMeters) {
+      const km = (meters / 1000).toLocaleString('es-BO', { maximumFractionDigits: 1 })
       if (kind === 'gps') {
         // Keep the real position visible even though the campus path network cannot route from it.
         placeOriginMarker(coordinates, label, kind)
         map.flyTo({ center: coordinates, zoom: 15, pitch: 0, bearing: 0, duration: 1400, essential: true })
-        sidebar.showNotice(`Te encontramos a ${km} km del campus: fuera del alcance de los senderos.`, 'warning', useFallbackOrigin)
+        sidebar.showNotice(
+          `Te encontramos a ${km} km de la sede más cercana: fuera del alcance de los senderos.`,
+          'warning',
+          fallbackForSite(activeSite),
+        )
       } else {
-        sidebar.showNotice(`Ese punto está a ${km} km del campus. Elige un punto dentro del campus.`, 'warning')
+        sidebar.showNotice(`Ese punto está a ${km} km de la sede más cercana. Elige un punto dentro del campus.`, 'warning')
       }
       return
+    }
+    if (site.id !== activeSite.id) {
+      activeSite = site
+      hooks.onSiteDetected?.(site)
     }
     origin = { coordinates, label, kind }
     placeOriginMarker(coordinates, label, kind)
@@ -77,11 +95,11 @@ export function createRoutePlanner(map: maplibregl.Map, sidebar: Sidebar, hooks:
 
   function locateUser() {
     if (!('geolocation' in navigator)) {
-      sidebar.showNotice('Tu navegador no permite obtener la ubicación. Elige un punto en el mapa.', 'warning', useFallbackOrigin)
+      sidebar.showNotice('Tu navegador no permite obtener la ubicación. Elige un punto en el mapa.', 'warning', fallbackForSite(activeSite))
       return
     }
     if (!window.isSecureContext) {
-      sidebar.showNotice('La ubicación solo funciona con HTTPS o en localhost.', 'warning', useFallbackOrigin)
+      sidebar.showNotice('La ubicación solo funciona con HTTPS o en localhost.', 'warning', fallbackForSite(activeSite))
       return
     }
     setPicking(false)
@@ -100,7 +118,7 @@ export function createRoutePlanner(map: maplibregl.Map, sidebar: Sidebar, hooks:
           [error.POSITION_UNAVAILABLE]: 'Ubicación no disponible: el dispositivo no pudo determinar dónde estás.',
           [error.TIMEOUT]: 'Tiempo agotado: la búsqueda de ubicación tardó más de 10 segundos.',
         }
-        sidebar.showNotice(reasons[error.code] ?? `No se pudo obtener tu ubicación (${error.message}).`, 'warning', useFallbackOrigin)
+        sidebar.showNotice(reasons[error.code] ?? `No se pudo obtener tu ubicación (${error.message}).`, 'warning', fallbackForSite(activeSite))
       },
       // Network/Wi-Fi positioning answers fast on laptops and desktops without GPS.
       { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 },
@@ -145,7 +163,17 @@ export function createRoutePlanner(map: maplibregl.Map, sidebar: Sidebar, hooks:
     }
     const route = computeRoute(graph, origin.coordinates, destination.coordinates)
     if (!route) {
-      sidebar.showNotice('No se encontró un camino por los senderos entre esos puntos.', 'warning')
+      const originSite = nearestSite(origin.coordinates).site
+      const destSite = CAMPUS_SITES.find(site => site.id === destination?.siteId) ?? activeSite
+      if (originSite.id !== destSite.id) {
+        sidebar.showNotice(
+          `El origen está en ${originSite.name} y el destino en ${destSite.name}.`,
+          'warning',
+          fallbackForSite(destSite),
+        )
+      } else {
+        sidebar.showNotice('No se encontró un camino por los senderos entre esos puntos.', 'warning')
+      }
       return
     }
     const nearby = servicesNearRoute(route, services, NEARBY_SERVICE_TYPES, NEARBY_SERVICE_METERS)
@@ -199,6 +227,8 @@ export function createRoutePlanner(map: maplibregl.Map, sidebar: Sidebar, hooks:
 
   return {
     setNetwork,
+    setSite(site: CampusSite) { activeSite = site },
+    getSite: () => activeSite,
     routeTo,
     clearRoute,
     locateUser,

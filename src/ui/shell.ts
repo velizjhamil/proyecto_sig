@@ -20,6 +20,10 @@ export function renderShell(root: HTMLElement) {
     <div class="layout">
       <aside id="panel" class="panel card" aria-label="Lugares del Campus">
         <div class="panel-fixed">
+          <div class="site-bar">
+            <label class="site-label" for="site-select">${ICONS.pin}<span>Sede</span></label>
+            <select id="site-select" class="site-select" aria-label="Seleccionar sede o provincia"></select>
+          </div>
           <div class="search-box">
             ${ICONS.search}
             <label class="sr-only" for="search-input">Buscar oficina, edificio o servicio</label>
