@@ -14,6 +14,18 @@ export const CAMPUS_SITES: CampusSite[] = [
     },
   },
   {
+    id: 'fca',
+    name: 'FCA · El Vallecito',
+    province: 'El Vallecito (Santa Cruz)',
+    center: [-63.14837, -17.6992],
+    zoom: 16.4,
+    radiusMeters: 1500,
+    fallbackOrigin: {
+      coordinates: [-63.14812, -17.6994],
+      label: 'Sede FCA (El Vallecito)',
+    },
+  },
+  {
     id: 'finor',
     name: 'FINOR · Montero',
     province: 'Obispo Santistevan (Montero)',
@@ -89,6 +101,9 @@ export const CAMPUS_SITES: CampusSite[] = [
 
 export const CAMPUS_CENTER: LngLat = CAMPUS_SITES[0].center
 export const HOME_VIEW = { center: CAMPUS_CENTER, zoom: CAMPUS_SITES[0].zoom, pitch: 55, bearing: -15 }
+
+/** Maximum straight-line snap distance between an origin/destination and the path network. */
+export const MAX_CONNECTOR_METERS = 250
 
 export const NEARBY_SERVICE_TYPES = ['clinic', 'hospital', 'doctors', 'pharmacy', 'dentist', 'library', 'bank', 'atm', 'police']
 export const NEARBY_SERVICE_METERS = 80

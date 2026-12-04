@@ -2,6 +2,7 @@ import * as maplibregl from 'maplibre-gl'
 import { bbox, distance, point } from '@turf/turf'
 import {
   CAMPUS_SITES,
+  MAX_CONNECTOR_METERS,
   NEARBY_SERVICE_METERS,
   NEARBY_SERVICE_TYPES,
 } from './config'
@@ -172,7 +173,10 @@ export function createRoutePlanner(map: maplibregl.Map, sidebar: Sidebar, hooks:
           fallbackForSite(destSite),
         )
       } else {
-        sidebar.showNotice('No se encontró un camino por los senderos entre esos puntos.', 'warning')
+        sidebar.showNotice(
+          `El punto quedó a más de ${MAX_CONNECTOR_METERS} m de un sendero o calle conectada. Elige un punto más cercano a la red.`,
+          'warning',
+        )
       }
       return
     }
