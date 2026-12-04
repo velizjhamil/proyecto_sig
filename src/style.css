@@ -67,7 +67,22 @@ svg { fill: currentColor; }
   transition: transform 0.3s var(--ease), opacity 0.24s ease, visibility 0.3s;
 }
 .panel.is-hidden { transform: translateX(calc(-100% - var(--gap) * 2)); opacity: 0; visibility: hidden; pointer-events: none; }
-.panel-fixed { flex: none; display: flex; flex-direction: column; gap: 12px; }
+.panel-fixed { flex: none; display: flex; flex-direction: column; gap: 11px; }
+.site-bar {
+  display: flex; align-items: center; gap: 8px; padding: 6px 10px;
+  border-radius: 12px; background: var(--accent-soft); border: 1px solid #c7d4f5;
+}
+.site-label {
+  flex: none; display: inline-flex; align-items: center; gap: 5px;
+  font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--navy);
+}
+.site-label svg { width: 14px; height: 14px; }
+.site-select {
+  flex: 1; min-width: 0; padding: 4px 6px; border: 0; border-radius: 8px;
+  font: inherit; font-size: 0.82rem; font-weight: 700; color: var(--navy);
+  background: #fff; cursor: pointer; outline: none;
+}
+.site-select:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
 .section-title { margin: 0; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--navy); }
 
 .search-box { position: relative; flex: none; }

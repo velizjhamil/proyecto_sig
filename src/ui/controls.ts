@@ -1,5 +1,4 @@
 import type * as maplibregl from 'maplibre-gl'
-import { HOME_VIEW } from '../config'
 import { applyTheme } from '../map/layers'
 import type { MapTheme } from '../types'
 import { ICONS } from './icons'
@@ -7,13 +6,17 @@ import { ICONS } from './icons'
 const $ = (selector: string) => document.querySelector<HTMLButtonElement>(selector)!
 
 /** Header theme toggle and floating map buttons (3D, recenter, fullscreen, GPS locate). */
-export function createMapControls(map: maplibregl.Map, mapCard: HTMLElement, { onLocate }: { onLocate: () => void }) {
+export function createMapControls(
+  map: maplibregl.Map,
+  mapCard: HTMLElement,
+  { onLocate, onRecenter }: { onLocate: () => void; onRecenter: () => void },
+) {
   const themeButton = $('#theme-btn')
   const toggle3d = $('#toggle-3d')
   const fullscreen = $('#fullscreen')
   let theme: MapTheme = 'day'
 
-  $('#recenter').addEventListener('click', () => map.flyTo({ ...HOME_VIEW, duration: 1400, essential: true }))
+  $('#recenter').addEventListener('click', onRecenter)
   $('#locate-fab').addEventListener('click', onLocate)
 
   themeButton.addEventListener('click', () => {

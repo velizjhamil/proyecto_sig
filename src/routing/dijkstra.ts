@@ -12,6 +12,7 @@ const HIGHWAY_PENALTIES: Record<string, number> = {
   steps: 1.05,
   pedestrian: 1,
   cycleway: 1.15,
+  track: 1.3,
   service: 1.5,
   residential: 1.6,
   tertiary: 2.2,
@@ -20,15 +21,22 @@ const HIGHWAY_PENALTIES: Record<string, number> = {
   secondary_link: 3,
   primary: 4.5,
   primary_link: 4.5,
+  trunk: 5,
+  trunk_link: 5,
 }
+
+const MIN_COMPONENT_NODES = 10
 
 const keyOf = ([lng, lat]: Position) => `${lng.toFixed(7)},${lat.toFixed(7)}`
 const samePosition = (a: Position, b: Position) => keyOf(a) === keyOf(b)
 
-/** Keeps only the largest connected component so nearestNode never snaps to an isolated stub. */
-function largestConnectedComponent(nodes: Map<string, GraphNode>, edges: Map<string, Map<string, number>>): RoutingGraph {
+/** Keeps every significant connected component (one per campus/province) while pruning tiny isolated stubs. */
+function keepCampusComponents(nodes: Map<string, GraphNode>, edges: Map<string, Map<string, number>>): RoutingGraph {
   const visited = new Set<string>()
-  let bestComponent: string[] = []
+  const filteredNodes = new Map<string, GraphNode>()
+  const filteredEdges = new Map<string, Map<string, number>>()
+  const components = new Map<string, number>()
+  let componentIndex = 0
 
   for (const startId of nodes.keys()) {
     if (visited.has(startId)) continue
@@ -45,17 +53,15 @@ function largestConnectedComponent(nodes: Map<string, GraphNode>, edges: Map<str
         }
       }
     }
-    if (component.length > bestComponent.length) bestComponent = component
+    if (component.length < MIN_COMPONENT_NODES) continue
+    componentIndex += 1
+    for (const id of component) {
+      filteredNodes.set(id, nodes.get(id)!)
+      filteredEdges.set(id, edges.get(id)!)
+      components.set(id, componentIndex)
+    }
   }
-
-  const keep = new Set(bestComponent)
-  const filteredNodes = new Map<string, GraphNode>()
-  const filteredEdges = new Map<string, Map<string, number>>()
-  for (const id of keep) {
-    filteredNodes.set(id, nodes.get(id)!)
-    filteredEdges.set(id, edges.get(id)!)
-  }
-  return { nodes: filteredNodes, edges: filteredEdges }
+  return { nodes: filteredNodes, edges: filteredEdges, components }
 }
 
 export function buildGraph(paths: FeatureCollection<Geometry>): RoutingGraph {
@@ -92,7 +98,7 @@ export function buildGraph(paths: FeatureCollection<Geometry>): RoutingGraph {
       }
     }
   }
-  return largestConnectedComponent(nodes, edges)
+  return keepCampusComponents(nodes, edges)
 }
 
 export function nearestNode(graph: RoutingGraph, coordinates: LngLat) {
@@ -178,6 +184,7 @@ export function computeRoute(graph: RoutingGraph, origin: LngLat, destination: L
   const start = nearestNode(graph, origin)
   const end = nearestNode(graph, destination)
   if (!start || !end) return null
+  if (graph.components.get(start.node.id) !== graph.components.get(end.node.id)) return null
   const ids = dijkstra(graph, start.node.id, end.node.id)
   if (!ids) return null
 

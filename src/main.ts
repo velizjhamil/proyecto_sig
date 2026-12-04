@@ -4,13 +4,13 @@ import * as maplibregl from 'maplibre-gl'
 // MapLibre 6 loads its worker from a separate file that Vite does not bundle on its own.
 // Without it, GeoJSON sources are never parsed and no vector layer renders.
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
-import { booleanPointInPolygon, point, pointOnFeature } from '@turf/turf'
+import { booleanPointInPolygon, distance, point, pointOnFeature } from '@turf/turf'
 import type { Feature, MultiPolygon, Polygon } from 'geojson'
-import { CATEGORY_LABELS, HOME_VIEW, SERVICE_LABELS } from './config'
+import { CAMPUS_SITES, CATEGORY_LABELS, HOME_VIEW, SERVICE_LABELS } from './config'
 import { BASE_STYLE, INTERACTIVE_LAYERS, addCampusLayers, addOfficeMarkers, highlightBuilding, loadCampusData } from './map/layers'
 import { createRoutePlanner } from './routePlanner'
 import { buildGraph } from './routing/dijkstra'
-import type { CampusData, CampusPlace, LngLat, OfficeFeature, Properties } from './types'
+import type { CampusData, CampusPlace, CampusSite, LngLat, OfficeFeature, Properties } from './types'
 import { createMapControls } from './ui/controls'
 import { createPopupContent, resolveFeatureTitle } from './ui/popup'
 import { isMobile, renderShell } from './ui/shell'
@@ -28,6 +28,20 @@ new ResizeObserver(() => map.resize()).observe(mapCard)
 const popup = new maplibregl.Popup({ className: 'light-popup', maxWidth: '320px', offset: 14 })
 let places: CampusPlace[] = []
 let setActiveMarker: (key: string | null) => void = () => {}
+
+function nearestSiteId(coordinates: LngLat): string {
+  const target = point(coordinates)
+  let bestId = CAMPUS_SITES[0].id
+  let bestDistance = Infinity
+  for (const site of CAMPUS_SITES) {
+    const meters = distance(target, point(site.center), { units: 'meters' })
+    if (meters < bestDistance) {
+      bestDistance = meters
+      bestId = site.id
+    }
+  }
+  return bestId
+}
 
 function resolveHostBuilding(office: OfficeFeature, buildings: Feature[]): { fid: number | null; name: string | null } {
   const explicit = office.properties.edificio
@@ -62,13 +76,15 @@ function buildCampusPlaces(data: CampusData): CampusPlace[] {
     const hostBuilding = resolveHostBuilding(office, buildings)
     const floor = office.properties.piso != null ? `Piso ${office.properties.piso}` : ''
     const subtitleParts = [floor, hostBuilding.name ?? office.properties.edificio ?? ''].filter(Boolean)
+    const coords = office.geometry.coordinates as LngLat
     result.push({
       id: `oficina:${markerKey}`,
       kind: 'oficina',
+      siteId: nearestSiteId(coords),
       title: String(office.properties.nombre ?? (sigla || 'Oficina de acreditación')),
       subtitle: subtitleParts.join(' · ') || 'Oficina de acreditación',
       badge: sigla || 'OFIC',
-      coordinates: office.geometry.coordinates as LngLat,
+      coordinates: coords,
       properties: office.properties,
       buildingFid: hostBuilding.fid,
       buildingName: hostBuilding.name,
@@ -92,6 +108,7 @@ function buildCampusPlaces(data: CampusData): CampusPlace[] {
     result.push({
       id: `edificio:${fid ?? index}`,
       kind: 'edificio',
+      siteId: nearestSiteId(center),
       title: nombre,
       subtitle,
       badge,
@@ -109,13 +126,15 @@ function buildCampusPlaces(data: CampusData): CampusPlace[] {
     const tipo = String(props.tipo ?? '')
     const typeLabel = SERVICE_LABELS[tipo] ?? tipo.replaceAll('_', ' ')
     const title = resolveFeatureTitle(props, typeLabel || 'Servicio')
+    const coords = feature.geometry.coordinates as LngLat
     result.push({
       id: `servicio-pt:${props.fid ?? index}`,
       kind: 'servicio',
+      siteId: nearestSiteId(coords),
       title,
       subtitle: typeLabel || 'Servicio del campus',
       badge: 'SERV',
-      coordinates: feature.geometry.coordinates as LngLat,
+      coordinates: coords,
       properties: props,
       buildingName: null,
     })
@@ -132,6 +151,7 @@ function buildCampusPlaces(data: CampusData): CampusPlace[] {
     result.push({
       id: `servicio-poly:${props.fid ?? index}`,
       kind: 'servicio',
+      siteId: nearestSiteId(center),
       title,
       subtitle: amenityLabel || 'Servicio del campus',
       badge: amenity === 'parking' ? 'PARQ' : 'SERV',
@@ -150,6 +170,7 @@ function buildCampusPlaces(data: CampusData): CampusPlace[] {
     result.push({
       id: `area:${props.fid ?? index}`,
       kind: 'area_verde',
+      siteId: nearestSiteId(center),
       title,
       subtitle: CATEGORY_LABELS[tipo] ?? 'Área verde',
       badge: tipo === 'cancha' ? 'CANCHA' : 'VERDE',
@@ -197,15 +218,42 @@ function openPlace(place: CampusPlace) {
   if (isMobile()) sidebar.setOpen(false)
 }
 
+function flyToSite(site: CampusSite) {
+  const leftPadding = !isMobile() && sidebar.isOpen() ? 370 : 0
+  map.flyTo({
+    center: site.center,
+    zoom: site.zoom,
+    pitch: 55,
+    bearing: -15,
+    padding: { top: 0, bottom: 0, left: leftPadding, right: 0 },
+    duration: 1400,
+    essential: true,
+  })
+}
+
 const sidebar = createSidebar({
+  onSelectSite: site => {
+    popup.remove()
+    selectPlace(null)
+    planner.setSite(site)
+    flyToSite(site)
+  },
   onSelectPlace: openPlace,
   onRoutePlace: place => planner.routeTo(place),
   onLocate: () => planner.locateUser(),
   onTogglePick: () => planner.togglePicking(),
   onClearRoute: () => planner.clearRoute(),
 })
-const planner = createRoutePlanner(map, sidebar, { closePopup: () => popup.remove(), selectPlace })
-const controls = createMapControls(map, mapCard, { onLocate: () => planner.locateUser() })
+sidebar.setSites(CAMPUS_SITES)
+const planner = createRoutePlanner(map, sidebar, {
+  closePopup: () => popup.remove(),
+  selectPlace,
+  onSiteDetected: site => sidebar.setActiveSite(site.id),
+})
+const controls = createMapControls(map, mapCard, {
+  onLocate: () => planner.locateUser(),
+  onRecenter: () => flyToSite(planner.getSite()),
+})
 popup.on('close', () => selectPlace(null))
 if (isMobile()) sidebar.setOpen(false)
 
@@ -256,6 +304,7 @@ map.on('load', async () => {
       const place: CampusPlace = matched ?? {
         id: `map:${layerId}:${fid ?? clickLngLat.join(',')}`,
         kind: layerId === 'edificios-3d' ? 'edificio' : layerId === 'areas-verdes' ? 'area_verde' : 'servicio',
+        siteId: nearestSiteId(clickLngLat),
         title: resolveFeatureTitle(props),
         subtitle: '',
         badge: layerId === 'edificios-3d' ? 'EDIF' : layerId === 'areas-verdes' ? 'ÁREA' : 'SERV',

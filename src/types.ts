@@ -40,10 +40,23 @@ export interface ServiceProperties extends Properties {
 }
 export type ServiceFeature = Feature<Geometry, ServiceProperties>
 
+/** Campus or regional branch (`sede`). */
+export interface CampusSite {
+  id: string
+  name: string
+  province: string
+  center: LngLat
+  zoom: number
+  /** Walking-route radius around this campus center in meters. */
+  radiusMeters: number
+  fallbackOrigin: { coordinates: LngLat; label: string }
+}
+
 /** Unified searchable & routable destination across offices, buildings, services and green areas. */
 export interface CampusPlace {
   id: string
   kind: PlaceKind
+  siteId: string
   title: string
   subtitle: string
   badge: string
@@ -62,10 +75,11 @@ export interface GraphNode {
   coordinates: LngLat
 }
 
-/** Undirected weighted graph: shared path vertices are nodes, weighted edge costs + geometric lengths in meters. */
+/** Undirected weighted graph: shared path vertices are nodes, weighted edge costs + connected component ids. */
 export interface RoutingGraph {
   nodes: Map<string, GraphNode>
   edges: Map<string, Map<string, number>>
+  components: Map<string, number>
 }
 
 export interface Route {

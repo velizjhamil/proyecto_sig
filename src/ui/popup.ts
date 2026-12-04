@@ -13,6 +13,7 @@ const LABELS: Record<string, string> = {
   pisos: 'Pisos',
   horario: 'Horario',
   telefono: 'Teléfono',
+  provincia: 'Provincia',
   categoria: 'Categoría',
   superficie_m2: 'Superficie (m²)',
   tipo: 'Tipo',
