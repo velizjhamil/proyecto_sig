@@ -29,14 +29,25 @@ const popup = new maplibregl.Popup({ className: 'light-popup', maxWidth: '320px'
 let places: CampusPlace[] = []
 let setActiveMarker: (key: string | null) => void = () => {}
 
-function resolveHostBuilding(office: OfficeFeature, buildings: Feature[]): string | null {
+function resolveHostBuilding(office: OfficeFeature, buildings: Feature[]): { fid: number | null; name: string | null } {
   const explicit = office.properties.edificio
-  if (explicit && buildings.some(b => b.properties?.nombre === explicit)) return explicit
+  if (explicit) {
+    const match = buildings.find(b => b.properties?.nombre === explicit)
+    if (match) {
+      return {
+        fid: typeof match.properties?.fid === 'number' ? match.properties.fid : null,
+        name: String(match.properties?.nombre ?? explicit),
+      }
+    }
+  }
   const officePoint = point(office.geometry.coordinates)
   const container = buildings.find(b =>
     (b.geometry?.type === 'Polygon' || b.geometry?.type === 'MultiPolygon')
     && booleanPointInPolygon(officePoint, b as Feature<Polygon | MultiPolygon>))
-  return container?.properties?.nombre ? String(container.properties.nombre) : null
+  return {
+    fid: typeof container?.properties?.fid === 'number' ? container.properties.fid : null,
+    name: container?.properties?.nombre ? String(container.properties.nombre) : null,
+  }
 }
 
 function buildCampusPlaces(data: CampusData): CampusPlace[] {
@@ -46,40 +57,49 @@ function buildCampusPlaces(data: CampusData): CampusPlace[] {
   data.acreditaciones.features.forEach((feature, index) => {
     if (feature.geometry?.type !== 'Point') return
     const office = feature as OfficeFeature
-    const sigla = String(office.properties.sigla ?? office.properties.nombre ?? '')
+    const sigla = office.properties.sigla != null ? String(office.properties.sigla).trim() : ''
     const markerKey = String(office.properties.fid ?? office.properties.sigla ?? index)
     const hostBuilding = resolveHostBuilding(office, buildings)
     const floor = office.properties.piso != null ? `Piso ${office.properties.piso}` : ''
-    const subtitleParts = [floor, hostBuilding ?? office.properties.edificio ?? ''].filter(Boolean)
+    const subtitleParts = [floor, hostBuilding.name ?? office.properties.edificio ?? ''].filter(Boolean)
     result.push({
       id: `oficina:${markerKey}`,
       kind: 'oficina',
-      title: String(office.properties.nombre ?? sigla),
+      title: String(office.properties.nombre ?? (sigla || 'Oficina de acreditación')),
       subtitle: subtitleParts.join(' · ') || 'Oficina de acreditación',
       badge: sigla || 'OFIC',
       coordinates: office.geometry.coordinates as LngLat,
       properties: office.properties,
-      buildingName: hostBuilding,
+      buildingFid: hostBuilding.fid,
+      buildingName: hostBuilding.name,
       officeSigla: markerKey,
     })
   })
 
   buildings.forEach((feature, index) => {
-    const nombre = feature.properties?.nombre ? String(feature.properties.nombre) : ''
+    const props = feature.properties ?? {}
+    const nombre = props.nombre ? String(props.nombre).trim() : ''
     if (!nombre) return
     const center = pointOnFeature(feature).geometry.coordinates as LngLat
-    const cat = feature.properties?.categoria ? String(feature.properties.categoria) : ''
-    const pisos = feature.properties?.pisos ? `${feature.properties.pisos} pisos` : ''
-    const subtitle = [CATEGORY_LABELS[cat] ?? 'Edificio', pisos].filter(Boolean).join(' · ')
+    const cat = props.categoria ? String(props.categoria).trim() : ''
+    const facultad = props.facultad != null ? String(props.facultad).trim() : ''
+    const siglaFacultad = props.sigla_facultad != null ? String(props.sigla_facultad).trim() : ''
+    const isFaculty = Boolean(facultad || siglaFacultad || cat === 'faculty')
+    const pisos = props.pisos ? `${props.pisos} pisos` : ''
+    const subtitle = [facultad || CATEGORY_LABELS[cat] || 'Edificio', pisos].filter(Boolean).join(' · ')
+    const badge = siglaFacultad || (isFaculty ? 'FAC' : cat === 'laboratory' ? 'LAB' : cat === 'administration' ? 'ADM' : 'EDIF')
+    const fid = typeof props.fid === 'number' ? props.fid : null
     result.push({
-      id: `edificio:${feature.properties?.fid ?? index}`,
+      id: `edificio:${fid ?? index}`,
       kind: 'edificio',
       title: nombre,
       subtitle,
-      badge: cat === 'faculty' ? 'FAC' : cat === 'laboratory' ? 'LAB' : cat === 'administration' ? 'ADM' : 'EDIF',
+      badge,
       coordinates: center,
-      properties: feature.properties ?? {},
+      properties: props,
+      buildingFid: fid,
       buildingName: nombre,
+      isFaculty,
     })
   })
 
@@ -147,13 +167,14 @@ function buildCampusPlaces(data: CampusData): CampusPlace[] {
   }
   return result.sort((a, b) =>
     kindOrder[a.kind] - kindOrder[b.kind]
+    || Number(Boolean(b.isFaculty)) - Number(Boolean(a.isFaculty))
     || a.title.localeCompare(b.title, 'es', { numeric: true, sensitivity: 'base' }))
 }
 
 function selectPlace(place: CampusPlace | null) {
   sidebar.setActive(place?.id ?? null)
   setActiveMarker(place?.officeSigla ?? null)
-  highlightBuilding(map, place?.buildingName ?? null)
+  highlightBuilding(map, place?.buildingFid ?? null, place?.buildingName ?? null)
 }
 
 function showPlacePopup(place: CampusPlace, coordinates = place.coordinates, offset = 14) {
@@ -240,6 +261,7 @@ map.on('load', async () => {
         badge: layerId === 'edificios-3d' ? 'EDIF' : layerId === 'areas-verdes' ? 'ÁREA' : 'SERV',
         coordinates: clickLngLat,
         properties: props,
+        buildingFid: layerId === 'edificios-3d' && typeof fid === 'number' ? fid : null,
         buildingName: layerId === 'edificios-3d' && props.nombre ? String(props.nombre) : null,
       }
       showPlacePopup(place, clickLngLat)

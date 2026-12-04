@@ -128,11 +128,21 @@ function pathIntersections(paths: CampusCollection): FeatureCollection<Point> {
   }
 }
 
-/** Warm cream-yellow building family (`fid % 4`) inspired by architectural campus maps. */
-const buildingColor = (selectedBuilding: string | null): ExpressionSpecification => [
+const hasProp = (prop: string): ExpressionSpecification => [
+  'all',
+  ['has', prop],
+  ['!=', ['typeof', ['get', prop]], 'null'],
+  ['!=', ['get', prop], ''],
+]
+
+/** Warm cream-yellow building family, with a richer golden-amber tone for faculty buildings (`facultad` / `sigla_facultad`). */
+const buildingColor = (selectedFid: number | null, selectedName: string | null): ExpressionSpecification => [
   'case',
-  ['==', ['get', 'nombre'], selectedBuilding ?? ''], COLORS.selectedBuilding,
-  ['==', ['get', 'categoria'], 'faculty'], '#efe3a4',
+  selectedFid != null
+    ? ['==', ['get', 'fid'], selectedFid]
+    : ['==', ['get', 'nombre'], selectedName ?? ''],
+  COLORS.selectedBuilding,
+  ['any', hasProp('facultad'), hasProp('sigla_facultad'), ['==', ['get', 'categoria'], 'faculty']], '#f2c75c',
   ['==', ['get', 'categoria'], 'administration'], '#f6dca0',
   ['==', ['get', 'categoria'], 'laboratory'], '#eae4b2',
   [
@@ -211,7 +221,7 @@ export function addCampusLayers(map: maplibregl.Map, data: CampusData, theme: Ma
     'line-color': '#334155', 'line-width': 1, 'line-opacity': 0.78,
   } })
   map.addLayer({ id: 'edificios-3d', type: 'fill-extrusion', source: 'edificios', paint: {
-    'fill-extrusion-color': buildingColor(null),
+    'fill-extrusion-color': buildingColor(null, null),
     'fill-extrusion-height': [
       '*',
       ['case', ['==', ['typeof', ['get', 'pisos']], 'null'], 1, ['max', 1, ['to-number', ['get', 'pisos'], 1]]],
@@ -234,7 +244,12 @@ export function addCampusLayers(map: maplibregl.Map, data: CampusData, theme: Ma
     'circle-pitch-alignment': 'map',
   } })
   map.addLayer({ id: 'edificios-labels', type: 'symbol', source: 'edificios', minzoom: 16.8, layout: {
-    'text-field': ['get', 'nombre'],
+    'text-field': [
+      'case',
+      hasProp('sigla_facultad'),
+      ['concat', ['get', 'nombre'], ' (', ['get', 'sigla_facultad'], ')'],
+      ['get', 'nombre'],
+    ],
     'text-font': ['Noto Sans Regular'],
     'text-size': 11,
     'text-max-width': 9,
@@ -266,9 +281,11 @@ export function applyTheme(map: maplibregl.Map, theme: MapTheme) {
   paint('edificios-labels', 'text-halo-color', values.labelHalo)
 }
 
-/** Paints only the given building (by `edificios.nombre`) in the highlight color; null clears it. */
-export function highlightBuilding(map: maplibregl.Map, buildingName: string | null) {
-  if (map.getLayer('edificios-3d')) map.setPaintProperty('edificios-3d', 'fill-extrusion-color', buildingColor(buildingName))
+/** Paints only the given building (preferring `fid`, falling back to `nombre`) in the highlight color; nulls clear it. */
+export function highlightBuilding(map: maplibregl.Map, buildingFid: number | null, buildingName: string | null = null) {
+  if (map.getLayer('edificios-3d')) {
+    map.setPaintProperty('edificios-3d', 'fill-extrusion-color', buildingColor(buildingFid, buildingName))
+  }
 }
 
 function routeFeatures(route: Route): FeatureCollection<LineString> {
@@ -294,7 +311,9 @@ export function addOfficeMarkers(map: maplibregl.Map, offices: OfficeFeature[], 
 
   sorted.forEach((office, index) => {
     const key = String(office.properties.fid ?? office.properties.sigla ?? index)
-    const sigla = String(office.properties.sigla ?? office.properties.nombre ?? '')
+    const fullName = String(office.properties.nombre ?? 'Oficina de acreditación').trim()
+    const rawSigla = office.properties.sigla != null ? String(office.properties.sigla).trim() : ''
+    const label = rawSigla || fullName
     const [lng, lat] = office.geometry.coordinates as LngLat
     const closeNeighbors = sorted.filter(other => {
       const [olng, olat] = other.geometry.coordinates
@@ -306,10 +325,11 @@ export function addOfficeMarkers(map: maplibregl.Map, offices: OfficeFeature[], 
     const element = document.createElement('button')
     element.type = 'button'
     element.className = 'office-marker'
-    element.setAttribute('aria-label', String(office.properties.nombre ?? 'Oficina de acreditación'))
+    element.title = fullName
+    element.setAttribute('aria-label', fullName)
     const pill = document.createElement('span')
     pill.className = 'office-marker-pill'
-    pill.textContent = sigla
+    pill.textContent = label
     const dot = document.createElement('span')
     dot.className = 'office-marker-dot'
     element.append(pill, dot)

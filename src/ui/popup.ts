@@ -6,6 +6,7 @@ const LABELS: Record<string, string> = {
   nombre: 'Nombre',
   name: 'Nombre',
   sigla: 'Sigla',
+  sigla_facultad: 'Sigla',
   facultad: 'Facultad',
   edificio: 'Edificio',
   piso: 'Piso',
@@ -22,7 +23,7 @@ const LABELS: Record<string, string> = {
   longitud_m: 'Longitud (m)',
 }
 
-const SKIP_KEYS = new Set(['fid', 'altura', 'nombre', 'name', 'sigla'])
+const SKIP_KEYS = new Set(['fid', 'altura', 'nombre', 'name', 'sigla', 'sigla_facultad'])
 
 function translateCategoryOrType(value: string): string {
   return SERVICE_LABELS[value] ?? CATEGORY_LABELS[value] ?? value.replaceAll('_', ' ')
@@ -32,7 +33,7 @@ function formatValue(key: string, value: unknown): string {
   if (typeof value === 'boolean') return value ? 'Sí' : 'No'
   if (key === 'superficie_m2' && typeof value === 'number') return value.toLocaleString('es-BO')
   if (key === 'longitud_m' && typeof value === 'number') return `${value.toLocaleString('es-BO')} m`
-  const text = String(value)
+  const text = String(value).trim()
   if (key === 'tipo' || key === 'amenity') return SERVICE_LABELS[text] ?? text.replaceAll('_', ' ')
   if (key === 'categoria') return CATEGORY_LABELS[text] ?? text.replaceAll('_', ' ')
   if (key === 'highway') return HIGHWAY_LABELS[text] ?? text.replaceAll('_', ' ')
@@ -45,9 +46,9 @@ function formatValue(key: string, value: unknown): string {
 
 export function resolveFeatureTitle(properties: Properties, fallback = 'Lugar del campus'): string {
   const rawName = properties.nombre ?? properties.name
-  if (rawName != null && String(rawName).trim() !== '') return String(rawName)
+  if (rawName != null && String(rawName).trim() !== '') return String(rawName).trim()
   const category = properties.tipo ?? properties.amenity ?? properties.categoria
-  if (category != null && String(category).trim() !== '') return translateCategoryOrType(String(category))
+  if (category != null && String(category).trim() !== '') return translateCategoryOrType(String(category).trim())
   return fallback
 }
 
@@ -57,14 +58,15 @@ export function resolveFeatureTitle(properties: Properties, fallback = 'Lugar de
 export function createPopupContent(properties: Properties, onRoute?: () => void, fallbackTitle?: string): HTMLElement {
   const card = document.createElement('article')
   card.className = 'popup-card'
-  const badgeText = properties.sigla
-    ? String(properties.sigla)
+  const sigla = properties.sigla ?? properties.sigla_facultad
+  const badgeText = sigla != null && String(sigla).trim() !== ''
+    ? String(sigla).trim()
     : properties.tipo
-      ? translateCategoryOrType(String(properties.tipo))
+      ? translateCategoryOrType(String(properties.tipo).trim())
       : properties.amenity
-        ? translateCategoryOrType(String(properties.amenity))
+        ? translateCategoryOrType(String(properties.amenity).trim())
         : properties.categoria
-          ? translateCategoryOrType(String(properties.categoria))
+          ? translateCategoryOrType(String(properties.categoria).trim())
           : null
   if (badgeText) {
     const badge = document.createElement('span')
