@@ -1,5 +1,6 @@
 import { distance, length, lineString, point, pointToLineDistance } from '@turf/turf'
 import type { Feature, FeatureCollection, Geometry, Point, Position } from 'geojson'
+import { MAX_CONNECTOR_METERS } from '../config'
 import type { GraphNode, LngLat, NearbyService, Route, RoutingGraph } from '../types'
 
 /** Average walking speed: 4.5 km/h. */
@@ -25,7 +26,7 @@ const HIGHWAY_PENALTIES: Record<string, number> = {
   trunk_link: 5,
 }
 
-const MIN_COMPONENT_NODES = 10
+const MIN_COMPONENT_NODES = 100
 
 const keyOf = ([lng, lat]: Position) => `${lng.toFixed(7)},${lat.toFixed(7)}`
 const samePosition = (a: Position, b: Position) => keyOf(a) === keyOf(b)
@@ -184,6 +185,7 @@ export function computeRoute(graph: RoutingGraph, origin: LngLat, destination: L
   const start = nearestNode(graph, origin)
   const end = nearestNode(graph, destination)
   if (!start || !end) return null
+  if (start.distanceMeters > MAX_CONNECTOR_METERS || end.distanceMeters > MAX_CONNECTOR_METERS) return null
   if (graph.components.get(start.node.id) !== graph.components.get(end.node.id)) return null
   const ids = dijkstra(graph, start.node.id, end.node.id)
   if (!ids) return null
