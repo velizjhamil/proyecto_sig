@@ -11,6 +11,8 @@ import { BASE_STYLE, INTERACTIVE_LAYERS, addCampusLayers, addOfficeMarkers, high
 import { createRoutePlanner } from './routePlanner'
 import { buildGraph } from './routing/dijkstra'
 import type { CampusData, CampusPlace, CampusSite, LngLat, OfficeFeature, Properties } from './types'
+import type { AssistantAction } from './assistant/gemini'
+import { createAssistant } from './ui/assistant'
 import { createMapControls } from './ui/controls'
 import { createPopupContent, resolveFeatureTitle } from './ui/popup'
 import { isMobile, renderShell } from './ui/shell'
@@ -27,6 +29,7 @@ new ResizeObserver(() => map.resize()).observe(mapCard)
 
 const popup = new maplibregl.Popup({ className: 'light-popup', maxWidth: '320px', offset: 14 })
 let places: CampusPlace[] = []
+let buildingFeatures: Feature[] = []
 let setActiveMarker: (key: string | null) => void = () => {}
 
 function nearestSiteId(coordinates: LngLat): string {
@@ -198,8 +201,23 @@ function selectPlace(place: CampusPlace | null) {
   highlightBuilding(map, place?.buildingFid ?? null, place?.buildingName ?? null)
 }
 
+const normalizeName = (value: unknown) =>
+  String(value ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').trim().toLowerCase()
+
+/** Total floors of the building that hosts an office (matched by fid, else accent-insensitive name). */
+function resolveBuildingTotalFloors(place: CampusPlace): string | null {
+  if (place.kind !== 'oficina') return null
+  const byFid = place.buildingFid != null
+    ? buildingFeatures.find(b => b.properties?.fid === place.buildingFid)
+    : undefined
+  const name = normalizeName(place.buildingName ?? place.properties.edificio)
+  const match = byFid ?? (name ? buildingFeatures.find(b => normalizeName(b.properties?.nombre) === name) : undefined)
+  const total = match?.properties?.pisos
+  return total != null && String(total).trim() !== '' ? String(total).trim() : null
+}
+
 function showPlacePopup(place: CampusPlace, coordinates = place.coordinates, offset = 14) {
-  const content = createPopupContent(place.properties, () => planner.routeTo(place), place.title)
+  const content = createPopupContent(place.properties, () => planner.routeTo(place), place.title, resolveBuildingTotalFloors(place))
   popup.setOffset(offset).setLngLat(coordinates).setDOMContent(content).addTo(map)
 }
 
@@ -231,13 +249,38 @@ function flyToSite(site: CampusSite) {
   })
 }
 
+function selectSite(site: CampusSite) {
+  popup.remove()
+  selectPlace(null)
+  planner.setSite(site)
+  flyToSite(site)
+}
+
+/** Applies a Gemini structured action using the same handlers as the sidebar and map. */
+function runAssistantAction(action: AssistantAction) {
+  const place = action.place_id ? places.find(p => p.id === action.place_id) : undefined
+  const site = action.site_id ? CAMPUS_SITES.find(s => s.id === action.site_id) : undefined
+  switch (action.action) {
+    case 'select_place':
+      if (place) openPlace(place)
+      break
+    case 'route_to':
+      if (place) planner.routeTo(place)
+      break
+    case 'fly_to':
+      if (place) openPlace(place)
+      else if (site) {
+        sidebar.setActiveSite(site.id)
+        selectSite(site)
+      }
+      break
+    case 'answer_only':
+      break
+  }
+}
+
 const sidebar = createSidebar({
-  onSelectSite: site => {
-    popup.remove()
-    selectPlace(null)
-    planner.setSite(site)
-    flyToSite(site)
-  },
+  onSelectSite: selectSite,
   onSelectPlace: openPlace,
   onRoutePlace: place => planner.routeTo(place),
   onLocate: () => planner.locateUser(),
@@ -254,6 +297,10 @@ const controls = createMapControls(map, mapCard, {
   onLocate: () => planner.locateUser(),
   onRecenter: () => flyToSite(planner.getSite()),
 })
+createAssistant(mapCard, {
+  getContext: () => ({ places, sites: CAMPUS_SITES, activeSite: planner.getSite(), origin: planner.getOrigin() }),
+  runAction: runAssistantAction,
+})
 popup.on('close', () => selectPlace(null))
 if (isMobile()) sidebar.setOpen(false)
 
@@ -262,6 +309,7 @@ map.on('load', async () => {
     const data = await loadCampusData(import.meta.env.BASE_URL)
     addCampusLayers(map, data, controls.getTheme())
 
+    buildingFeatures = data.edificios.features
     places = buildCampusPlaces(data)
     const offices = data.acreditaciones.features.filter((f): f is OfficeFeature => f.geometry?.type === 'Point')
     setActiveMarker = addOfficeMarkers(map, offices, office => {

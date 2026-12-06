@@ -14,7 +14,7 @@ export function renderShell(root: HTMLElement) {
         </div>
       </div>
       <div class="topbar-actions">
-        <button id="theme-btn" class="topbar-btn" type="button" aria-pressed="false" title="Cambiar a modo noche">${ICONS.moon}<span>Noche</span></button>
+        <button id="theme-btn" class="topbar-btn" type="button" aria-pressed="false" title="Tema del mapa: automático">${ICONS.moon}<span>Auto</span></button>
       </div>
     </header>
     <div class="layout">

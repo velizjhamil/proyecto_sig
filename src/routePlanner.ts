@@ -233,6 +233,7 @@ export function createRoutePlanner(map: maplibregl.Map, sidebar: Sidebar, hooks:
     setNetwork,
     setSite(site: CampusSite) { activeSite = site },
     getSite: () => activeSite,
+    getOrigin: () => origin,
     routeTo,
     clearRoute,
     locateUser,

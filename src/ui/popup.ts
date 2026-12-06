@@ -10,7 +10,7 @@ const LABELS: Record<string, string> = {
   facultad: 'Facultad',
   edificio: 'Edificio',
   piso: 'Piso',
-  pisos: 'Pisos',
+  pisos: 'Pisos del edificio',
   horario: 'Horario',
   telefono: 'Teléfono',
   provincia: 'Provincia',
@@ -35,6 +35,8 @@ function formatValue(key: string, value: unknown): string {
   if (key === 'superficie_m2' && typeof value === 'number') return value.toLocaleString('es-BO')
   if (key === 'longitud_m' && typeof value === 'number') return `${value.toLocaleString('es-BO')} m`
   const text = String(value).trim()
+  if (key === 'piso') return /^\d+$/.test(text) ? `Piso ${text}` : text
+  if (key === 'pisos') return /^\d+$/.test(text) ? `${text} ${text === '1' ? 'piso' : 'pisos'}` : text
   if (key === 'tipo' || key === 'amenity') return SERVICE_LABELS[text] ?? text.replaceAll('_', ' ')
   if (key === 'categoria') return CATEGORY_LABELS[text] ?? text.replaceAll('_', ' ')
   if (key === 'highway') return HIGHWAY_LABELS[text] ?? text.replaceAll('_', ' ')
@@ -56,7 +58,12 @@ export function resolveFeatureTitle(properties: Properties, fallback = 'Lugar de
 /**
  * Builds the popup card for any campus feature and adds the "Cómo llegar" button when `onRoute` is provided.
  */
-export function createPopupContent(properties: Properties, onRoute?: () => void, fallbackTitle?: string): HTMLElement {
+export function createPopupContent(
+  properties: Properties,
+  onRoute?: () => void,
+  fallbackTitle?: string,
+  buildingTotalFloors?: string | number | null,
+): HTMLElement {
   const card = document.createElement('article')
   card.className = 'popup-card'
   const sigla = properties.sigla ?? properties.sigla_facultad
@@ -79,14 +86,27 @@ export function createPopupContent(properties: Properties, onRoute?: () => void,
   title.textContent = resolveFeatureTitle(properties, fallbackTitle)
 
   const details = document.createElement('dl')
+  const isOffice = properties.piso != null && properties.piso !== ''
+  const addRow = (label: string, text: string, className?: string) => {
+    const term = document.createElement('dt')
+    term.textContent = label
+    const description = document.createElement('dd')
+    description.textContent = text
+    if (className) term.className = description.className = className
+    details.append(term, description)
+  }
   for (const [key, value] of Object.entries(properties)) {
     if (SKIP_KEYS.has(key)) continue
     if (value == null || value === '' || value === 'null') continue
-    const term = document.createElement('dt')
-    term.textContent = LABELS[key] ?? key.replaceAll('_', ' ')
-    const description = document.createElement('dd')
-    description.textContent = formatValue(key, value)
-    details.append(term, description)
+    if (key === 'piso') {
+      // Office floor: where the office serves, not the building height.
+      addRow('Atiende en', formatValue(key, value), 'is-floor')
+      const total = buildingTotalFloors != null ? String(buildingTotalFloors).trim() : ''
+      if (total) addRow('Total del edificio', formatValue('pisos', total), 'is-floor-total')
+      continue
+    }
+    if (key === 'pisos' && isOffice && buildingTotalFloors != null && String(buildingTotalFloors).trim()) continue
+    addRow(LABELS[key] ?? key.replaceAll('_', ' '), formatValue(key, value))
   }
   card.append(title)
   if (details.childElementCount > 0) card.append(details)

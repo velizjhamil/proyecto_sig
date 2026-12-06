@@ -13,6 +13,7 @@
     "vite": "^8.3.6"
   },
   "dependencies": {
+    "@google/genai": "^3.7.0",
     "@turf/turf": "^7.4.0",
     "maplibre-gl": "^6.19.0"
   }
