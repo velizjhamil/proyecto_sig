@@ -4,11 +4,10 @@ export const GEMINI_MODEL: string = (import.meta.env.VITE_GEMINI_MODEL ?? 'gemin
 /** Ordered, de-duplicated models tried when the preferred one is overloaded or missing. */
 export const GEMINI_MODEL_CANDIDATES: string[] = [...new Set([
   GEMINI_MODEL,
-  'gemini-3.5-flash-lite',
-  'gemini-2.5-flash-lite',
   'gemini-2.5-flash',
-  'gemini-3-flash-preview',
-].filter(Boolean))]
+  'gemini-3.1-flash-lite-preview',
+  'gemini-2.5-flash-lite',
+].map(model => model.trim()).filter(Boolean))]
 export const GEMINI_API_KEY: string = (import.meta.env.VITE_GEMINI_API_KEY ?? '').trim()
 
 export type AssistantActionType = 'select_place' | 'route_to' | 'fly_to' | 'answer_only'
@@ -100,23 +99,23 @@ function getClient() {
   return clientPromise
 }
 
-const RETRY_DELAY_MS = 700
+const RATE_LIMIT_MESSAGE = 'Límite temporal de consultas alcanzado. Espera unos segundos e intenta de nuevo.'
 
-/** Overload or rate-limit errors: worth one quick retry before switching model. */
-function isTransientError(error: unknown): boolean {
+/** Last model that answered; tried first so later questions skip overloaded or missing ones. */
+let workingModel: string | null = null
+
+function isRateLimitError(error: unknown): boolean {
   const status = (error as { status?: unknown })?.status
   const message = error instanceof Error ? error.message : String(error)
-  return status === 503 || status === 429 || /(503|429)|UNAVAILABLE|RESOURCE_EXHAUSTED/.test(message)
+  return status === 429 || /429|RESOURCE_EXHAUSTED/.test(message)
 }
 
-/** Model not found for this key or API version: skip straight to the next one. */
-function isNotFoundError(error: unknown): boolean {
+/** Overloaded, rate-limited or missing model: move on to the next candidate. */
+function isFallbackError(error: unknown): boolean {
   const status = (error as { status?: unknown })?.status
   const message = error instanceof Error ? error.message : String(error)
-  return status === 404 || /404|NOT_FOUND/.test(message)
+  return isRateLimitError(error) || status === 503 || status === 404 || /(503|404)|UNAVAILABLE|NOT_FOUND/.test(message)
 }
-
-const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
 
 export async function askAssistant(question: string, history: ChatTurn[], context: AssistantContext): Promise<AssistantAction> {
   const ai = await getClient()
@@ -132,22 +131,27 @@ ${buildContextText(context)}`,
       responseMimeType: 'application/json',
       responseSchema: RESPONSE_SCHEMA as import('@google/genai').Schema,
       temperature: 0.2,
+      maxOutputTokens: 220,
     },
   }
+  const models = workingModel
+    ? [workingModel, ...GEMINI_MODEL_CANDIDATES.filter(model => model !== workingModel)]
+    : GEMINI_MODEL_CANDIDATES
 
   let lastError: unknown
-  for (const model of GEMINI_MODEL_CANDIDATES) {
-    for (let attempt = 0; attempt < 2; attempt++) {
-      try {
-        const response = await ai.models.generateContent({ model, ...request })
-        return parseAction(response.text)
-      } catch (error) {
-        lastError = error
-        if (isNotFoundError(error)) break
-        if (!isTransientError(error)) throw error
-        if (attempt === 0) await sleep(RETRY_DELAY_MS)
-      }
+  for (const model of models) {
+    try {
+      const response = await ai.models.generateContent({ model, ...request })
+      workingModel = model
+      return parseAction(response.text)
+    } catch (error) {
+      lastError = error
+      if (!isFallbackError(error)) throw error
+      if (model === workingModel) workingModel = null
     }
+  }
+  if (isRateLimitError(lastError)) {
+    return { action: 'answer_only', place_id: null, site_id: null, message: RATE_LIMIT_MESSAGE }
   }
   throw lastError
 }

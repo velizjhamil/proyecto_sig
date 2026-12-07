@@ -27,7 +27,7 @@ interface SpeechRecognitionEventLike {
 }
 type SpeechRecognitionCtor = new () => SpeechRecognitionLike
 
-const MAX_HISTORY_TURNS = 6
+const MAX_HISTORY_TURNS = 2
 const OFFLINE_NOTICE = 'Requiere conexión a internet'
 const MISSING_KEY_NOTICE = 'Asistente no configurado: falta VITE_GEMINI_API_KEY'
 const SUGGESTIONS = ['Oficina DEA', '¿Cómo llego a la biblioteca?', 'Servicios cercanos']
@@ -252,7 +252,8 @@ export function createAssistant(container: HTMLElement, hooks: AssistantHooks) {
     let submitted = false
     discardPending = false
     const submitOnce = (text: string) => {
-      if (submitted || !text.trim()) return
+      // Ignore very short dictation (e.g. a stray "me") to avoid accidental requests.
+      if (submitted || text.trim().length < 3) return
       submitted = true
       void submit(text)
     }
