@@ -4,6 +4,7 @@ export const GEMINI_MODEL: string = (import.meta.env.VITE_GEMINI_MODEL ?? 'gemin
 /** Ordered, de-duplicated models tried when the preferred one is overloaded or missing. */
 export const GEMINI_MODEL_CANDIDATES: string[] = [...new Set([
   GEMINI_MODEL,
+  'gemini-3.5-flash-lite',
   'gemini-2.5-flash-lite',
   'gemini-2.5-flash',
   'gemini-3-flash-preview',
