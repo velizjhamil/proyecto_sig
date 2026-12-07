@@ -1,6 +1,13 @@
 import type { CampusPlace, CampusSite, Origin } from '../types'
 
 export const GEMINI_MODEL: string = (import.meta.env.VITE_GEMINI_MODEL ?? 'gemini-3.1-flash-lite').trim()
+/** Ordered, de-duplicated models tried when the preferred one is overloaded or missing. */
+export const GEMINI_MODEL_CANDIDATES: string[] = [...new Set([
+  GEMINI_MODEL,
+  'gemini-2.5-flash-lite',
+  'gemini-2.5-flash',
+  'gemini-3-flash-preview',
+].filter(Boolean))]
 export const GEMINI_API_KEY: string = (import.meta.env.VITE_GEMINI_API_KEY ?? '').trim()
 
 export type AssistantActionType = 'select_place' | 'route_to' | 'fly_to' | 'answer_only'
@@ -92,20 +99,54 @@ function getClient() {
   return clientPromise
 }
 
+const RETRY_DELAY_MS = 700
+
+/** Overload or rate-limit errors: worth one quick retry before switching model. */
+function isTransientError(error: unknown): boolean {
+  const status = (error as { status?: unknown })?.status
+  const message = error instanceof Error ? error.message : String(error)
+  return status === 503 || status === 429 || /(503|429)|UNAVAILABLE|RESOURCE_EXHAUSTED/.test(message)
+}
+
+/** Model not found for this key or API version: skip straight to the next one. */
+function isNotFoundError(error: unknown): boolean {
+  const status = (error as { status?: unknown })?.status
+  const message = error instanceof Error ? error.message : String(error)
+  return status === 404 || /404|NOT_FOUND/.test(message)
+}
+
+const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
+
 export async function askAssistant(question: string, history: ChatTurn[], context: AssistantContext): Promise<AssistantAction> {
   const ai = await getClient()
-  const response = await ai.models.generateContent({
-    model: GEMINI_MODEL,
+  const request = {
     contents: [
       ...history.map(turn => ({ role: turn.role, parts: [{ text: turn.text }] })),
       { role: 'user', parts: [{ text: question }] },
     ],
     config: {
-      systemInstruction: `${SYSTEM_INSTRUCTION}\n\n${buildContextText(context)}`,
+      systemInstruction: `${SYSTEM_INSTRUCTION}
+
+${buildContextText(context)}`,
       responseMimeType: 'application/json',
       responseSchema: RESPONSE_SCHEMA as import('@google/genai').Schema,
       temperature: 0.2,
     },
-  })
-  return parseAction(response.text)
+  }
+
+  let lastError: unknown
+  for (const model of GEMINI_MODEL_CANDIDATES) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const response = await ai.models.generateContent({ model, ...request })
+        return parseAction(response.text)
+      } catch (error) {
+        lastError = error
+        if (isNotFoundError(error)) break
+        if (!isTransientError(error)) throw error
+        if (attempt === 0) await sleep(RETRY_DELAY_MS)
+      }
+    }
+  }
+  throw lastError
 }
