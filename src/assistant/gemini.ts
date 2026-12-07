@@ -4,9 +4,9 @@ export const GEMINI_MODEL: string = (import.meta.env.VITE_GEMINI_MODEL ?? 'gemin
 /** Ordered, de-duplicated models tried when the preferred one is overloaded or missing. */
 export const GEMINI_MODEL_CANDIDATES: string[] = [...new Set([
   GEMINI_MODEL,
-  'gemini-2.5-flash',
+  'gemini-3.5-flash-lite',
+  'gemini-3.1-flash-lite',
   'gemini-3.1-flash-lite-preview',
-  'gemini-2.5-flash-lite',
 ].map(model => model.trim()).filter(Boolean))]
 export const GEMINI_API_KEY: string = (import.meta.env.VITE_GEMINI_API_KEY ?? '').trim()
 
